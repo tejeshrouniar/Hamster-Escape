@@ -1,0 +1,19 @@
+{
+    "name": "HamsterEscape.Tests.EditMode",
+    "rootNamespace": "HamsterEscape.Tests.EditMode",
+    "references": [
+        "HamsterEscape.Runtime",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false,
+    "unsafe": false
+}

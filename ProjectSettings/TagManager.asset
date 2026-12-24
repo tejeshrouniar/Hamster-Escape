@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags: []
   layers:
   - Default
@@ -11,14 +11,14 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Player
+  - Ground
+  - Cardboard
+  - Pushable
+  - ChewTarget
+  - Pickup
+  - Hazard
+  - Trigger
   - 
   - 
   - 
@@ -41,3 +41,27 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: BackgroundFar
+    uniqueID: 1000
+    locked: 0
+  - name: BackgroundMid
+    uniqueID: 1001
+    locked: 0
+  - name: BackgroundNear
+    uniqueID: 1002
+    locked: 0
+  - name: Gameplay
+    uniqueID: 1003
+    locked: 0
+  - name: VFX
+    uniqueID: 1004
+    locked: 0
+  - name: Foreground
+    uniqueID: 1005
+    locked: 0
+  - name: UIWorld
+    uniqueID: 1006
+    locked: 0
+  m_RenderingLayers:
+  - Default
+  m_MigratedRenderPipelines: []

@@ -1,0 +1,674 @@
+{
+  "models": [
+    {
+      "id": "Hamster_Pip",
+      "source": "Hamster/Mesh_Hamster.obj",
+      "output": "Assets\\_Project\\Art\\Characters\\Hamster\\Models\\SM_Hamster_Pip.fbx",
+      "bytes": 32764,
+      "final_dims_blender_xyz": [
+        0.92,
+        0.5,
+        0.58
+      ],
+      "bbox_min": [
+        -0.46,
+        -0.25,
+        0.0
+      ],
+      "bbox_max": [
+        0.46,
+        0.25,
+        0.58
+      ],
+      "materials": [
+        "MAT_Hamster_Pip"
+      ],
+      "textures_copied": [
+        "Assets\\_Project\\Art\\Characters\\Hamster\\Textures\\TEX_Hamster_Pip.png"
+      ],
+      "reimport": {
+        "id": "Hamster_Pip",
+        "reimport_dims_blender_xyz": [
+          0.92,
+          0.5,
+          0.58
+        ],
+        "reimport_min": [
+          -0.46,
+          -0.25,
+          -0.0
+        ],
+        "reimport_max": [
+          0.46,
+          0.25,
+          0.58
+        ],
+        "reimport_materials": [
+          {
+            "name": "MAT_Hamster_Pip",
+            "alpha_imported": 1.0,
+            "base": [
+              0.8,
+              0.8,
+              0.8,
+              1.0
+            ],
+            "image": "TEX_Hamster_Pip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Carrot",
+      "source": "Carrot/carrot.obj",
+      "output": "Assets\\_Project\\Art\\Environment\\Props\\Models\\SM_Carrot.fbx",
+      "bytes": 29740,
+      "final_dims_blender_xyz": [
+        0.1007,
+        0.0781,
+        0.36
+      ],
+      "bbox_min": [
+        -0.0503,
+        -0.039,
+        0.0
+      ],
+      "bbox_max": [
+        0.0503,
+        0.039,
+        0.36
+      ],
+      "materials": [
+        "MAT_Carrot_Leaf",
+        "MAT_Carrot_Root"
+      ],
+      "textures_copied": [],
+      "reimport": {
+        "id": "Carrot",
+        "reimport_dims_blender_xyz": [
+          0.1007,
+          0.0781,
+          0.36
+        ],
+        "reimport_min": [
+          -0.0503,
+          -0.039,
+          -0.0
+        ],
+        "reimport_max": [
+          0.0503,
+          0.039,
+          0.36
+        ],
+        "reimport_materials": [
+          {
+            "name": "MAT_Carrot_Leaf",
+            "alpha_imported": 1.0,
+            "base": [
+              0.06,
+              0.35,
+              0.01,
+              1.0
+            ],
+            "image": null
+          },
+          {
+            "name": "MAT_Carrot_Root",
+            "alpha_imported": 1.0,
+            "base": [
+              0.88,
+              0.14,
+              0.02,
+              1.0
+            ],
+            "image": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "Cucumber",
+      "source": "Cucumber/Cucumber_01.obj",
+      "output": "Assets\\_Project\\Art\\Environment\\Props\\Models\\SM_Cucumber.fbx",
+      "bytes": 23468,
+      "final_dims_blender_xyz": [
+        0.5,
+        0.246,
+        0.1041
+      ],
+      "bbox_min": [
+        -0.25,
+        -0.123,
+        0.0
+      ],
+      "bbox_max": [
+        0.25,
+        0.123,
+        0.1041
+      ],
+      "materials": [
+        "MAT_Cucumber_Skin",
+        "MAT_Cucumber_Flesh",
+        "MAT_Cucumber_Seeds"
+      ],
+      "textures_copied": [],
+      "reimport": {
+        "id": "Cucumber",
+        "reimport_dims_blender_xyz": [
+          0.5,
+          0.246,
+          0.1041
+        ],
+        "reimport_min": [
+          -0.25,
+          -0.123,
+          -0.0
+        ],
+        "reimport_max": [
+          0.25,
+          0.123,
+          0.1041
+        ],
+        "reimport_materials": [
+          {
+            "name": "MAT_Cucumber_Skin",
+            "alpha_imported": 1.0,
+            "base": [
+              0.04,
+              0.209,
+              0.078,
+              1.0
+            ],
+            "image": null
+          },
+          {
+            "name": "MAT_Cucumber_Flesh",
+            "alpha_imported": 1.0,
+            "base": [
+              0.545,
+              0.765,
+              0.29,
+              1.0
+            ],
+            "image": null
+          },
+          {
+            "name": "MAT_Cucumber_Seeds",
+            "alpha_imported": 1.0,
+            "base": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "image": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "Grapes",
+      "source": "Grapes/Grapes_01.obj",
+      "output": "Assets\\_Project\\Art\\Environment\\Props\\Models\\SM_Grapes.fbx",
+      "bytes": 37340,
+      "final_dims_blender_xyz": [
+        0.46,
+        0.3208,
+        0.2602
+      ],
+      "bbox_min": [
+        -0.23,
+        -0.1604,
+        0.0
+      ],
+      "bbox_max": [
+        0.23,
+        0.1604,
+        0.2602
+      ],
+      "materials": [
+        "MAT_Grapes_Skin",
+        "MAT_Grapes_Stem"
+      ],
+      "textures_copied": [],
+      "reimport": {
+        "id": "Grapes",
+        "reimport_dims_blender_xyz": [
+          0.46,
+          0.3208,
+          0.2602
+        ],
+        "reimport_min": [
+          -0.23,
+          -0.1604,
+          -0.0
+        ],
+        "reimport_max": [
+          0.23,
+          0.1604,
+          0.2602
+        ],
+        "reimport_materials": [
+          {
+            "name": "MAT_Grapes_Skin",
+            "alpha_imported": 1.0,
+            "base": [
+              0.33,
+              0.02,
+              0.43,
+              1.0
+            ],
+            "image": null
+          },
+          {
+            "name": "MAT_Grapes_Stem",
+            "alpha_imported": 1.0,
+            "base": [
+              0.19,
+              0.09,
+              0.06,
+              1.0
+            ],
+            "image": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "Hay_Sheaf",
+      "source": "Hay/Hay.fbx",
+      "output": "Assets\\_Project\\Art\\Environment\\Props\\Models\\SM_Hay_Sheaf.fbx",
+      "bytes": 23452,
+      "final_dims_blender_xyz": [
+        0.5081,
+        0.5244,
+        0.7497
+      ],
+      "bbox_min": [
+        -0.2541,
+        -0.2622,
+        0.0
+      ],
+      "bbox_max": [
+        0.2541,
+        0.2622,
+        0.7497
+      ],
+      "materials": [
+        "MAT_Hay"
+      ],
+      "textures_copied": [],
+      "reimport": {
+        "id": "Hay_Sheaf",
+        "reimport_dims_blender_xyz": [
+          0.5081,
+          0.5244,
+          0.7497
+        ],
+        "reimport_min": [
+          -0.2541,
+          -0.2622,
+          -0.0
+        ],
+        "reimport_max": [
+          0.2541,
+          0.2622,
+          0.7497
+        ],
+        "reimport_materials": [
+          {
+            "name": "MAT_Hay",
+            "alpha_imported": 1.0,
+            "base": [
+              0.538,
+              0.391,
+              0.119,
+              1.0
+            ],
+            "image": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "CardboardBox_SingleRectangle",
+      "source": "CardboardBox_SingleRectangle/CardboardBoxes_1.fbx",
+      "output": "Assets\\_Project\\Art\\Environment\\Cardboard\\Models\\SM_CardboardBox_SingleRectangle.fbx",
+      "bytes": 17404,
+      "final_dims_blender_xyz": [
+        0.9,
+        0.6703,
+        0.4699
+      ],
+      "bbox_min": [
+        -0.45,
+        -0.3351,
+        0.0
+      ],
+      "bbox_max": [
+        0.45,
+        0.3351,
+        0.4699
+      ],
+      "materials": [
+        "MAT_Cardboard",
+        "MAT_Cardboard_Tape"
+      ],
+      "textures_copied": [],
+      "reimport": {
+        "id": "CardboardBox_SingleRectangle",
+        "reimport_dims_blender_xyz": [
+          0.9,
+          0.6703,
+          0.4699
+        ],
+        "reimport_min": [
+          -0.45,
+          -0.3351,
+          -0.0
+        ],
+        "reimport_max": [
+          0.45,
+          0.3351,
+          0.4699
+        ],
+        "reimport_materials": [
+          {
+            "name": "MAT_Cardboard",
+            "alpha_imported": 1.0,
+            "base": [
+              0.411,
+              0.201,
+              0.081,
+              1.0
+            ],
+            "image": null
+          },
+          {
+            "name": "MAT_Cardboard_Tape",
+            "alpha_imported": 1.0,
+            "base": [
+              0.411,
+              0.373,
+              0.273,
+              1.0
+            ],
+            "image": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "CardboardBox_Single",
+      "source": "CardboardBox_Single/CardboardBoxes_2.fbx",
+      "output": "Assets\\_Project\\Art\\Environment\\Cardboard\\Models\\SM_CardboardBox_Single.fbx",
+      "bytes": 17324,
+      "final_dims_blender_xyz": [
+        0.9,
+        0.8494,
+        0.874
+      ],
+      "bbox_min": [
+        -0.45,
+        -0.4247,
+        0.0
+      ],
+      "bbox_max": [
+        0.45,
+        0.4247,
+        0.874
+      ],
+      "materials": [
+        "MAT_Cardboard",
+        "MAT_Cardboard_Tape"
+      ],
+      "textures_copied": [],
+      "reimport": {
+        "id": "CardboardBox_Single",
+        "reimport_dims_blender_xyz": [
+          0.9,
+          0.8494,
+          0.874
+        ],
+        "reimport_min": [
+          -0.45,
+          -0.4247,
+          -0.0
+        ],
+        "reimport_max": [
+          0.45,
+          0.4247,
+          0.874
+        ],
+        "reimport_materials": [
+          {
+            "name": "MAT_Cardboard",
+            "alpha_imported": 1.0,
+            "base": [
+              0.411,
+              0.201,
+              0.081,
+              1.0
+            ],
+            "image": null
+          },
+          {
+            "name": "MAT_Cardboard_Tape",
+            "alpha_imported": 1.0,
+            "base": [
+              0.411,
+              0.373,
+              0.273,
+              1.0
+            ],
+            "image": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "CardboardBox_Stack_A",
+      "source": "CardboardBoxes_Multiple_Variant2/CardboardBoxes_3.fbx",
+      "output": "Assets\\_Project\\Art\\Environment\\Cardboard\\Models\\SM_CardboardBox_Stack_A.fbx",
+      "bytes": 22556,
+      "final_dims_blender_xyz": [
+        1.2552,
+        1.2141,
+        2.2549
+      ],
+      "bbox_min": [
+        -0.6276,
+        -0.607,
+        0.0
+      ],
+      "bbox_max": [
+        0.6276,
+        0.607,
+        2.2549
+      ],
+      "materials": [
+        "MAT_Cardboard",
+        "MAT_Cardboard_Tape"
+      ],
+      "textures_copied": [],
+      "reimport": {
+        "id": "CardboardBox_Stack_A",
+        "reimport_dims_blender_xyz": [
+          1.2552,
+          1.2141,
+          2.2549
+        ],
+        "reimport_min": [
+          -0.6276,
+          -0.607,
+          -0.0
+        ],
+        "reimport_max": [
+          0.6276,
+          0.607,
+          2.2549
+        ],
+        "reimport_materials": [
+          {
+            "name": "MAT_Cardboard",
+            "alpha_imported": 1.0,
+            "base": [
+              0.411,
+              0.201,
+              0.081,
+              1.0
+            ],
+            "image": null
+          },
+          {
+            "name": "MAT_Cardboard_Tape",
+            "alpha_imported": 1.0,
+            "base": [
+              0.411,
+              0.373,
+              0.273,
+              1.0
+            ],
+            "image": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "CardboardBox_Stack_B",
+      "source": "CardboardBoxes_Multiple/CardboardBoxes_4.fbx",
+      "output": "Assets\\_Project\\Art\\Environment\\Cardboard\\Models\\SM_CardboardBox_Stack_B.fbx",
+      "bytes": 22668,
+      "final_dims_blender_xyz": [
+        1.4151,
+        0.9863,
+        1.747
+      ],
+      "bbox_min": [
+        -0.7075,
+        -0.4932,
+        0.0
+      ],
+      "bbox_max": [
+        0.7075,
+        0.4932,
+        1.747
+      ],
+      "materials": [
+        "MAT_Cardboard",
+        "MAT_Cardboard_Tape"
+      ],
+      "textures_copied": [],
+      "reimport": {
+        "id": "CardboardBox_Stack_B",
+        "reimport_dims_blender_xyz": [
+          1.4151,
+          0.9863,
+          1.747
+        ],
+        "reimport_min": [
+          -0.7075,
+          -0.4932,
+          -0.0
+        ],
+        "reimport_max": [
+          0.7075,
+          0.4932,
+          1.747
+        ],
+        "reimport_materials": [
+          {
+            "name": "MAT_Cardboard",
+            "alpha_imported": 1.0,
+            "base": [
+              0.411,
+              0.201,
+              0.081,
+              1.0
+            ],
+            "image": null
+          },
+          {
+            "name": "MAT_Cardboard_Tape",
+            "alpha_imported": 1.0,
+            "base": [
+              0.411,
+              0.373,
+              0.273,
+              1.0
+            ],
+            "image": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "CardboardBox_Open",
+      "source": "CardboardBox_Open/cardboardBoxOpen.obj",
+      "output": "Assets\\_Project\\Art\\Environment\\Cardboard\\Models\\SM_CardboardBox_Open.fbx",
+      "bytes": 17388,
+      "final_dims_blender_xyz": [
+        0.6694,
+        0.3825,
+        0.5058
+      ],
+      "bbox_min": [
+        -0.3347,
+        -0.1913,
+        0.0
+      ],
+      "bbox_max": [
+        0.3347,
+        0.1913,
+        0.5058
+      ],
+      "materials": [
+        "MAT_Cardboard",
+        "MAT_Cardboard_Inside"
+      ],
+      "textures_copied": [],
+      "reimport": {
+        "id": "CardboardBox_Open",
+        "reimport_dims_blender_xyz": [
+          0.6694,
+          0.3825,
+          0.5058
+        ],
+        "reimport_min": [
+          -0.3347,
+          -0.1913,
+          -0.0
+        ],
+        "reimport_max": [
+          0.3347,
+          0.1913,
+          0.5058
+        ],
+        "reimport_materials": [
+          {
+            "name": "MAT_Cardboard",
+            "alpha_imported": 1.0,
+            "base": [
+              0.411,
+              0.201,
+              0.081,
+              1.0
+            ],
+            "image": null
+          },
+          {
+            "name": "MAT_Cardboard_Inside",
+            "alpha_imported": 1.0,
+            "base": [
+              0.33,
+              0.16,
+              0.065,
+              1.0
+            ],
+            "image": null
+          }
+        ]
+      }
+    }
+  ]
+}
