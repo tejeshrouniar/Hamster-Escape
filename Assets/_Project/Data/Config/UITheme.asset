@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45fc9d7b0e5d9764b8345dfe30addb48, type: 3}
+  m_Name: UITheme
+  m_EditorClassIdentifier: HamsterEscape.Project.Runtime::HamsterEscape.Data.UITheme
+  _primaryAccent: {r: 0.9098039, g: 0.60784316, b: 0.23529412, a: 1}
+  _panelCream: {r: 0.972549, g: 0.9372549, b: 0.8745098, a: 1}
+  _kraftTan: {r: 0.7882353, g: 0.62352943, b: 0.43137255, a: 1}
+  _inkDark: {r: 0.18039216, g: 0.13333334, b: 0.105882354, a: 1}
+  _tapeGrey: {r: 0.72156864, g: 0.69803923, b: 0.6509804, a: 1}
+  _wetBlue: {r: 0.35686275, g: 0.56078434, b: 0.7254902, a: 1}
+  _hazardRed: {r: 0.7882353, g: 0.30588236, b: 0.22745098, a: 1}
+  _seedGold: {r: 0.9490196, g: 0.75686276, b: 0.30588236, a: 1}

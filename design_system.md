@@ -15,7 +15,7 @@
 
 1. **Kraft-paper cozy diorama.** Cardboard, cream paper, warm lamps, soft rounded shapes and toy-like proportions. Nothing harsh, glossy or hyper-real.
 2. **Readable first, pretty second.** The player must be able to tell at a glance what is chewable, taped, wet, reinforced, dangerous or interactive — before any prompt appears.
-3. **Chunky and tactile.** Thick outlines on UI, squash-and-stretch on Pip, crumbs and tape curls on interactions, satisfying weight on buttons.
+3. **Chunky and tactile.** Thick outlines on UI, squash-and-stretch on Kittu, crumbs and tape curls on interactions, satisfying weight on buttons.
 4. **Warm stage, cool background.** Warm kraft/amber foreground; cool sky/blue-green background and shadows for depth. Sunflower yellow is reserved for reward and focus.
 5. **Quiet interface.** HUD is almost invisible until needed. Story is shown, not explained. Prompts use fewer than eight words.
 6. **Accessible by default.** Contrast-checked text, shape cues in addition to color, readable type, keyboard/gamepad focus with touch parity, safe-area-aware layouts, motion that can be reduced (screen shake off).
@@ -27,7 +27,7 @@
 - **Title:** "Hamster Escape" set in Fredoka Bold, cream (#FFF6E5) with a cocoa (#2E2118) drop shadow/extrude, sitting on a slightly tilted kraft cardboard label. A small sunflower seed replaces the dot if a decorative mark is needed.
 - **Tagline (optional marketing):** *Small paws. Big appetite. One very chewy way out.*
 - **Logo files:** `Assets/_Project/Art/UI/Sprites/Logo_Title.png` (and `Logo_Title@2x.png`), plus `AppIcon_512.png` later.
-- **Mascot mark:** Pip's head peeking over a chewed cardboard edge — used on the app icon, main menu scene, level-complete stamp and loading fade.
+- **Mascot mark:** Kittu's head peeking over a chewed cardboard edge — used on the app icon, main menu scene, level-complete stamp and loading fade.
 - **Tone of voice:** Warm, lightly mischievous, concise. Sentence case for buttons and prompts. No memes, no sarcasm at the player, no exclamation-mark spam. Prompts are authored with device-neutral tokens, e.g. "Hold {Chew} to chew" (never hardcoded key labels).
 
 ---
@@ -50,8 +50,8 @@
 | `sunflower-300` | `#FFD766` | Accent highlight, hover |
 | `sunflower-400` | `#F6C445` | Primary action, seeds, focus reward |
 | `sunflower-600` | `#C8931A` | Sunflower shadow/edge |
-| `carrot-500` | `#E8893A` | Pip's fur, playful accent |
-| `carrot-600` | `#C56E25` | Pip shadow / accent pressed |
+| `carrot-500` | `#E8893A` | Kittu's fur, playful accent |
+| `carrot-600` | `#C56E25` | Kittu shadow / accent pressed |
 | `leaf-400` | `#7DB25E` | Garden foliage highlight |
 | `leaf-600` | `#4E7D3F` | Success, foliage shadow |
 | `sky-300` | `#A9DCE3` | Background sky, cool highlight |
@@ -95,7 +95,7 @@
 
 | Element | Colors | Shape / motion cue (never color alone) |
 | --- | --- | --- |
-| Pip | `carrot-500` fur, `cream-50` belly/muzzle, `cocoa-900` eyes/nose, `sunflower-300` inner ear | Big-eared silhouette, buck teeth |
+| Kittu | `carrot-500` fur, `cream-50` belly/muzzle, `cocoa-900` eyes/nose, `sunflower-300` inner ear | Big-eared silhouette, buck teeth |
 | Normal cardboard | `kraft-500` face, `kraft-300` top highlight, `kraft-700` side faces | Plain slab with corrugation edges |
 | Wet cardboard | `#7B5638` body, `water-500`/`water-200` damp edges | Darker, drooping corners, hanging drip particles, occasional ripple |
 | Tape strip | `tape-300`/`tape-500` band, `tape-700` edge | Cross-hatched strip; loose corner is a curled `cream-50` dog-ear with a moving `sunflower-400` tab prompt when in range |
@@ -205,7 +205,7 @@ Canvas sorting: `Background` (diorama) → `HUD` (lowest canvas layer above worl
 
 ### 6.1 Rendering model (see Architecture ADR-001)
 
-- **Camera:** Orthographic, side-on, looking along +Z. Ortho size **3.6** world units, Z = −10. 16:9 reference; Pip occupies ~8.3% of screen height. Ortho size stays 3.6 across aspects: 19.5:9/21:9 show extra horizontal space and 4:3 shows less, guarded by `CameraZone` bounds and ≥20% background bleed on wide aspects.
+- **Camera:** Orthographic, side-on, looking along +Z. Ortho size **3.6** world units, Z = −10. 16:9 reference; Kittu occupies ~8.3% of screen height. Ortho size stays 3.6 across aspects: 19.5:9/21:9 show extra horizontal space and 4:3 shows less, guarded by `CameraZone` bounds and ≥20% background bleed on wide aspects.
 - **Gameplay plane:** X = horizontal, Y = vertical, Z = 0. Gameplay and colliders only move in X/Y.
 - **Rendering path:** URP **2D Renderer** with Unity 6's 3D-in-2D support:
   - 3D meshes use Shader Graph materials based on **Sprite Lit / Sprite Unlit / Sprite Custom Lit** with **Sort 3D As 2D Compatible** enabled in Graph Settings.
@@ -213,7 +213,7 @@ Canvas sorting: `Background` (diorama) → `HUD` (lowest canvas layer above worl
   - World illumination comes from **2D Lights** (Global Light 2D + Point Light 2D). No 3D lights and no real-time 3D shadows.
   - See [Architecture.md](Architecture.md) ADR-001 for verification and fallback.
 - **Depth staging:** Background diorama at Z = +5…+25, gameplay at Z = 0 (±0.3 visual thickness), foreground silhouettes at Z = −2…−4. Because orthographic projection has no true perspective parallax, background and foreground layers scroll via `ParallaxLayer` scripts, not by camera perspective.
-- **Flipping:** Pip and other characters flip by rotating their visual root 180° around Y (never negative scale on physics or colliders, and keep UI/child VFX off the flipped root).
+- **Flipping:** Kittu and other characters flip by rotating their visual root 180° around Y (never negative scale on physics or colliders, and keep UI/child VFX off the flipped root).
 
 ### 6.2 Sorting layers and Y-sorting
 
@@ -222,7 +222,7 @@ Sorting layers (to be created in Tags & Layers, in this order):
 1. `BackgroundFar` — painted sky/garden backdrop meshes.
 2. `BackgroundMid` — far shelves, windows, wallpaper.
 3. `BackgroundNear` — props just behind the play lane (lamps, pipes, crates).
-4. `Gameplay` — cardboard grids, pushable boxes, Pip, pickups, gates, props on the play plane.
+4. `Gameplay` — cardboard grids, pushable boxes, Kittu, pickups, gates, props on the play plane.
 5. `VFX` — particles, chew crumbs, tape curls, dust (some VFX can sit on Gameplay/Background as authored).
 6. `Foreground` — out-of-focus silhouette props passing in front (parallax, non-colliding).
 7. `UIWorld` — world-space prompts/indicators if any (usually use HUD instead).
@@ -232,17 +232,17 @@ Sorting layers (to be created in Tags & Layers, in this order):
 ### 6.3 Shape language and craft rules
 
 - **Silhouette:** chunky, rounded, low-frequency shapes. Boxes have slightly imperfect, softened edges; props are toy-like with a handmade feel.
-- **Facets:** flat shading, visible triangular/quad facets, deliberately low-poly. No bumpy noise, no photoreal materials. Use bevels on hero pieces (Pip, wheel, water bottle) to catch facet lighting.
+- **Facets:** flat shading, visible triangular/quad facets, deliberately low-poly. No bumpy noise, no photoreal materials. Use bevels on hero pieces (Kittu, wheel, water bottle) to catch facet lighting.
 - **Cardboard logotype:** every cardboard surface reads as cardboard: corrugated edge strips on tile sides (a 3-layer wavy line motif), kraft mid-tone faces, lighter top facets and darker side facets.
-- **Proportions:** Pip's head+ears ≈ 50% of total height; body round; paws tiny. Props can be 15–25% chunkier than real-world equivalents so silhouettes read at small camera scale.
-- **Scale reference:** 1 unit = 1 m. Cardboard tile 0.5×0.5×~0.14. Design target: Pip ~0.6 tall, ~0.55 wide including ears; the delivered `SM_Hamster_Pip.fbx` (measured bounds in [Tools/ModelPipeline/README.md](Tools/ModelPipeline/README.md)) is the working visual, faces +X and is fitted under `VisualRoot` without changing the 0.34×0.38 gameplay collider. Pushable box 0.9×0.9×0.6 (visual); exercise wheel diameter ~1.8; gate opening ≥ 1.5 units tall × 1.5 units wide. Delivered static cardboard/prop meshes (`SM_CardboardBox_*`, carrot, cucumber, grapes, hay) are listed in the same README.
+- **Proportions:** Kittu's head+ears ≈ 50% of total height; body round; paws tiny. Props can be 15–25% chunkier than real-world equivalents so silhouettes read at small camera scale.
+- **Scale reference:** 1 unit = 1 m. Cardboard tile 0.5×0.5×~0.14. Design target: Kittu ~0.6 tall, ~0.55 wide including ears; the delivered `SM_Hamster_Pip.fbx` (measured bounds in [Tools/ModelPipeline/README.md](Tools/ModelPipeline/README.md)) is the working visual, faces +X and is fitted under `VisualRoot` without changing the 0.34×0.38 gameplay collider. Pushable box 0.9×0.9×0.6 (visual); exercise wheel diameter ~1.8; gate opening ≥ 1.5 units tall × 1.5 units wide. Delivered static cardboard/prop meshes (`SM_CardboardBox_*`, carrot, cucumber, grapes, hay) are listed in the same README.
 - **No clutter in the play lane:** background richness stays behind Z > +4 or above/below the path. Playable surfaces use clear kraft/cream contrast.
 
 ### 6.4 Geometry and texture budgets
 
 | Category | Triangle budget | Materials | Texture |
 | --- | --- | --- | --- |
-| Pip (hero) | ≤ 3,000 tris | 1–2 | None or ≤ 512 palette |
+| Kittu (hero) | ≤ 3,000 tris | 1–2 | None or ≤ 512 palette |
 | Cat paw + cat bed | ≤ 1,500 tris | 1–2 | ≤ 512 |
 | Gameplay props (wheel, gate, bottle, box) | 150–1,200 tris each | 1–2 | ≤ 512 (optional) |
 | Cardboard tile mesh | ≤ 40 tris | 1 shared (+1 overlay) | None (tileable edge detail optional) |
@@ -251,18 +251,18 @@ Sorting layers (to be created in Tags & Layers, in this order):
 
 - Textures: 128–512 px typical, 1024 max, sRGB, no normal/roughness/metallic maps. Prefer flat colors or small palette textures; vertex colors optional.
 - Shaders: `SG_LowPoly2D_Lit` (base color, shadow tint/ambient tint, optional rim amount for hero), `SG_LowPoly2D_Unlit` (backgrounds, VFX, glow), both with **Sort 3D As 2D Compatible**. Blob shadow uses an unlit soft-alpha material on a quad/sprite.
-- Blob shadows: soft ellipse, `cocoa-900` at 22–28% alpha, ~0.55×0.25 units under Pip, ~0.8×0.35 under boxes and props. Keep as a child of the entity root (not the flipped visual root), sorting order just below the entity. Remove/hide when a cardboard tile is chewed away.
+- Blob shadows: soft ellipse, `cocoa-900` at 22–28% alpha, ~0.55×0.25 units under Kittu, ~0.8×0.35 under boxes and props. Keep as a child of the entity root (not the flipped visual root), sorting order just below the entity. Remove/hide when a cardboard tile is chewed away.
 - No Unity 3D real-time shadows, no reflection probes, no 3D post-processing stack required. Optional subtle 2D vignette via UI overlay or volume if free.
 - **Mobile budgets:** ASTC texture compression on Android/iOS, max 4 active 2D lights, MSAA 2x max (off is acceptable), and capped particle counts per VFX. Physical-device performance targets are in `Architecture.md` Section 14.
 
 ### 6.5 FBX and asset intake rules
 
 - **Delivered baseline (2026-12-24):** static low-poly models are already converted into `Assets/_Project/Art/` using **Blender 5.3.1** and `Tools/ModelPipeline/convert_models.py`. Exact command, measured sizes and notes live in [Tools/ModelPipeline/README.md](Tools/ModelPipeline/README.md). Raw deliveries stay in `Assets/ThirdParty/Incoming/HamsterModels/` and are never referenced by scenes.
-  - Pip: `Art/Characters/Hamster/Models/SM_Hamster_Pip.fbx` + `Art/Characters/Hamster/Textures/TEX_Hamster_Pip.png`.
+  - Kittu: `Art/Characters/Hamster/Models/SM_Hamster_Pip.fbx` + `Art/Characters/Hamster/Textures/TEX_Hamster_Pip.png`.
   - Cardboard: `Art/Environment/Cardboard/Models/SM_CardboardBox_Open.fbx`, `SM_CardboardBox_Single.fbx`, `SM_CardboardBox_SingleRectangle.fbx`, `SM_CardboardBox_Stack_A.fbx`, `SM_CardboardBox_Stack_B.fbx`.
   - Props: `Art/Environment/Props/Models/SM_Carrot.fbx`, `SM_Cucumber.fbx`, `SM_Grapes.fbx`, `SM_Hay_Sheaf.fbx`.
-- **Pipeline conventions:** binary FBX, exported `-Z` forward / `+Y` up, transforms applied (scale 1, rotation 0), pivot at feet/ground centre, flat-shaded low-poly facets, clean `MAT_*` material names (Blender Principled BSDF). Pip is rotated to face **+X**; the source `Mesh_Hamster.obj` was squashed 3:1 into the chubby Pip silhouette. Re-run from the repo root with the Blender command in the README; do not hand-edit generated FBX files.
-- **Unity material remap (mandatory):** Unity does not render Blender Principled FBX materials correctly in the URP 2D Renderer. On import, every delivered FBX must be remapped to URP 2D-compatible shared `MAT_*` materials (built on `SG_LowPoly2D_Lit` for gameplay/Pip or `SG_LowPoly2D_Unlit` for backgrounds/VFX) so nothing renders magenta or invisible. Prefer shared palette materials over per-asset materials.
+- **Pipeline conventions:** binary FBX, exported `-Z` forward / `+Y` up, transforms applied (scale 1, rotation 0), pivot at feet/ground centre, flat-shaded low-poly facets, clean `MAT_*` material names (Blender Principled BSDF). Kittu is rotated to face **+X**; the source `Mesh_Hamster.obj` was squashed 3:1 into the chubby Kittu silhouette. Re-run from the repo root with the Blender command in the README; do not hand-edit generated FBX files.
+- **Unity material remap (mandatory):** Unity does not render Blender Principled FBX materials correctly in the URP 2D Renderer. On import, every delivered FBX must be remapped to URP 2D-compatible shared `MAT_*` materials (built on `SG_LowPoly2D_Lit` for gameplay/Kittu or `SG_LowPoly2D_Unlit` for backgrounds/VFX) so nothing renders magenta or invisible. Prefer shared palette materials over per-asset materials.
 - **Rig/animation status:** delivered FBX files are **static meshes** with no rigs, skins or clips. Procedural motion is the shipped baseline (Section 7.3); keep optional Animator hooks on prefabs for later rigged deliveries.
 - **Location & naming:** final assets live in `Assets/_Project/Art/...`; raw user deliveries go to `Assets/ThirdParty/Incoming/<delivery-name>/`, are reviewed/licensed, then converted or copied into `_Project` (or kept in `ThirdParty/<PackName>/` with attribution). Naming: `SM_<Subject>_<Variant>` (e.g. `SM_Hamster_Pip`, `SM_CardboardBox_Single`), textures `TEX_<Subject>_<Purpose>`, materials `MAT_<Subject>_<Variant>`, animations `ANIM_Hamster_<State>`, controllers `AC_<Subject>`, prefabs `PF_<Category>_<Name>`, ScriptableObjects `SO_<Name>`, scenes `Level_##_<Name>`.
 - **Unity import defaults:** Scale Factor 1 (adjust only if Blender→Unity unit conversion requires it; record the decision), Mesh Compression Medium, Read/Write Off, Optimize Mesh on, Generate Colliders **off** (we add 2D colliders manually), Import Cameras/Lights off, Materials remapped as above. If rigged FBX clips arrive later: rig Animation Type **Generic**, Root Motion **off**, Loop Time set per clip.
@@ -285,7 +285,7 @@ Sorting layers (to be created in Tags & Layers, in this order):
 | Wet transition | Ripple ring + 4–6 falling droplets after soak | 0.5 s |
 | Seed pickup | 8–10 sunflower sparkles in a quick burst, icon arcs toward HUD seed counter | 0.35 s world + 0.25 s HUD pulse |
 | Checkpoint | Soft vertical lantern glow pulse | 0.5 s |
-| Respawn | Pip pops in with small dust puff (squash 1.15, 0.85 → 1.0) | 0.18 s after fade-in |
+| Respawn | Kittu pops in with small dust puff (squash 1.15, 0.85 → 1.0) | 0.18 s after fade-in |
 | Cat swipe | Grow shadow, purr caption + audio, claw flash on active frames, impact dust | Telegraph ≥ 0.6 s before active swipe |
 | Gate latch | Small dust burst from rails, green latch glow | Gate travel 0.8–1.2 s |
 
@@ -295,14 +295,14 @@ All VFX use unlit or alpha-blended materials; keep transparency overdraw low and
 
 ## 7. Character and Animation Direction
 
-### 7.1 Pip design checklist
+### 7.1 Kittu design checklist
 
 - Golden-orange body (`carrot-500`) with `cream-50` belly and muzzle, dark cocoa eyes with a single white glint, tiny pink nose, big round ears with warm inner ear, oversized front teeth (`cream-50`, slightly warm edge), stubby paws and tail.
 - Resting pose: alert, upright on hind legs or perched on all fours — must read as a hamster at 90 px tall. Large ears + buck teeth are the identity.
 - Expression changes are minimal (blink, happy eyes on celebrate). No facial rig required for MVP; ear/teeth motion is procedural.
 - **Delivered model (working baseline):** `SM_Hamster_Pip.fbx` (static, faces +X, palette texture `TEX_Hamster_Pip.png`; measured bounds in the pipeline README). It is remapped to URP `MAT_*` materials and animated procedurally until optional rigged clips arrive.
 
-### 7.2 Animation states (Pip)
+### 7.2 Animation states (Kittu)
 
 These states define the optional Animator contract and the cues the procedural backend reproduces. The delivered FBX has no rig or clips, so Section 7.3 is the shipped implementation for now.
 
@@ -320,7 +320,7 @@ These states define the optional Animator contract and the cues the procedural b
 
 - **Animator parameters:** `Speed` (float, absolute horizontal speed), `Grounded` (bool), `VerticalSpeed` (float), `IsChewing` (bool), `Respawn` (trigger), `Celebrate` (trigger). No root motion. Transitions: 0.06 s for locomotion, 0.04 s into Chew, 0.08 s out of Chew; loco states have Exit Time = 0; one-shots use exit time.
 - **Facing** is handled by `PlayerVisuals` rotating the visual root 0°/180° around Y; the Animator must not key the visual root's world rotation or scale X.
-- **Tooth contact:** chewing animation's forward lunge must align with the bite point used by `PlayerChewer` (snout offset ≈ 0.22 forward, 0.02 up from entity origin; target tile center is 0.25 + 0.25 = ~0.5 forward from Pip center when adjacent).
+- **Tooth contact:** chewing animation's forward lunge must align with the bite point used by `PlayerChewer` (snout offset ≈ 0.22 forward, 0.02 up from entity origin; target tile center is 0.25 + 0.25 = ~0.5 forward from Kittu center when adjacent).
 
 ### 7.3 Shipped procedural backend (static FBX baseline)
 
@@ -351,7 +351,7 @@ Both backends expose the same API (`SetLocomotion`, `SetChewing`, `PlayRespawn`,
 
 | Screen | When | Key elements | Exit paths |
 | --- | --- | --- | --- |
-| Splash / fade | App start | Cream screen with small Pip mark, 0.6–1.0 s, data load | Main Menu |
+| Splash / fade | App start | Cream screen with small Kittu mark, 0.6–1.0 s, data load | Main Menu |
 | Main Menu | Boot / return | Diorama backdrop, logo, Play/Continue, Level Select, Settings, Quit (hidden on Android/iOS), version label, total seeds `x/15`; safe-area fitted | Play → intro/level; Level Select; Settings |
 | Intro cards | First Play only (skippable) | 3 paper cards, still art, 1–2 lines each, progress dots, `Skip` button/hint | Level 1 |
 | Level title card | Level load | Paper banner: "Level 1" eyebrow, title, subtitle, tap/`Interact` to skip | Auto after 1.8 s |
@@ -368,7 +368,7 @@ Both backends expose the same API (`SetLocomotion`, `SetChewing`, `PlayRespawn`,
 ```
 MAIN MENU                                  PAUSE
 ┌──────────────────────────────────────┐   ┌──────────────────────────────────────┐
-│  [diorama: Pip peeking from box]     │   │  (dimmed game, cocoa 65%)            │
+│  [diorama: Kittu peeking from box]     │   │  (dimmed game, cocoa 65%)            │
 │                                      │   │      ┌──────────────────────┐        │
 │   HAMSTER ESCAPE                     │   │      │ Paused               │        │
 │   Small paws. Big appetite.          │   │      │ Level 2 · Seeds 1/3  │        │
@@ -495,7 +495,7 @@ TOUCH LAYOUT (landscape phone, insets follow Screen.safeArea)
 
 | Context | Style | Examples |
 | --- | --- | --- |
-| Story cards | Quiet, whimsical, one or two short sentences | "Pip had a box. It was a very nice box." / "In the morning, the box was going in the recycling." / "Pip was hungry. And Pip had a plan." |
+| Story cards | Quiet, whimsical, one or two short sentences | "Kittu had a box. It was a very nice box." / "In the morning, the box was going in the recycling." / "Kittu was hungry. And Kittu had a plan." |
 | Tutorial prompts | Verb-first, ≤ 7 words, include a device token (never hardcode keys) | "Hold {Chew} to chew", "Aim up and chew", "Loose tape? Chew the corner", "Press {Interact} to hop in", "Hold {Move} to run", "Push the box" |
 | Context hints | One short sentence, no scolding | "This cardboard is too tough to chew.", "Wait for the paw to pass.", "The water made the cardboard soft!" |
 | Buttons | Sentence case, verb-first | "Play", "Continue", "Level select", "Restart checkpoint", "Next level", "Main menu" |
@@ -523,7 +523,7 @@ Avoid: sarcasm at the player, lore dumps, more than one exclamation mark, all-ca
 
 **Resolved (user confirmed 2026-12-24):**
 - **Camera (Q4):** straight-on orthographic side view; no perspective tilt.
-- **Pip/animation (Q5):** delivered FBX models are static low-poly meshes with no rigs/clips; procedural motion ships now and optional Animator hooks stay for later clips.
+- **Kittu/animation (Q5):** delivered FBX models are static low-poly meshes with no rigs/clips; procedural motion ships now and optional Animator hooks stay for later clips.
 - **Final art/audio (Q6):** user supplies final art and audio; CC0/generated placeholders are acceptable meanwhile and must be marked/license-noted.
 
 **Still open (low impact, non-blocking):**
@@ -535,5 +535,5 @@ Avoid: sarcasm at the player, lore dumps, more than one exclamation mark, all-ca
 
 | Date | Version | Change | By |
 | --- | --- | --- | --- |
-| 2026-12-24 | 1.0 | Baseline design system: palette and contrast checks, typography, spacing/motion, 2.5D rendering/sorting art direction, Pip animation spec and FBX intake, UI screens/components, audio direction, copy style. | Spec-driven bootstrap |
+| 2026-12-24 | 1.0 | Baseline design system: palette and contrast checks, typography, spacing/motion, 2.5D rendering/sorting art direction, Kittu animation spec and FBX intake, UI screens/components, audio direction, copy style. | Spec-driven bootstrap |
 | 2026-12-24 | 1.1 | Incorporated Q1–Q7 decisions: mobile landscape/touch controls + safe-area/responsive layouts and touch UI components/prompts; static delivered FBX baseline with Blender 5.3.1 pipeline paths and mandatory URP material remap; procedural motion marked shipped, optional Animator retained; user-supplied final art/audio with placeholders accepted; touch accessibility/audio lifecycle; design questions resolved. | Docs update pass |

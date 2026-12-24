@@ -194,7 +194,7 @@ A task is done only when all applicable items are true:
 
 - Unity **6000.6.0f1**, URP **17.6** with existing **2D Renderer**; 3D-in-2D approach chosen (ADR-001) pending validation spike **T-102**.
 - Input System **1.20** only; UGUI **2.6** + TMP; Unity Test Framework **1.8**; no new packages planned.
-- Game: **Hamster Escape**, working protagonist **Pip**, 5 levels, ~20 minutes, Windows PC primary (**TBD** user confirmation on final platform).
+- Game: **Hamster Escape**, working protagonist **Kittu**, 5 levels, ~20 minutes, Windows PC primary (**TBD** user confirmation on final platform).
 - Working title/tagline and open questions Q1–Q7 are tracked in `prd.md` Section 10.
 - Folder structure under `Assets/_Project/` is established in `Architecture.md` Section 4; unused leaf folders contain `.gitkeep` until populated via Unity Editor.
 

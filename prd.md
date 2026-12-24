@@ -14,7 +14,7 @@
 
 ## 1. High Concept
 
-**Hamster Escape** is a cozy, short 2.5D puzzle-platformer about a small hamster with very big teeth. Trapped in a pet-shop cardboard box, Pip chews tunnels through boxes, shelves and barricades, solves physical cardboard-and-water puzzles, and escapes to a sunny garden.
+**Hamster Escape** is a cozy, short 2.5D puzzle-platformer about a small hamster with very big teeth. Trapped in a pet-shop cardboard box, Kittu chews tunnels through boxes, shelves and barricades, solves physical cardboard-and-water puzzles, and escapes to a sunny garden.
 
 - **Genre:** 2.5D side-view puzzle-platformer (2D gameplay plane, 3D low-poly diorama visuals, orthographic camera).
 - **Playtime:** 15–20 minutes critical path; about 25 minutes for all 15 collectible seeds.
@@ -59,26 +59,26 @@
 
 ### 4.1 Story (wordless, told through title cards and staging)
 
-Pip is the last hamster left in a pet shop. Every other animal has found a home. Tomorrow the shop will be cleaned out and Pip's box will be thrown away with the recycling. Pip does not intend to wait.
+Kittu is the last hamster left in a pet shop. Every other animal has found a home. Tomorrow the shop will be cleaned out and Kittu's box will be thrown away with the recycling. Kittu does not intend to wait.
 
-At night, Pip wakes inside a shipping box, chews out, and travels through the shop's stockroom, back room, cleaning corner and shop floor. The cat sleeping by the front door is the final obstacle. Beyond the cat flap lies a garden full of sunflowers — and home.
+At night, Kittu wakes inside a shipping box, chews out, and travels through the shop's stockroom, back room, cleaning corner and shop floor. The cat sleeping by the front door is the final obstacle. Beyond the cat flap lies a garden full of sunflowers — and home.
 
 **Opening title cards (3 stills, skippable):**
 
-1. "Pip had a box. It was a very nice box."
+1. "Kittu had a box. It was a very nice box."
 2. "In the morning, the box was going in the recycling."
-3. "Pip was hungry. And Pip had a plan."
+3. "Kittu was hungry. And Kittu had a plan."
 
-**Ending (in-engine tableau, ~15 seconds):** Pip sits in a sunflower patch outside the shop, a small chewed cardboard box behind them. Text: *"Home wasn't inside the box."* Then credits and main menu.
+**Ending (in-engine tableau, ~15 seconds):** Kittu sits in a sunflower patch outside the shop, a small chewed cardboard box behind them. Text: *"Home wasn't inside the box."* Then credits and main menu.
 
 ### 4.2 Characters
 
 | Character | Role | Description |
 | --- | --- | --- |
-| **Pip** | Player | Small golden-orange hamster, cream belly, oversized ears, two prominent buck teeth. Brave, hungry, easily distracted by sunflower seeds. No spoken dialogue; squeaks and munching sounds only. |
+| **Kittu** | Player | Small golden-orange hamster, cream belly, oversized ears, two prominent buck teeth. Brave, hungry, easily distracted by sunflower seeds. No spoken dialogue; squeaks and munching sounds only. |
 | **The Shop Cat** | Final obstacle (not an enemy AI) | Sleepy orange tabby who guards the shop front. Only a giant paw swipes out periodically from a cat bed; a timed hazard, nothing more. |
 
-Naming note: "Pip" is a working name and can be changed without architectural impact (see Section 14).
+Naming note: "Kittu" is a working name and can be changed without architectural impact (see Section 14).
 
 ### 4.3 Setting
 
@@ -143,8 +143,8 @@ This is the signature mechanic. Cardboard is built on a **0.5 × 0.5 unit tile g
 
 **Chewing rules**
 
-1. The player holds **Chew** and a direction (or nothing, to use facing direction). A 4-directional aim picks the tile slot directly adjacent to Pip's snout/feet in front of the aim direction.
-2. If a chewable target is in range and the player is **grounded**, Pip roots in place (zero horizontal velocity) and bites it. Jump cancels chewing; releasing Chew pauses progress; moving without holding Chew cancels.
+1. The player holds **Chew** and a direction (or nothing, to use facing direction). A 4-directional aim picks the tile slot directly adjacent to Kittu's snout/feet in front of the aim direction.
+2. If a chewable target is in range and the player is **grounded**, Kittu roots in place (zero horizontal velocity) and bites it. Jump cancels chewing; releasing Chew pauses progress; moving without holding Chew cancels.
 3. Chewing works **only while grounded** (standing on ground, a box, or the floor of a tunnel). Aim up to chew the ceiling while standing below it; aim down to chew the floor. This keeps physics predictable.
 4. A **bite progress ring** appears at the bite point, and the target visibly dents/cracks before breaking. Full progress removes one tile (or peels one tape strip) and immediately disables its collider.
 5. On release, chew progress decays in 0.25 s instead of resetting instantly (forgiving input). If the target becomes invalid, progress resets.
@@ -167,7 +167,7 @@ This is the signature mechanic. Cardboard is built on a **0.5 × 0.5 unit tile g
 **Grid constraints**
 
 - Tile colliders are individual `BoxCollider2D`s, disabled on removal.
-- A one-tile-high tunnel is 0.5 units tall. Pip's collider is 0.34 × 0.38 units, leaving 0.12 units of clearance. Visual height (with ears) is ~0.6 units so Pip overlaps the tunnel edges slightly for a snug, readable look.
+- A one-tile-high tunnel is 0.5 units tall. Kittu's collider is 0.34 × 0.38 units, leaving 0.12 units of clearance. Visual height (with ears) is ~0.6 units so Kittu overlaps the tunnel edges slightly for a snug, readable look.
 - Tiles are static; they never fall by themselves. Falling boxes are separate `Rigidbody2D` objects whose supports are chewed away.
 
 ### 6.5 Other Interactions
@@ -178,7 +178,7 @@ This is the signature mechanic. Cardboard is built on a **0.5 × 0.5 unit tile g
 | Peel | Tape strip | See 6.4. Loose corner is always visually distinct and marked with a small peeling-tab icon when in chew range. |
 | Run | Exercise wheel | Walk up to a free wheel and press **Interact** to hop in. Hold left/right to spin it; Jump or Interact hops out. Charge builds from 0→100% in about 4 s. On full charge, the linked gate latches open permanently. Brief interruptions of up to 1 s do not reset the charge. |
 | Soak | Water bottle | Some bottles sit in chewable cardboard cradles. Chewing the cradle drops/tips the bottle; water soaks its soak area, turning cardboard Wet and loosening tape. |
-| Wait | Cat paw hazard | A telegraphed, fixed-cycle swipe. Purr/tail twitch + shadow + audio cue precede the swipe by ≥0.6 s; active swipe lasts ~0.35 s; full cycle ~2.6 s. Contact during the active window respawns Pip at the last checkpoint. |
+| Wait | Cat paw hazard | A telegraphed, fixed-cycle swipe. Purr/tail twitch + shadow + audio cue precede the swipe by ≥0.6 s; active swipe lasts ~0.35 s; full cycle ~2.6 s. Contact during the active window respawns Kittu at the last checkpoint. |
 
 ### 6.6 Fail, Respawn and Checkpoints
 
@@ -196,7 +196,7 @@ This is the signature mechanic. Cardboard is built on a **0.5 × 0.5 unit tile g
 
 ### 6.8 Camera and World Scale
 
-- **World scale:** 1 Unity unit = 1 meter. Cardboard tile = 0.5 units. Pip visual height ≈ 0.6 units, collider 0.34 × 0.38 units.
+- **World scale:** 1 Unity unit = 1 meter. Cardboard tile = 0.5 units. Kittu visual height ≈ 0.6 units, collider 0.34 × 0.38 units.
 - **Camera:** side-on orthographic camera on the X/Y plane, looking along +Z toward the action, placed at Z = −10. **Orthographic size = 3.6** (7.2 units tall, 12.8 units wide at 16:9). Damped follow with horizontal lookahead (~1.4 units) and room bounds defined by camera zones. Vertical follow is gentle so jumping does not jolt the camera.
 - **Illusion:** 3D low-poly models sit on the play plane at Z≈0, with background diorama sets at Z = 5…25 and foreground props at Z = −1…−3. There are no visual 3D real-time shadows; soft blob shadows anchor every character and prop to the 2D plane.
 - **Resolution:** reference 16:9 landscape; camera bounds clamp to the current aspect and UI adapts from 4:3 to 21:9 (including 19.5:9 phones) with safe-area insets. No pixel-perfect rendering requirement.
@@ -227,7 +227,7 @@ Five compact levels; each title is shown on a paper-style title card at level st
 
 ### 7.1 Level 1 — The Box (tutorial)
 
-- **Setting:** Inside Pip's shipping box, early dawn light, packing peanuts and shredded paper.
+- **Setting:** Inside Kittu's shipping box, early dawn light, packing peanuts and shredded paper.
 - **Critical path beats:**
   1. Wake-up beat; move prompt. Walk to the right wall, marked with a chew glyph. Prompt: "Hold [Chew] to chew".
   2. Chew through one normal wall tile, jump a small step.
@@ -301,7 +301,7 @@ Five compact levels; each title is shown on a paper-style title card at level st
 
 - **Music:** cozy acoustic palette (ukulele, marimba, glockenspiel, soft brushes, upright bass), one gentle loop per level mood, shorter main-menu theme, warm full ending theme. Music ducks slightly while pause is open.
 - **SFX:** chewy, tactile and pitched for satisfaction — layered munch loop that rises in pitch, cardboard crack on tile break, crisp tape peel, box thud, wheel squeak, water glug, seed chime, cat purr/swipe, gate latch, checkpoint bell, UI clicks.
-- **Voice:** none; Pip's squeaks are short synthesized/recorded chirps. No spoken dialogue.
+- **Voice:** none; Kittu's squeaks are short synthesized/recorded chirps. No spoken dialogue.
 - **Captions:** optional closed captions for gameplay-critical cues (`[cat growls]`, `[bottle tips]`, `[wheel clicks into place]`, `[water splashes]`).
 
 Detailed visual and audio direction lives in [design_system.md](design_system.md).
@@ -313,7 +313,7 @@ Detailed visual and audio direction lives in [design_system.md](design_system.md
 - Unity **6000.6.0f1** with URP **17.6**, Input System **1.20**, 2D physics, UGUI/TextMeshPro, Unity Test Framework **1.8**. **No additional packages** are required or planned for the baseline (Q7).
 - Build targets: **Windows x64, Android and iOS**; mobile is **landscape-only** with touch controls and safe-area UI. See [Architecture.md](Architecture.md) ADR-005/ADR-009.
 - Rendering approach: stay on the existing **URP 2D Renderer** using Unity 6's 3D-in-2D support (compatible Shader Graph materials with **Sort 3D As 2D**, `SortingGroup` with **Sort as 2D**, 2D Lights). This must be validated by a technical spike before mass content production (see [Architecture.md](Architecture.md), ADR-001).
-- Delivered art baseline: static low-poly FBX models converted with **Blender 5.3.1** via [Tools/ModelPipeline/README.md](Tools/ModelPipeline/README.md) into `Assets/_Project/Art/` (Pip, five cardboard boxes, four props). They have **no rigs or animation clips**, so procedural motion ships until optional clips arrive. Blender Principled materials must be remapped in Unity to URP 2D-compatible shared `MAT_*` materials.
+- Delivered art baseline: static low-poly FBX models converted with **Blender 5.3.1** via [Tools/ModelPipeline/README.md](Tools/ModelPipeline/README.md) into `Assets/_Project/Art/` (Kittu, five cardboard boxes, four props). They have **no rigs or animation clips**, so procedural motion ships until optional clips arrive. Blender Principled materials must be remapped in Unity to URP 2D-compatible shared `MAT_*` materials.
 - Gameplay physics is 2D; gameplay transforms are locked to the X/Y plane. Visual-only children may be offset in Z.
 - Scripts are organized under `Assets/_Project/Scripts` with assembly definitions; all game-specific assets live under `Assets/_Project/`. Imported packs go in `Assets/ThirdParty/<PackName>/`; raw deliveries stay in `Assets/ThirdParty/Incoming/` and are never referenced by scenes.
 - Authoritative technical details, class responsibilities and folder rules are in [Architecture.md](Architecture.md).
@@ -325,8 +325,8 @@ Detailed visual and audio direction lives in [design_system.md](design_system.md
 ### Assumptions made for this baseline
 
 - **A1.** Windows x64, Android and iOS (landscape-only on mobile) are the supported targets; keyboard/mouse, gamepad and touch are all first-class input paths; English only.
-- **A2.** The playable hamster is named **Pip** and the story is the pet-shop-to-garden escape described above.
-- **A3.** The delivered art baseline is the Blender 5.3.1 converted **static** low-poly FBX set in `Assets/_Project/Art/` (Pip, five cardboard boxes, four props) with no rigs or clips; the user supplies final art/audio and CC0/generated placeholders are acceptable meanwhile.
+- **A2.** The playable hamster is named **Kittu** and the story is the pet-shop-to-garden escape described above.
+- **A3.** The delivered art baseline is the Blender 5.3.1 converted **static** low-poly FBX set in `Assets/_Project/Art/` (Kittu, five cardboard boxes, four props) with no rigs or clips; the user supplies final art/audio and CC0/generated placeholders are acceptable meanwhile.
 - **A4.** "Antigravity Helium max" is the user's coding model/tool; no engine or runtime dependency is implied.
 - **A5.** The existing template assets (`Assets/Scenes/SampleScene.unity`, `Assets/Settings/*`, `Assets/Welcome/*`) remain in place until intentionally replaced in the Editor; do not delete them blindly.
 - **A6.** No extra Unity packages will be added without asking the user (Q7 keeps the zero-new-packages baseline).
@@ -337,7 +337,7 @@ Detailed visual and audio direction lives in [design_system.md](design_system.md
 | ID | Question | Decision |
 | --- | --- | --- |
 | Q1 | Required build targets? | **Windows x64 + Android + iOS**; mobile landscape-only, on-screen touch controls via Input System, safe-area Canvas scaling. |
-| Q2 | Pip + pet-shop-to-garden story + name? | **Approved** as the working direction. |
+| Q2 | Kittu + pet-shop-to-garden story + name? | **Approved** as the working direction. |
 | Q3 | 5 levels / ~20 minutes? | **Approved**; build the Level 1 vertical slice first. |
 | Q4 | Camera angle? | **Straight-on orthographic side view** (ortho size 3.6). |
 | Q5 | Rigs and animation clips in supplied FBX? | Delivered models are **static low-poly meshes with no rigs/clips**. Procedural motion ships now; optional Animator hooks stay for later clips. |
@@ -388,7 +388,7 @@ The MVP is complete when all of the following are true:
 ## 13. Post-MVP Ideas (parked, not planned)
 
 - Additional pet-shop areas (bird cage, aquarium) with new chewable materials.
-- Cosmetic hats or fur patterns for Pip.
+- Cosmetic hats or fur patterns for Kittu.
 - Time-trial medals and speedrun timer.
 - Full input rebinding UI, touch control customization, localization.
 - Portrait-mode layouts or tablet-specific UI arrangements.
@@ -401,4 +401,4 @@ The MVP is complete when all of the following are true:
 | Date | Version | Change | By |
 | --- | --- | --- | --- |
 | 2026-12-24 | 1.0 | Baseline PRD created: concept, 5-level plan, mechanics, scope, acceptance criteria, risks and open questions. | Spec-driven bootstrap |
-| 2026-12-24 | 1.1 | Recorded user decisions Q1–Q7: Windows + Android/iOS landscape, touch controls/safe areas, Pip story, 5-level shape, orthographic camera, static FBX/procedural motion, user-supplied final art/audio with placeholders allowed, zero new packages. Updated controls, settings, tech constraints, acceptance, risks and post-MVP; Q8 workspace hold noted in Architecture/tasks. | Docs update pass |
+| 2026-12-24 | 1.1 | Recorded user decisions Q1–Q7: Windows + Android/iOS landscape, touch controls/safe areas, Kittu story, 5-level shape, orthographic camera, static FBX/procedural motion, user-supplied final art/audio with placeholders allowed, zero new packages. Updated controls, settings, tech constraints, acceptance, risks and post-MVP; Q8 workspace hold noted in Architecture/tasks. | Docs update pass |

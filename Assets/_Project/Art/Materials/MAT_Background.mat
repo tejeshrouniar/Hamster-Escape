@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: MAT_Background
-  m_Shader: {fileID: 4800000, guid: 13c02b14c4d048fa9653293d54f6e0e1, type: 3}
+  m_Shader: {fileID: 4800000, guid: cd4580e9484967047b1b6b448c086e4b, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -27,6 +27,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _MainTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -35,9 +39,15 @@ Material:
     m_Floats:
     - PixelSnap: 0
     - _EnableExternalAlpha: 0
+    - _ShadeBias: 0
+    - _ShadeContrast: 1.35
     - _ZWrite: 0
     m_Colors:
+    - _BaseColor: {r: 0.66, g: 0.8, b: 0.78, a: 1}
     - _Color: {r: 0.66, g: 0.86, b: 0.89, a: 1}
+    - _LightDir: {r: -0.35, g: 0.65, b: -0.68, a: 0}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ShadeColor: {r: 0.42, g: 0.52, b: 0.58, a: 1}
+    - _Tint: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

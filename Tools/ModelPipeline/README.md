@@ -21,13 +21,13 @@ Outputs:
 
 - Export: binary FBX, `-Z` forward / `+Y` up, transforms applied (scale 1, rotation 0), pivot at feet/ground centre,
   flat-shaded low-poly facets, custom imported normals cleared.
-- Materials: opaque, Principled BSDF, clean `MAT_*` names; Pip's palette texture is embedded in the FBX **and**
+- Materials: opaque, Principled BSDF, clean `MAT_*` names; Kittu's palette texture is embedded in the FBX **and**
   copied as `TEX_Hamster_Pip.png`.
-- Target sizes follow `design_system.md` (1 unit = 1 m, Pip ≈ 0.6 tall, tile = 0.5 units).
+- Target sizes follow `design_system.md` (1 unit = 1 m, Kittu ≈ 0.6 tall, tile = 0.5 units).
 
 | Output FBX | Source | Final size X×Y×Z (m, Blender) | Notes |
 |---|---|---|---|
-| `SM_Hamster_Pip` | `Mesh_Hamster.obj` + `Tex_Hamster.png` | 0.92 × 0.50 × 0.58 | Rotated to face +X, squashed 3:1 source body into a chubby Pip; texture fixed |
+| `SM_Hamster_Pip` | `Mesh_Hamster.obj` + `Tex_Hamster.png` | 0.92 × 0.50 × 0.58 | Rotated to face +X, squashed 3:1 source body into a chubby Kittu; texture fixed |
 | `SM_Carrot` | `carrot.obj` | 0.10 × 0.08 × 0.36 | Standing upright, leaf/root materials cleaned |
 | `SM_Cucumber` | `Cucumber_01.obj` | 0.50 × 0.25 × 0.10 | Laid along X, `d 0` materials made opaque |
 | `SM_Grapes` | `Grapes_01.obj` | 0.46 × 0.32 × 0.26 | Laid along X with stem at left |

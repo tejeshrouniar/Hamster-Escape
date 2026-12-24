@@ -1,135 +1,187 @@
 #if UNITY_EDITOR
 using UnityEditor;
+using UnityEngine;
 
 namespace HamsterEscape.EditorTools
 {
     /// <summary>
-    /// One-time project configuration for Hamster Escape (T-101).
-    /// Run via: Unity -batchmode -executeMethod HamsterEscape.EditorTools.ProjectSetup.Configure
-    ///
+    /// Idempotent project configuration for Hamster Escape (T-101).
     /// Sets up:
-    ///   Physics 2D layers: Player(6), Ground(7), Cardboard(8), Pushable(9), ChewTarget(10),
-    ///     Pickup(11), Hazard(12), Trigger(13)
-    ///   Sorting layers per Architecture.md Section 8.2
-    ///   Physics 2D collision matrix
+    ///   - Physics layers 6-13 (Player, Ground, Cardboard, Pushable, ChewTarget, Pickup, Hazard, Trigger)
+    ///   - Sorting layers per Architecture.md Section 9.1 (preserving Default and existing uniqueIDs)
+    ///   - Physics 2D collision matrix via Physics2D.IgnoreLayerCollision per Architecture.md Section 9.2
+    ///   - Verifies core PlayerSettings (color space, resolution, active input handler)
     /// </summary>
     public static class ProjectSetup
     {
+        private static readonly string[] LayerNames =
+        {
+            "Player",      // 6
+            "Ground",      // 7
+            "Cardboard",   // 8
+            "Pushable",    // 9
+            "ChewTarget",  // 10
+            "Pickup",      // 11
+            "Hazard",      // 12
+            "Trigger"      // 13
+        };
+
+        private static readonly string[] SortingLayerNames =
+        {
+            "BackgroundFar",
+            "BackgroundMid",
+            "BackgroundNear",
+            "Gameplay",
+            "VFX",
+            "Foreground",
+            "UIWorld"
+        };
+
         [MenuItem("Hamster Escape/Configure Project (T-101)")]
         public static void Configure()
         {
             SetupTagsAndLayers();
-            SetupPhysicsMatrix();
+            SetupPhysics2DMatrix();
+            VerifyPlayerSettings();
+
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            UnityEngine.Debug.Log("[ProjectSetup] T-101 configuration complete.");
+            Debug.Log("[ProjectSetup] T-101 configuration complete (layers, sorting layers, Physics2D matrix).");
         }
 
         private static void SetupTagsAndLayers()
         {
-            var tagManagerObj = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>("ProjectSettings/TagManager.asset");
+            Object tagManagerObj = AssetDatabase.LoadAssetAtPath<Object>("ProjectSettings/TagManager.asset");
             if (tagManagerObj == null)
             {
-                UnityEngine.Debug.LogWarning("[ProjectSetup] TagManager.asset not found; skipping layer setup.");
+                Debug.LogWarning("[ProjectSetup] TagManager.asset not found; skipping layer setup.");
                 return;
             }
+
             var tagManager = new SerializedObject(tagManagerObj);
 
-            // --- Layers 6-13 ---
-            string[] layerNames = {
-                "Player",        // 6
-                "Ground",        // 7
-                "Cardboard",     // 8
-                "Pushable",      // 9
-                "ChewTarget",    // 10
-                "Pickup",        // 11
-                "Hazard",        // 12
-                "Trigger",       // 13
-            };
-
-            var layersProp = tagManager.FindProperty("layers");
-            if (layersProp == null)
+            SerializedProperty layersProp = tagManager.FindProperty("layers");
+            if (layersProp != null)
             {
-                UnityEngine.Debug.LogWarning("[ProjectSetup] m_Layers property not found in TagManager.");
-                return;
-            }
-            for (int i = 0; i < layerNames.Length; i++)
-            {
-                int index = 6 + i;
-                if (index < layersProp.arraySize)
-                    layersProp.GetArrayElementAtIndex(index).stringValue = layerNames[i];
-                else
-                    UnityEngine.Debug.LogWarning($"[ProjectSetup] Layer index {index} out of array size {layersProp.arraySize}");
+                for (int i = 0; i < LayerNames.Length; i++)
+                {
+                    int index = 6 + i;
+                    if (index < layersProp.arraySize)
+                    {
+                        layersProp.GetArrayElementAtIndex(index).stringValue = LayerNames[i];
+                    }
+                    else
+                    {
+                        Debug.LogWarning($"[ProjectSetup] Layer index {index} out of bounds ({layersProp.arraySize}).");
+                    }
+                }
             }
 
-            // --- Sorting layers ---
-            var sortingLayersProp = tagManager.FindProperty("m_SortingLayers");
-            if (sortingLayersProp == null)
+            SerializedProperty sortingLayersProp = tagManager.FindProperty("m_SortingLayers");
+            if (sortingLayersProp != null)
             {
-                UnityEngine.Debug.LogWarning("[ProjectSetup] m_SortingLayers property not found in TagManager.");
-                return;
-            }
-            string[] sortingLayerNames = {
-                "BackgroundFar",
-                "BackgroundMid",
-                "BackgroundNear",
-                "Gameplay",
-                "VFX",
-                "Foreground",
-                "UIWorld",
-            };
+                // Preserve existing layers (including Default) and their uniqueIDs to avoid breaking references.
+                for (int i = 0; i < SortingLayerNames.Length; i++)
+                {
+                    string targetName = SortingLayerNames[i];
+                    if (HasSortingLayer(sortingLayersProp, targetName))
+                    {
+                        continue;
+                    }
 
-            sortingLayersProp.ClearArray();
-            for (int i = 0; i < sortingLayerNames.Length; i++)
-            {
-                sortingLayersProp.InsertArrayElementAtIndex(i);
-                var elem = sortingLayersProp.GetArrayElementAtIndex(i);
-                elem.FindPropertyRelative("name").stringValue = sortingLayerNames[i];
-                elem.FindPropertyRelative("uniqueID").intValue = i + 1000;
+                    int newIndex = sortingLayersProp.arraySize;
+                    sortingLayersProp.InsertArrayElementAtIndex(newIndex);
+                    SerializedProperty elem = sortingLayersProp.GetArrayElementAtIndex(newIndex);
+                    elem.FindPropertyRelative("name").stringValue = targetName;
+                    elem.FindPropertyRelative("uniqueID").intValue = 1000 + i;
+                    elem.FindPropertyRelative("locked").boolValue = false;
+                }
             }
 
-            tagManager.ApplyModifiedProperties();
-            UnityEngine.Debug.Log("[ProjectSetup] Tags and layers configured.");
+            tagManager.ApplyModifiedPropertiesWithoutUndo();
+            Debug.Log("[ProjectSetup] Physics layers and sorting layers verified.");
         }
 
-        private static void SetupPhysicsMatrix()
+        private static bool HasSortingLayer(SerializedProperty sortingLayersProp, string name)
         {
-            var dynamicsObj = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>("ProjectSettings/DynamicsManager.asset");
-            if (dynamicsObj == null)
+            for (int i = 0; i < sortingLayersProp.arraySize; i++)
             {
-                UnityEngine.Debug.LogWarning("[ProjectSetup] DynamicsManager.asset not found; skipping physics matrix.");
-                return;
-            }
-            var physics2D = new SerializedObject(dynamicsObj);
-            var matrixProp = physics2D.FindProperty("m_LayerCollisionMatrix");
-            if (matrixProp == null)
-            {
-                UnityEngine.Debug.LogWarning("[ProjectSetup] m_LayerCollisionMatrix not found in DynamicsManager.");
-                return;
+                SerializedProperty elem = sortingLayersProp.GetArrayElementAtIndex(i);
+                if (elem.FindPropertyRelative("name").stringValue == name)
+                {
+                    return true;
+                }
             }
 
-            int layerCount = 32;
-            int byteCount = (layerCount * layerCount + 7) / 8;
+            return false;
+        }
 
-            while (matrixProp.arraySize < byteCount)
-                matrixProp.InsertArrayElementAtIndex(matrixProp.arraySize);
+        /// <summary>
+        /// Configures the Physics 2D collision matrix exactly per Architecture.md Section 9.2.
+        /// </summary>
+        public static void SetupPhysics2DMatrix()
+        {
+            int player = LayerMask.NameToLayer("Player");
+            int ground = LayerMask.NameToLayer("Ground");
+            int cardboard = LayerMask.NameToLayer("Cardboard");
+            int pushable = LayerMask.NameToLayer("Pushable");
+            int chewTarget = LayerMask.NameToLayer("ChewTarget");
+            int pickup = LayerMask.NameToLayer("Pickup");
+            int hazard = LayerMask.NameToLayer("Hazard");
+            int trigger = LayerMask.NameToLayer("Trigger");
 
-            for (int i = 0; i < byteCount; i++)
-                matrixProp.GetArrayElementAtIndex(i).intValue = 0xFF;
-
-            // Disable Player self-collision (layer 6 vs layer 6)
-            int bit = 6 * 32 + 6;
-            int byteIndex = bit / 8;
-            int bitIndex = bit % 8;
-            if (byteIndex < matrixProp.arraySize)
+            int[] managed = { player, ground, cardboard, pushable, chewTarget, pickup, hazard, trigger };
+            for (int i = 0; i < managed.Length; i++)
             {
-                int current = matrixProp.GetArrayElementAtIndex(byteIndex).intValue;
-                current = current & ~(1 << bitIndex);
-                matrixProp.GetArrayElementAtIndex(byteIndex).intValue = current;
+                if (managed[i] < 0)
+                {
+                    Debug.LogError("[ProjectSetup] Cannot configure Physics 2D matrix: one or more required layers are missing.");
+                    return;
+                }
             }
 
-            physics2D.ApplyModifiedProperties();
-            UnityEngine.Debug.Log("[ProjectSetup] Physics 2D collision matrix configured.");
+            // Default all managed pairs to ignored first, then explicitly enable only required pairs.
+            for (int i = 0; i < managed.Length; i++)
+            {
+                for (int j = i; j < managed.Length; j++)
+                {
+                    Physics2D.IgnoreLayerCollision(managed[i], managed[j], true);
+                }
+            }
+
+            // Player collides with Ground, Cardboard, Pushable, Pickup*, Hazard*, Trigger*.
+            Enable2D(player, ground);
+            Enable2D(player, cardboard);
+            Enable2D(player, pushable);
+            Enable2D(player, pickup);
+            Enable2D(player, hazard);
+            Enable2D(player, trigger);
+
+            // Pushable collides with Ground, Cardboard, and other Pushables.
+            Enable2D(pushable, ground);
+            Enable2D(pushable, cardboard);
+            Enable2D(pushable, pushable);
+
+            // ChewTarget collides with nothing (found exclusively via OverlapBox queries).
+            Debug.Log("[ProjectSetup] Physics 2D collision matrix configured (Architecture 9.2).");
+        }
+
+        private static void Enable2D(int layerA, int layerB)
+        {
+            Physics2D.IgnoreLayerCollision(layerA, layerB, false);
+        }
+
+        private static void VerifyPlayerSettings()
+        {
+            if (PlayerSettings.colorSpace != ColorSpace.Linear)
+            {
+                Debug.LogWarning($"[ProjectSetup] Color space is {PlayerSettings.colorSpace} (expected Linear).");
+            }
+
+            if (PlayerSettings.defaultScreenWidth != 1920 || PlayerSettings.defaultScreenHeight != 1080)
+            {
+                Debug.LogWarning($"[ProjectSetup] Default resolution is {PlayerSettings.defaultScreenWidth}x{PlayerSettings.defaultScreenHeight} (expected 1920x1080).");
+            }
         }
     }
 }

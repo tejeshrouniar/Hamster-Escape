@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb86528bcb111494090d97187e33bd68, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: HamsterEscape.Project.Runtime::HamsterEscape.Data.GameConfig
+  _bootstrapSceneName: Bootstrap
+  _mainMenuSceneName: MainMenu
+  _levels:
+  - {fileID: 11400000, guid: 47a9f056a1a663f46b1dc77b3b7c3cae, type: 2}
+  - {fileID: 11400000, guid: 9476b44ba26ee9f4687e2959c6b1bf4e, type: 2}
+  - {fileID: 11400000, guid: c719675621883eb4484ac3295dcf5739, type: 2}
+  - {fileID: 11400000, guid: 6803f7fa7f833a043ae765e9e69fd1d3, type: 2}
+  - {fileID: 11400000, guid: ff8bf0cda4451e04da3faa3187176a80, type: 2}
+  _respawnFadeOutSeconds: 0.35
+  _respawnFadeInSeconds: 0.35
+  _sceneFadeSeconds: 0.25

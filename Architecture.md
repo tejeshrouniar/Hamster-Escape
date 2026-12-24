@@ -66,19 +66,19 @@
 - **Why:** No pipeline rewrite; UI, particles, 2D lights and sorting stay in one system; 3D models get the "sprite-like" sorting that the 2.5D diorama needs.
 - **Consequences / risks:** 3D-in-2D has constraints (no real-time 3D shadows, lighting is 2D-light based, every visual root needs the right shader/sorting setup). Must be proven in spike **T-102** before mass content.
 - **Fallback if the spike fails:** (A) keep 2D Renderer but switch 3D assets to unlit vertex-colored/facet-shaded materials plus 2D-light glow layers and blob shadows; or (B) add a second URP renderer asset of type **Universal Renderer (3D)** as the default and light models with a directional light + orthographic camera, using unlit sprites for VFX. Gameplay, physics and camera logic must not change in either fallback.
-- **Validation checklist (T-102):** Pip cube/mesh + 20 cardboard tiles + a background prop + 2D global light + point light; tile removed at runtime; player passes in front and behind props with correct Y-sorting; 60 fps; no pink shaders; `SortingGroup` + `Sort as 2D` verified; per-tile `SortingGroup` overhead measured.
+- **Validation checklist (T-102):** Kittu cube/mesh + 20 cardboard tiles + a background prop + 2D global light + point light; tile removed at runtime; player passes in front and behind props with correct Y-sorting; 60 fps; no pink shaders; `SortingGroup` + `Sort as 2D` verified; per-tile `SortingGroup` overhead measured.
 
 **T-102 Spike Result (2026-12-24): PASSED.**
 - Used built-in URP `Sprite-Lit-Default` / `Sprite-Unlit-Default` shaders (stand-ins for custom `SG_LowPoly2D_Lit` / `SG_LowPoly2D_Unlit` Shader Graphs, to be created in T-503).
 - 9 materials created in `Assets/_Project/Art/Materials/`: MAT_Cardboard_Normal/Wet/Taped/Reinforced, MAT_Hamster_Pip, MAT_BlobShadow, MAT_Background, MAT_Preview_Pip, MAT_Preview_Cardboard.
-- Test scene `Assets/_Project/Scenes/Test/Test_Render3DIn2D.unity` created with: orthographic camera (size 3.6, Z=-10), Pip model (`SM_Hamster_Pip.fbx`), 15 cardboard tiles (`SM_CardboardBox_Single.fbx`), 4 background props (`SM_Carrot.fbx`), foreground silhouette, all with `SortingGroup` (Sort as 2D) + Y-sorting, `Light2D` Global + Point.
+- Test scene `Assets/_Project/Scenes/Test/Test_Render3DIn2D.unity` created with: orthographic camera (size 3.6, Z=-10), Kittu model (`SM_Hamster_Pip.fbx`), 15 cardboard tiles (`SM_CardboardBox_Single.fbx`), 4 background props (`SM_Carrot.fbx`), foreground silhouette, all with `SortingGroup` (Sort as 2D) + Y-sorting, `Light2D` Global + Point.
 - Validation: 21 SortingGroups, 21 Renderers, 2 Light2D components — all present and correctly configured. No pink shaders. 3D meshes render through the URP 2D Renderer with sprite-like sorting.
 - **ADR-001 confirmed.** Fallback (A or B) not needed.
 
 ### ADR-002 — 2D physics and tile grid
 
-- **Decision:** All gameplay uses 2D physics. The play plane is X/Y with Z = 0 for roots and colliders; visual children may offset in Z. Cardboard is a grid of **0.5 × 0.5 unit** static tiles with individual `BoxCollider2D`s. Pip uses a dynamic `Rigidbody2D` with a 0.34 × 0.38 collider and script-driven gravity/velocity.
-- **Why:** 2D physics is simpler and more predictable than constraining 3D physics to a plane; tile colliders disable cleanly when chewed; a 0.5-unit tunnel fits Pip with 0.12 units of vertical clearance.
+- **Decision:** All gameplay uses 2D physics. The play plane is X/Y with Z = 0 for roots and colliders; visual children may offset in Z. Cardboard is a grid of **0.5 × 0.5 unit** static tiles with individual `BoxCollider2D`s. Kittu uses a dynamic `Rigidbody2D` with a 0.34 × 0.38 collider and script-driven gravity/velocity.
+- **Why:** 2D physics is simpler and more predictable than constraining 3D physics to a plane; tile colliders disable cleanly when chewed; a 0.5-unit tunnel fits Kittu with 0.12 units of vertical clearance.
 - **Consequence:** No 3D colliders in gameplay prefabs; models are visuals only.
 
 ### ADR-003 — Composition root and scenes
@@ -107,7 +107,7 @@
 
 - **Decision:** `PlayerAnimator` is a facade with two interchangeable backends: a `ProceduralHamsterAnimator` that is the **shipped implementation for now** (delivered `SM_Hamster_Pip.fbx` is static, with no rig or clips) and an optional `Animator` backend driven by `AC_Hamster.controller` if rigged clips are supplied later. World object motion (wheel, gate, bottle tip, box drop, paw swipe, UI) is authored in code/coroutines and does not wait on external clips.
 - **Why:** Delivered FBX is static (user Q5); gameplay and readability must never block on art/rigging. Procedural motion on the static model gives immediate life; keeping the facade makes a future rigged FBX a backend swap.
-- **Consequence:** Pip gameplay/visual tests target `ProceduralHamsterAnimator`; do not gate tasks or acceptance on Animator clips.
+- **Consequence:** Kittu gameplay/visual tests target `ProceduralHamsterAnimator`; do not gate tasks or acceptance on Animator clips.
 
 ### ADR-008 — No extra packages
 
@@ -123,7 +123,7 @@
 
 ### ADR-010 — Static low-poly FBX pipeline (Blender 5.3.1 → FBX → URP 2D)
 
-- **Decision:** Approved model pipeline lives in `Tools/ModelPipeline/` ([README.md](Tools/ModelPipeline/README.md), `convert_models.py`): Blender 5.3.1 headless conversion of raw deliveries in `Assets/ThirdParty/Incoming/HamsterModels/` into clean binary FBX + textures under `Assets/_Project/Art/...` (Pip, five cardboard boxes, four props). Outputs use `-Z` forward / `+Y` up, applied transforms, feet/ground-centre pivots, flat-shaded low-poly facets, clean `MAT_*` Principled material names; Pip is squashed 3:1 and faces +X. Delivered models are **static** (no rigs/clips). On import, Unity **must remap** every FBX's Blender Principled materials to shared URP 2D-compatible `MAT_*` materials (`SG_LowPoly2D_Lit`/Unlit); otherwise they render magenta or invisible.
+- **Decision:** Approved model pipeline lives in `Tools/ModelPipeline/` ([README.md](Tools/ModelPipeline/README.md), `convert_models.py`): Blender 5.3.1 headless conversion of raw deliveries in `Assets/ThirdParty/Incoming/HamsterModels/` into clean binary FBX + textures under `Assets/_Project/Art/...` (Kittu, five cardboard boxes, four props). Outputs use `-Z` forward / `+Y` up, applied transforms, feet/ground-centre pivots, flat-shaded low-poly facets, clean `MAT_*` Principled material names; Kittu is squashed 3:1 and faces +X. Delivered models are **static** (no rigs/clips). On import, Unity **must remap** every FBX's Blender Principled materials to shared URP 2D-compatible `MAT_*` materials (`SG_LowPoly2D_Lit`/Unlit); otherwise they render magenta or invisible.
 - **Why:** Raw FBX/OBJ files were inconsistent in scale/materials/orientation; the script centralizes conversion so results are repeatable and measured (`model_report.json`, `previews/contact_sheet.png`). Material remap is required for the URP 2D Renderer (ADR-001).
 - **Consequences:** Raw `Incoming/` files are never referenced by scenes; do not hand-edit generated FBX. Procedural animation is canonical until optional rigged clips arrive. Final art/audio comes from the user; CC0/generated placeholders remain acceptable and license-noted (Q6).
 
@@ -592,7 +592,7 @@ PF_Player_Pip (layer Player; Rigidbody2D dynamic, freezeRotation, gravityScale=0
 - **Mounted state (exercise wheel):** `EnterMounted(Transform anchor)` disables gravity/normal movement and pins X to anchor (smoothly snaps in 0.08 s); `ExitMounted(Vector2 exitVelocity)` restores physics and applies a small upward/outward velocity. While mounted, `ExerciseWheel` consumes move X and reads `ConsumeJumpPressed()`/`ConsumeInteractPressed()`.
 - **Input edge flags:** controller stores `_jumpPressed`, `_interactPressed` set from `JumpPressed`/`InteractPressed` this frame; `ConsumeJumpPressed()` and `ConsumeInteractPressed()` return and clear the flag. Normal ground jump consumes jump; `ExerciseWheel` consumes both while mounted/entering. Flags are reset at end of each `Update`.
 - **Exposed read-only state for collaborators:** `IsGrounded`, `FacingDirection`, `AimDirection`, `MoveInput`, `IsMounted`, `PlayerChewer Chewer`.
-- **No wall-slide, no ledge grab, no double jump, no crouch.** If a level needs a narrow tunnel, Pip simply walks through it.
+- **No wall-slide, no ledge grab, no double jump, no crouch.** If a level needs a narrow tunnel, Kittu simply walks through it.
 
 Pure math for jump/coyote/buffer lives in `PlayerController` using `PlayerConfig` values; tests verify jump apex/clearance and tunnel traversal in PlayMode.
 
@@ -729,7 +729,7 @@ Removed (terminal; collider disabled)
 | Removed | disabled | no | — | — |
 
 - **Tile visual states:** `CardboardTileView` toggles pre-authored child visuals/materials per state: normal slab (`MAT_Cardboard_Normal`), wet variant (`MAT_Cardboard_Wet` plus drip particles), taped overlay (tape band segment supplied by the grid's group view), reinforced overlay (corner caps + print material). The `CardboardTile` root owns `BoxCollider2D`, `SortingGroup` (Sort as 2D on, layer `Gameplay`), and `CardboardTile : Chewable`; child views contain only renderers/particles.
-- **Sorting order:** each tile's static order = `GameplayBaseOrder − round(cellWorldBottomY × 100)` + optional per-grid bias; set once at build. Tiles with a lower bottom edge draw in front. Verify against Pip and boxes in spike T-102.
+- **Sorting order:** each tile's static order = `GameplayBaseOrder − round(cellWorldBottomY × 100)` + optional per-grid bias; set once at build. Tiles with a lower bottom edge draw in front. Verify against Kittu and boxes in spike T-102.
 
 #### 8.2.3 `Chewable` contract
 
@@ -800,7 +800,7 @@ public IReadOnlyList<CardboardTile> Tiles { get; }
 
 - Per-level budget: ≤ 200 live cardboard tiles, ≤ 6 tape groups, ≤ 12 grids. Per-tile `SortingGroup` is the assumed approach; if T-102 shows overhead, fall back to per-tile sorting order on a single renderer root (keep `CardboardTileView` API unchanged).
 - `CardboardTile` must not allocate per frame. `ApplyChewProgress` only updates cached transforms/material properties when progress changes by > 0.01.
-- Tunnels: 1-cell-high corridor = 0.5 units → Pip's 0.38 height passes; designers should leave at least 1 cell wide and avoid placing tile corners protruding into the path. PlayMode test T-204 covers carving and walking through.
+- Tunnels: 1-cell-high corridor = 0.5 units → Kittu's 0.38 height passes; designers should leave at least 1 cell wide and avoid placing tile corners protruding into the path. PlayMode test T-204 covers carving and walking through.
 - A tile cell can be adjacent to another grid; grids do not merge. Designers align origins to the 0.5 grid.
 - Tape strips don't physically bridge or hold boxes; they are purely tile protection.
 
@@ -813,7 +813,7 @@ All puzzle objects are prefabs under `Assets/_Project/Prefabs/Puzzles/` (or `Int
 #### 8.3.1 `PushableBox`
 
 - **Prefab:** `PF_Puzzle_PushableBox` — root layer `Pushable`, `Rigidbody2D` (Dynamic, mass 2.0, gravityScale 1, freezeRotation, interpolation Interpolate, collisionDetection Continuous, linearDamping 3.0), `BoxCollider2D` 0.9 × 0.9, PhysicsMaterial2D friction 0.45 / bounciness 0, `PushableBox`, `YSorter`.
-- **Motion:** Pip pushes it by walking into it; physics contacts move the box. No motor or scripted push force. Linear damping + friction stops it quickly so it does not slide away. No pulling, no carrying, no stacking requirement beyond simple box-on-box.
+- **Motion:** Kittu pushes it by walking into it; physics contacts move the box. No motor or scripted push force. Linear damping + friction stops it quickly so it does not slide away. No pulling, no carrying, no stacking requirement beyond simple box-on-box.
 - **Reset:** serialized `_homePosition` captured in `Awake`, `_resetBelowY` (default −20). On respawn (`IRespawnListener.OnRespawn`), if `transform.position.y < _resetBelowY` or the box is flagged stuck, reset to home (zero velocity, position, rotation). A box that falls in a pit returns home; puzzle state otherwise persists. Reset also applies on debug/checkpoint restart per PRD (only fallen boxes).
 - **Optional:** `_lockX` / `_lockY` not needed for MVP. Visual label makes it clearly non-chewable (see design_system).
 - **Test:** push from x=0 to x>0.3 on flat ground within 1 s with simulated right input; box stops against wall.
@@ -902,7 +902,7 @@ Level_0X_Name.unity
 - `LevelIntro` ownership: after `Initialize`, GameManager sets state `LevelIntro` and raises `LevelIntroStarted`. When the title card finishes or is skipped, `GameManager.ConfirmLevelIntro()` calls `LevelController.BeginPlay()` and sets state `Playing`. `BeginPlay()` enables player control, shows HUD, starts the runtime timer, and raises `PlayStarted` for scene audio.
 - Seed handling: `SunflowerSeed` trigger calls `LevelController.CollectSeed(seed)`; guard duplicate index; set `runtime.SeedsCollected[index] = true`; `seed.PlayCollected()`; call `_game.ReportSeedCollected(runtime)`; HUD updates via the GameManager event.
 - Checkpoints: `Checkpoint.OnPlayerEnter(player)` → `SetCheckpoint(checkpoint)`; current checkpoint position is stored; lantern visuals toggle (lit/unlit); `sfx_checkpoint` plays. The start point is the implicit initial checkpoint. Each checkpoint has a `Transform _respawnPoint` (safe ground) and optional `_visual`.
-- `CompleteLevel()`: guard `_completed` and `State == Playing`; stop the runtime timer; if `_definition.isFinalLevel`, disable player control and run the level's ending beat (`LevelExit`/LevelController coroutine: camera pans to garden, Pip celebrates, 1.2 s), then call `_game.NotifyEndingStarted(this)`. Otherwise call `_game.NotifyLevelCompleted(this)` directly. GameManager builds `LevelResult` (first completion/new best computed from save), records the result, saves, changes state and raises the matching event.
+- `CompleteLevel()`: guard `_completed` and `State == Playing`; stop the runtime timer; if `_definition.isFinalLevel`, disable player control and run the level's ending beat (`LevelExit`/LevelController coroutine: camera pans to garden, Kittu celebrates, 1.2 s), then call `_game.NotifyEndingStarted(this)`. Otherwise call `_game.NotifyLevelCompleted(this)` directly. GameManager builds `LevelResult` (first completion/new best computed from save), records the result, saves, changes state and raises the matching event.
 - `RequestRespawn(RespawnReason reason)`: guards state (Playing, or Respawning from pause-restart), runs the respawn coroutine from Section 6.4. Exposes `IsRespawning`. `RestartFromCheckpoint()` is the pause-menu entry: calls `_game.SetPaused(false)` then `RequestRespawn(RespawnReason.Restart)` (allowed from Playing). Timer continues.
 - `RegisterRespawnListener(IRespawnListener listener)` / unregister; on respawn iterate copies of listeners. Examples: `PushableBox` (reset if below line), `ExerciseWheel` (force dismount). LevelController also calls `_player.ForceExitMount()` before teleport.
 - `CollectSeed`, `SetCheckpoint`, `CurrentCheckpointPosition`, `Runtime` accessors for tests/UI.
@@ -921,7 +921,7 @@ Level_0X_Name.unity
 
 #### 8.4.4 Sorting and parallax
 
-- **`YSorter`:** fields `_sortingGroup` (SortingGroup on the entity visual root; optional `_renderers` fallback), `_sortingLayerName = "Gameplay"`, `_baseOrder = 0`, `_footOffsetY` (entity origin to foot, default 0), `_threshold = 0.005`. In `LateUpdate` (or on enable for static props): compute `footY = transform.position.y + _footOffsetY`; desired = `_baseOrder − Mathf.RoundToInt(footY * 100f)`; apply to `_sortingGroup.sortingLayerName`/`sortingOrder` only if changed. Dynamic entities (Pip, boxes, dropped boxes) use `_baseOrder = 0`..`50`; static props can use `ApplyNow()`. Cardboard tiles set order at build time (Section 8.2).
+- **`YSorter`:** fields `_sortingGroup` (SortingGroup on the entity visual root; optional `_renderers` fallback), `_sortingLayerName = "Gameplay"`, `_baseOrder = 0`, `_footOffsetY` (entity origin to foot, default 0), `_threshold = 0.005`. In `LateUpdate` (or on enable for static props): compute `footY = transform.position.y + _footOffsetY`; desired = `_baseOrder − Mathf.RoundToInt(footY * 100f)`; apply to `_sortingGroup.sortingLayerName`/`sortingOrder` only if changed. Dynamic entities (Kittu, boxes, dropped boxes) use `_baseOrder = 0`..`50`; static props can use `ApplyNow()`. Cardboard tiles set order at build time (Section 8.2).
 - Layers use integer order (no negative overflow; keep footY between −50 and +100). Tiles with identical foot Y may tie; add small per-object bias via `_baseOrder` so intended layering is deterministic (e.g., props slightly behind use −10).
 - **`ParallaxLayer`:** fields `_cameraTransform`, `_visualRoot`, `_parallax` p (screen-space scroll relative to camera: far 0.25–0.45, mid/near 0.50–0.75, foreground 1.10–1.20), `_anchorX` (camera X at authoring center). In `LateUpdate` (after camera): `worldOffsetX = (cameraX − anchorX) * (1f − p)`; set `_visualRoot.position.x = _baseX + worldOffsetX`. Verify: p = 0.3 → layer shifts +0.7Δ with camera, appearing to scroll 0.3Δ on screen; p = 1.15 → shifts −0.15Δ, appearing to scroll 1.15Δ. Backgrounds are authored wider than needed by ≥ 40% total with generous clamp range (`_maxOffset` optional clamp); no infinite looping needed for ≤ 70-unit levels.
 - Foreground layers never have colliders, pickups, or hazard triggers. Background/foreground meshes are unlit or use dim 2D light response; do not obscure the play lane.
@@ -941,7 +941,7 @@ Level_0X_Name.unity
 
 | Layer | Suggested index | Used by |
 | --- | --- | --- |
-| `Player` | 6 | Pip root (Rigidbody2D, collider). Children on other layers are triggers only. |
+| `Player` | 6 | Kittu root (Rigidbody2D, collider). Children on other layers are triggers only. |
 | `Ground` | 7 | Static ground, walls, gates, dropped boxes, solid non-chewable structures. |
 | `Cardboard` | 8 | Live `CardboardTile` solid colliders (also queried by PlayerChewer). |
 | `Pushable` | 9 | `PushableBox` dynamic Rigidbody2D + collider. |
@@ -1003,7 +1003,7 @@ EntityRoot (layer Player/Pushable/..., 2D colliders, gameplay scripts, X/Y posit
 
 | Shader Graph | Base | Purpose | Exposed properties |
 | --- | --- | --- | --- |
-| `SG_LowPoly2D_Lit` | URP Sprite Lit / Sprite Custom Lit (Graph Settings → **Sort 3D As 2D Compatible** ON) | All gameplay 3D models (Pip, tiles, boxes, props) | `_BaseColor` / tint, optional vertex-color multiply, `_ShadowTint` if custom lit, optional `_RimColor` for hero |
+| `SG_LowPoly2D_Lit` | URP Sprite Lit / Sprite Custom Lit (Graph Settings → **Sort 3D As 2D Compatible** ON) | All gameplay 3D models (Kittu, tiles, boxes, props) | `_BaseColor` / tint, optional vertex-color multiply, `_ShadowTint` if custom lit, optional `_RimColor` for hero |
 | `SG_LowPoly2D_Unlit` | URP Sprite Unlit (Sort 3D As 2D Compatible ON) | Backgrounds, foreground silhouettes, particles, unlit props | `_BaseColor`, `_Alpha` (transparent optional) |
 | Blob shadow | `SG_Unlit_Transparent` or URP Sprite Unlit material | Soft ellipse under entities | texture, `_Color` (cocoa at ~0.25 alpha) |
 
@@ -1020,8 +1020,8 @@ Before building level content, prove:
 
 1. A 3D mesh with `SG_LowPoly2D_Lit` in a scene (using `Renderer2D.asset`) renders correctly, receives a Global Light 2D + Point Light 2D, and responds to intensity changes; include delivered `SM_Hamster_Pip.fbx` with materials remapped to `MAT_*`.
 2. A `SortingGroup` with **Sort as 2D** on 3D mesh entities sorts correctly against a sprite/another 3D entity via `sortingOrder` (`YSorter`-style order changes at runtime).
-3. Twenty cardboard tiles on layer Gameplay sort correctly with Pip passing in front of some and behind others; removing a tile at runtime works.
-4. Pip's delivered static mesh and background meshes all render with no pink/missing/default Principled materials; performance is within 60 fps at 1080p desktop in a test scene with ~100 tiles; check orthographic camera framing/clamping at 16:9 and 19.5:9.
+3. Twenty cardboard tiles on layer Gameplay sort correctly with Kittu passing in front of some and behind others; removing a tile at runtime works.
+4. Kittu's delivered static mesh and background meshes all render with no pink/missing/default Principled materials; performance is within 60 fps at 1080p desktop in a test scene with ~100 tiles; check orthographic camera framing/clamping at 16:9 and 19.5:9.
 5. Document the exact Shader Graph setting names/versions and the material remap mapping used in the Decision Log. If any criterion fails and cannot be fixed cheaply, invoke the ADR-001 fallback and update design_system.
 
 ---
