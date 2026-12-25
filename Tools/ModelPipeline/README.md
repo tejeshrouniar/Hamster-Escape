@@ -42,3 +42,23 @@ Outputs:
 
 Unity does not understand Blender's Principled materials. On import, remap each FBX's materials to URP 2D-renderer
 compatible materials (or assign shared `MAT_*` materials created in Unity) so nothing renders magenta or invisible.
+
+## Generated Missing Models (Blender 5.3.1)
+
+Run from the repo root to regenerate all 9 procedural low-poly FBX props/hazards:
+
+```powershell
+& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' -b --factory-startup `
+  --python Tools\ModelPipeline\generate_missing_models.py
+```
+
+Outputs (details in `Tools/ModelPipeline/generated_models_report.json`):
+- `Assets/_Project/Art/Characters/HumanHand/Models/SM_HumanHand.fbx`
+- `Assets/_Project/Art/Environment/Props/Models/SM_ExerciseWheel.fbx`
+- `Assets/_Project/Art/Environment/Props/Models/SM_WaterBottle.fbx`
+- `Assets/_Project/Art/Environment/Props/Models/SM_PuzzleGate.fbx`
+- `Assets/_Project/Art/Environment/Props/Models/SM_PushableCrate.fbx`
+- `Assets/_Project/Art/Environment/Props/Models/SM_SunflowerSeed.fbx`
+- `Assets/_Project/Art/Environment/Props/Models/SM_CheckpointLantern.fbx`
+- `Assets/_Project/Art/Environment/Props/Models/SM_ExitDoorway.fbx`
+- `Assets/_Project/Art/Environment/Props/Models/SM_TapeWedge.fbx`

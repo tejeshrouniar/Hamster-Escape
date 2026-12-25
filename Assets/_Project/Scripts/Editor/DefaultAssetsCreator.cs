@@ -27,11 +27,7 @@ namespace HamsterEscape.Editor
 
             var levels = new List<LevelDefinition>
             {
-                GetOrCreateLevel("Level_01_TheBox", "level_01_the_box", "Level_01_TheBox", "The Box", "Escape the shipping box", 3, MusicId.Level01Box, false),
-                GetOrCreateLevel("Level_02_StockroomShuffle", "level_02_stockroom_shuffle", "Level_02_StockroomShuffle", "Stockroom Shuffle", "Push, drop and dig around", 3, MusicId.Level02Stockroom, false),
-                GetOrCreateLevel("Level_03_WheelOfFortune", "level_03_wheel_of_fortune", "Level_03_WheelOfFortune", "Wheel of Fortune", "Spin the wheel, open the gate", 3, MusicId.Level03Wheel, false),
-                GetOrCreateLevel("Level_04_LeakyBusiness", "level_04_leaky_business", "Level_04_LeakyBusiness", "Leaky Business", "Water softens tough cardboard", 3, MusicId.Level04Cleaning, false),
-                GetOrCreateLevel("Level_05_TheGreatEscape", "level_05_the_great_escape", "Level_05_TheGreatEscape", "The Great Escape", "Past the cat and into the garden", 3, MusicId.Level05ShopFront, true)
+                GetOrCreateLevel("Level_3D_Horror_Box", "level_3d_horror_box", "Level_3D_Horror_Box", "The Dark Box", "Hide from the giant hand and chew your way out", 3, MusicId.Level01Box, true)
             };
 
             gameConfig.SetLevels(levels);

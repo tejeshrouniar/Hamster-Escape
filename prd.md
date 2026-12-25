@@ -76,7 +76,7 @@ At night, Kittu wakes inside a shipping box, chews out, and travels through the 
 | Character | Role | Description |
 | --- | --- | --- |
 | **Kittu** | Player | Small golden-orange hamster, cream belly, oversized ears, two prominent buck teeth. Brave, hungry, easily distracted by sunflower seeds. No spoken dialogue; squeaks and munching sounds only. |
-| **The Shop Cat** | Final obstacle (not an enemy AI) | Sleepy orange tabby who guards the shop front. Only a giant paw swipes out periodically from a cat bed; a timed hazard, nothing more. |
+| **Grabbing Hands** | Final obstacle (not an enemy AI) | Human hands reaching into the shop box area periodically; a telegraphed, timed hazard, nothing more. |
 
 Naming note: "Kittu" is a working name and can be changed without architectural impact (see Section 14).
 
@@ -402,3 +402,5 @@ The MVP is complete when all of the following are true:
 | --- | --- | --- | --- |
 | 2026-12-24 | 1.0 | Baseline PRD created: concept, 5-level plan, mechanics, scope, acceptance criteria, risks and open questions. | Spec-driven bootstrap |
 | 2026-12-24 | 1.1 | Recorded user decisions Q1–Q7: Windows + Android/iOS landscape, touch controls/safe areas, Kittu story, 5-level shape, orthographic camera, static FBX/procedural motion, user-supplied final art/audio with placeholders allowed, zero new packages. Updated controls, settings, tech constraints, acceptance, risks and post-MVP; Q8 workspace hold noted in Architecture/tasks. | Docs update pass |
+| 2026-12-25 | 1.2 | Replaced shop cat paw hazard with grabbing human hands per user direction. | Agent |
+| 2026-12-25 | 2.0 | **Major pivot approved by user:** Removed legacy 2D/2.5D side-view setup and committed to **3D Third-Person Short Horror** (`Assets/_Project/Scripts/ThreeD/`, `Level_3D_Horror_Box.unity`). Tiny Kittu runs, jumps, hides under roofed cardboard tunnels, chews barriers to escape, and evades a towering stalking human hand in a dark pet-shop box. | Agent |

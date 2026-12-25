@@ -30,6 +30,8 @@ namespace HamsterEscape.Data
         LevelComplete = 25,
         UiMove = 26,
         UiClick = 27,
-        UiBack = 28
+        UiBack = 28,
+        HandReach = 29,
+        HandGrab = 30
     }
 }

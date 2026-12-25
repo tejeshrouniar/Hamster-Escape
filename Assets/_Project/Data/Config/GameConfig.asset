@@ -15,11 +15,7 @@ MonoBehaviour:
   _bootstrapSceneName: Bootstrap
   _mainMenuSceneName: MainMenu
   _levels:
-  - {fileID: 11400000, guid: 47a9f056a1a663f46b1dc77b3b7c3cae, type: 2}
-  - {fileID: 11400000, guid: 9476b44ba26ee9f4687e2959c6b1bf4e, type: 2}
-  - {fileID: 11400000, guid: c719675621883eb4484ac3295dcf5739, type: 2}
-  - {fileID: 11400000, guid: 6803f7fa7f833a043ae765e9e69fd1d3, type: 2}
-  - {fileID: 11400000, guid: ff8bf0cda4451e04da3faa3187176a80, type: 2}
+  - {fileID: 11400000, guid: 40caaacca3e9f8546b148c324e3dcf14, type: 2}
   _respawnFadeOutSeconds: 0.35
   _respawnFadeInSeconds: 0.35
   _sceneFadeSeconds: 0.25

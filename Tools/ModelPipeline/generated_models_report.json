@@ -1,0 +1,156 @@
+[
+  {
+    "file": "Characters/HumanHand/Models/SM_HumanHand.fbx",
+    "size_xyz_m": [
+      0.811,
+      0.36,
+      1.736
+    ],
+    "triangles": 664,
+    "materials": [
+      "MAT_Human_Sleeve",
+      "MAT_Human_Cuff",
+      "MAT_Human_Skin",
+      "MAT_Human_Nail"
+    ],
+    "id": "HumanHand"
+  },
+  {
+    "file": "Environment/Props/Models/SM_ExerciseWheel.fbx",
+    "size_xyz_m": [
+      1.324,
+      0.61,
+      1.324
+    ],
+    "triangles": 1480,
+    "materials": [
+      "MAT_Wheel_Track",
+      "MAT_Wheel_Rim",
+      "MAT_Wheel_Rib",
+      "MAT_Wheel_Hub",
+      "MAT_Metal_Bearing"
+    ],
+    "id": "ExerciseWheel"
+  },
+  {
+    "file": "Environment/Props/Models/SM_ExerciseWheel_Stand.fbx",
+    "size_xyz_m": [
+      0.86,
+      0.52,
+      0.86
+    ],
+    "triangles": 88,
+    "materials": [
+      "MAT_Stand_Wood",
+      "MAT_Stand_Base"
+    ],
+    "id": "ExerciseWheel_Stand"
+  },
+  {
+    "file": "Environment/Props/Models/SM_WaterBottle.fbx",
+    "size_xyz_m": [
+      0.452,
+      0.452,
+      1.04
+    ],
+    "triangles": 396,
+    "materials": [
+      "MAT_Water_Body",
+      "MAT_Water_Fill",
+      "MAT_Bottle_Label",
+      "MAT_Bottle_Cap",
+      "MAT_Metal_Nozzle"
+    ],
+    "id": "WaterBottle"
+  },
+  {
+    "file": "Environment/Props/Models/SM_PuzzleGate.fbx",
+    "size_xyz_m": [
+      0.56,
+      0.355,
+      1.515
+    ],
+    "triangles": 496,
+    "materials": [
+      "MAT_Gate_Metal",
+      "MAT_Gate_Stripe",
+      "MAT_Gate_Slat",
+      "MAT_Gate_Lamp"
+    ],
+    "id": "PuzzleGate"
+  },
+  {
+    "file": "Environment/Props/Models/SM_PushableCrate.fbx",
+    "size_xyz_m": [
+      0.47,
+      0.512,
+      0.475
+    ],
+    "triangles": 176,
+    "materials": [
+      "MAT_Crate_Wood",
+      "MAT_Crate_Trim",
+      "MAT_Crate_Label",
+      "MAT_Crate_Arrow"
+    ],
+    "id": "PushableCrate"
+  },
+  {
+    "file": "Environment/Props/Models/SM_SunflowerSeed.fbx",
+    "size_xyz_m": [
+      0.218,
+      0.162,
+      0.442
+    ],
+    "triangles": 292,
+    "materials": [
+      "MAT_Seed_Gold",
+      "MAT_Seed_Stripe"
+    ],
+    "id": "SunflowerSeed"
+  },
+  {
+    "file": "Environment/Props/Models/SM_CheckpointLantern.fbx",
+    "size_xyz_m": [
+      0.38,
+      0.38,
+      0.528
+    ],
+    "triangles": 276,
+    "materials": [
+      "MAT_Lantern_Frame",
+      "MAT_Lantern_Glow",
+      "MAT_Lantern_Cap"
+    ],
+    "id": "CheckpointLantern"
+  },
+  {
+    "file": "Environment/Props/Models/SM_ExitDoorway.fbx",
+    "size_xyz_m": [
+      0.86,
+      0.36,
+      1.16
+    ],
+    "triangles": 156,
+    "materials": [
+      "MAT_Exit_Frame",
+      "MAT_Exit_Trim",
+      "MAT_Exit_Glow"
+    ],
+    "id": "ExitDoorway"
+  },
+  {
+    "file": "Environment/Props/Models/SM_TapeWedge.fbx",
+    "size_xyz_m": [
+      0.32,
+      0.29,
+      0.24
+    ],
+    "triangles": 20,
+    "materials": [
+      "MAT_Wedge_Kraft",
+      "MAT_Wedge_Tape"
+    ],
+    "id": "TapeWedge"
+  }
+]
