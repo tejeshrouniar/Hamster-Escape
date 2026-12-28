@@ -61,7 +61,7 @@ namespace HamsterEscape.GameSystems
         public static readonly DeathInfo[] All = new[]
         {
             new DeathInfo(DeathId.PancakeProtocol, 1, "DEATH #1: PANCAKE PROTOCOL", "Folded. Literally.", true, true, false, 1),
-            new DeathInfo(DeathId.SoggyCollapse, 2, "DEATH #2: DROWNED", "Pulled under the dripping leak.", true, true, false, 2),
+            new DeathInfo(DeathId.SoggyCollapse, 2, "DEATH #2: DROWNED", "Pulled under the dripping leak.", false, false, false, 2),
             new DeathInfo(DeathId.OrbitalSplat, 3, "DEATH #3: ORBITAL SPLAT", "Aimed for the stars. Hit the fan.", true, true, false, 3),
             new DeathInfo(DeathId.SplinterChoke, 4, "DEATH #4: SPLINTERED", "Should have checked the label.", true, true, false, 4),
             new DeathInfo(DeathId.StrawberrySmoothie, 5, "DEATH #5: STRAWBERRY SMOOTHIE", "At least Kittu is delicious.", true, true, false, 9),

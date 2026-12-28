@@ -33,6 +33,7 @@ namespace HamsterEscape.GameSystems
         [SerializeField] private GameObject _deathLogPanel;
         [SerializeField] private Image[] _deathLogSlots;
         [SerializeField] private Text[] _deathLogLabels;
+        [SerializeField] private GameObject _gameplayHudToHide;
 
         private bool _muted;
 
@@ -44,8 +45,9 @@ namespace HamsterEscape.GameSystems
             Button restartCheckpointButton, Button muteButton, Text muteLabel, Slider sensSlider,
             GameObject deathOverlay, Text deathStampTitle, Text deathStampSubtitle,
             Text deathProgressText, Button retryButton, Button logToggleBtn,
-            GameObject logPanel, Image[] logSlots, Text[] logLabels)
+            GameObject logPanel, Image[] logSlots, Text[] logLabels, GameObject gameplayHudToHide = null)
         {
+            _gameplayHudToHide = gameplayHudToHide;
             _deathManager = deathManager;
             _cameraRig = camRig;
             _wheelLauncher = wheelLauncher;
@@ -190,6 +192,7 @@ namespace HamsterEscape.GameSystems
         private void HandleDeathOverlayReady(DeathInfo info)
         {
             RefreshDeathLog();
+            if (_gameplayHudToHide != null) _gameplayHudToHide.SetActive(false);
             if (_deathOverlay != null) _deathOverlay.SetActive(true);
             if (_deathStampTitle != null) _deathStampTitle.text = info.StampTitle;
             if (_deathStampSubtitle != null) _deathStampSubtitle.text = info.Subtitle;
@@ -202,6 +205,7 @@ namespace HamsterEscape.GameSystems
         private void HandleRespawn()
         {
             if (_deathOverlay != null) _deathOverlay.SetActive(false);
+            if (_gameplayHudToHide != null) _gameplayHudToHide.SetActive(true);
         }
 
         private void RefreshDeathLog()

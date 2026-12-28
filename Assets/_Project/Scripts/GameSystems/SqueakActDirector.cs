@@ -18,6 +18,7 @@ namespace HamsterEscape.GameSystems
         [SerializeField] private ActKind _act = ActKind.Act1Opening;
         [SerializeField] private string _objectiveText = "ESCAPE: Chew the soft wall & reach the doorway!";
         [SerializeField] private string _titleCardText = "KITTU: THE ESCAPEE";
+        [SerializeField] private bool _playCutsceneOnStart = true;
         [SerializeField] private float _flickerBulbIntensity;
 
         [Header("Scene Actors")]
@@ -69,9 +70,11 @@ namespace HamsterEscape.GameSystems
             AudioClip actMusic = null, AudioClip thunderClip = null,
             AudioClip squeakHappyClip = null, AudioClip squeakScaredClip = null,
             AudioClip handSlamClip = null, AudioClip sadKazooClip = null,
-            AudioClip roombaBonkClip = null, AudioClip waterDripClip = null)
+            AudioClip roombaBonkClip = null, AudioClip waterDripClip = null,
+            bool playCutsceneOnStart = true)
         {
             _act = act;
+            _playCutsceneOnStart = playCutsceneOnStart;
             _objectiveText = objectiveText;
             _titleCardText = titleCardText;
             _cameraRig = camRig;
@@ -127,6 +130,12 @@ namespace HamsterEscape.GameSystems
                 _musicSource.loop = _act != ActKind.Act4Ending;
                 _musicSource.volume = 0.42f;
                 _musicSource.Play();
+            }
+
+            if (!_playCutsceneOnStart)
+            {
+                EndCutsceneToPlay();
+                return;
             }
 
             switch (_act)
@@ -209,18 +218,19 @@ namespace HamsterEscape.GameSystems
         {
             BeginCutscene();
             PlaySfx(_squeakHappyClip, 0.65f);
-            // All camera positions strictly inside open room bounds (x in [-6, 6], z in [-2.5, 22])!
-            yield return HoldShot(new Vector3(1.8f, 1.35f, -1.6f), new Vector3(0f, 0.35f, 0.2f),
+            // Shot 1 stays cozy inside the roofed start tunnel (y < 3.07, z < 3.2).
+            yield return HoldShot(new Vector3(1.55f, 1.15f, -1.45f), new Vector3(0f, 0.34f, 0.2f),
                 "Day 4. The Flesh Spider returns.", 3.2f,
                 u => { if (_handActor != null) _handActor.position = _handStartPos + new Vector3(Mathf.Sin(u * 6f) * 1.1f, -u * 1.2f, 0f); });
 
             PlaySfx(_thunderClip, 0.85f);
             PlaySfx(_squeakScaredClip, 0.7f);
-            yield return HoldShot(new Vector3(-2.4f, 1.95f, -2.0f), new Vector3(0f, 1.4f, 2.8f),
+            // Shots 2 & 3 sit inside the open sunlit courtyard past z=3.4 so Start_Div/Start_Roof never block!
+            yield return HoldShot(new Vector3(-2.8f, 2.20f, 5.2f), new Vector3(0f, 1.85f, 11.2f),
                 "Today, it tries to fold me like a taco.", 3.1f,
                 u => { if (_handActor != null) _handActor.position = _handStartPos + new Vector3(Mathf.Sin(u * 7f) * 1.4f, -1.2f, 0f); });
 
-            yield return HoldShot(new Vector3(0f, 3.35f, -2.2f), new Vector3(0f, 0.7f, 6.2f),
+            yield return HoldShot(new Vector3(0f, 2.95f, 4.8f), new Vector3(0f, 0.85f, 16.5f),
                 "I must escape this cardboard prison.", 2.9f);
 
             if (!_skip && _titleCardRoot != null)
@@ -238,10 +248,11 @@ namespace HamsterEscape.GameSystems
         {
             BeginCutscene();
             PlaySfx(_waterDripClip, 0.8f);
-            yield return HoldShot(new Vector3(1.8f, 1.1f, -1.5f), new Vector3(0f, 0.45f, 1.2f),
+            yield return HoldShot(new Vector3(1.6f, 1.1f, -1.4f), new Vector3(0f, 0.4f, 1.2f),
                 "The sky is gone.", 3.0f);
             PlaySfx(_waterDripClip, 0.9f);
-            yield return HoldShot(new Vector3(-2.0f, 1.2f, -1.4f), new Vector3(0f, 2.2f, 5.2f),
+            // Step past Start_Div (z=3.4) to clearly reveal the leaky bottle & wet floor!
+            yield return HoldShot(new Vector3(-2.0f, 1.85f, 5.2f), new Vector3(0.4f, 1.2f, 10.6f),
                 "The walls are sweating. It knows I'm running.", 3.5f);
             EndCutsceneToPlay();
         }
@@ -249,10 +260,11 @@ namespace HamsterEscape.GameSystems
         private IEnumerator RunAct3Kitchen()
         {
             BeginCutscene();
-            yield return HoldShot(new Vector3(3.4f, 2.2f, 2.5f), new Vector3(-2.8f, 1.4f, 8.2f),
+            // Frame Kenney Blender + blood pool clearly from inside the open kitchen (z > 3.6)!
+            yield return HoldShot(new Vector3(4.5f, 2.25f, 5.2f), new Vector3(0f, 1.1f, 10.8f),
                 "This isn't a home...", 3.2f);
             PlaySfx(_handSlamClip, 0.95f);
-            yield return HoldShot(new Vector3(-3.2f, 2.4f, 2.8f), new Vector3(1.4f, 1.8f, 10.6f),
+            yield return HoldShot(new Vector3(-4.4f, 2.45f, 5.5f), new Vector3(0f, 1.45f, 11.2f),
                 "It's a meat factory.", 3.6f,
                 u => { if (_handActor != null && u > 0.35f) _handActor.position = _handStartPos + Vector3.down * Mathf.Lerp(0f, 3.0f, (u - 0.35f) * 1.8f); });
             _cameraRig?.AddShake(0.32f, 0.4f);
@@ -283,30 +295,48 @@ namespace HamsterEscape.GameSystems
                 "HAPPY 1ST BIRTHDAY, KITTU!", 4.5f);
 
             // Deadpan crash-zoom right onto Pip's face + single flat kazoo!
-            if (_musicSource != null) _musicSource.Stop();
-            PlaySfx(_sadKazooClip, 0.95f);
-            if (_cameraRig != null) _cameraRig.SetCutsceneShot(p + new Vector3(0f, 0.52f, 1.45f), p + Vector3.up * 0.34f, 1f, false);
-            SetSubtitle("...Wait. You guys aren't going to eat me?");
-            yield return new WaitForSeconds(4.0f);
+            if (!_skip)
+            {
+                if (_musicSource != null) _musicSource.Stop();
+                PlaySfx(_sadKazooClip, 0.95f);
+                if (_cameraRig != null) _cameraRig.SetCutsceneShot(p + new Vector3(0f, 0.52f, 1.45f), p + Vector3.up * 0.34f, 1f, false);
+                SetSubtitle("...Wait. You guys aren't going to eat me?");
+                float tKaz = 0f;
+                while (tKaz < 4.0f && !_skip) { tKaz += Time.deltaTime; yield return null; }
+            }
 
-            if (_creditsRoot != null) _creditsRoot.SetActive(true);
-            SetSubtitle(string.Empty);
-            yield return new WaitForSeconds(4.2f);
-            if (_creditsRoot != null) _creditsRoot.SetActive(false);
+            if (!_skip && _creditsRoot != null)
+            {
+                _creditsRoot.SetActive(true);
+                SetSubtitle(string.Empty);
+                float tCr = 0f;
+                while (tCr < 4.2f && !_skip) { tCr += Time.deltaTime; yield return null; }
+                _creditsRoot.SetActive(false);
+            }
 
-            if (_roombaActor != null)
+            if (!_skip && _roombaActor != null)
             {
                 Vector3 rs = _roombaActor.position;
+                bool bonked = false;
                 yield return HoldShot(new Vector3(-2.8f, 1.35f, -2.6f), new Vector3(-0.6f, 0.35f, 0f),
                     "[*BONK.*]", 3.0f,
                     u =>
                     {
                         _roombaActor.position = rs + Vector3.right * (u * 1.45f);
-                        if (u > 0.65f && u < 0.72f) { PlaySfx(_roombaBonkClip, 0.85f); PlaySfx(_squeakScaredClip, 0.65f); }
+                        if (!bonked && u >= 0.65f) { bonked = true; PlaySfx(_roombaBonkClip, 0.85f); PlaySfx(_squeakScaredClip, 0.65f); }
                     });
             }
 
+            if (_ownerGroup != null) _ownerGroup.SetActive(true);
+            if (_partyHat != null) _partyHat.gameObject.SetActive(true);
+            if (_creditsRoot != null) _creditsRoot.SetActive(false);
+            if (_letterboxRoot != null) _letterboxRoot.SetActive(false);
             if (_skipCutsceneBtn != null) _skipCutsceneBtn.gameObject.SetActive(false);
+            SetSubtitle("HAPPY 1ST BIRTHDAY, KITTU!");
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            if (_cameraRig != null) _cameraRig.ExitCutscene();
+            if (_player != null) _player.SetLocked(false);
         }
     }
 }

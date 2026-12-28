@@ -6,6 +6,25 @@ namespace HamsterEscape.GameSystems
     public sealed class GlueTrap : HazardBase
     {
         [SerializeField] private bool _isBridged;
+        [SerializeField] private Renderer _glueRenderer;
+        [SerializeField] private Material _bridgedMat;
+
+        public bool IsBridged => _isBridged;
+
+        public void ConfigureVisual(Renderer glueRenderer, Material bridgedMat)
+        {
+            _glueRenderer = glueRenderer;
+            _bridgedMat = bridgedMat;
+        }
+
+        public void SetBridged(bool bridged)
+        {
+            _isBridged = bridged;
+            if (bridged && _glueRenderer != null && _bridgedMat != null)
+            {
+                _glueRenderer.sharedMaterial = _bridgedMat;
+            }
+        }
 
         protected override void Awake()
         {

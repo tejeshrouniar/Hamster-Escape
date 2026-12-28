@@ -10,12 +10,19 @@ namespace HamsterEscape.GameSystems
         [SerializeField] private float _flashInterval = 3.2f;
         [SerializeField] private float _flashDuration = 1.1f;
         [SerializeField] private Light _tvGlow;
+        [SerializeField] private GameObject _staticScreen;
 
         private SqueakPlayer _player;
         private float _fear;
 
         public float NormalizedFear => _fear;
         public bool IsFlashing => (Time.time % _flashInterval) < _flashDuration;
+
+        public void ConfigureVisual(Light tvGlow, GameObject staticScreen)
+        {
+            _tvGlow = tvGlow;
+            _staticScreen = staticScreen;
+        }
 
         protected override void Awake()
         {
@@ -31,6 +38,7 @@ namespace HamsterEscape.GameSystems
 
             bool flashing = IsFlashing;
             if (_tvGlow != null) _tvGlow.enabled = flashing;
+            if (_staticScreen != null && _staticScreen.activeSelf != flashing) _staticScreen.SetActive(flashing);
 
             float dist = Vector3.Distance(_player.transform.position, transform.position);
             bool threatened = flashing && dist <= _scareRadius && !_player.IsSneaking && !IsPlayerUnderCover(_player.transform);
