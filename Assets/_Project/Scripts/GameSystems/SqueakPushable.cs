@@ -9,24 +9,31 @@ namespace HamsterEscape.GameSystems
     [RequireComponent(typeof(BoxCollider))]
     public sealed class SqueakPushable : MonoBehaviour
     {
-        [SerializeField] private float _pushSpeed = 2.6f;
+        [SerializeField] private float _pushSpeed = 2.8f;
         [SerializeField] private GlueTrap[] _nearbyGlueTraps;
+        [SerializeField] private GameObject _pushGlowRim;
+        [SerializeField] private AudioClip _snapClip;
         private readonly RaycastHit[] _hits = new RaycastHit[12];
+        private bool _lockedAsBridge;
 
-        public void Configure(GlueTrap[] traps)
+        public void Configure(GlueTrap[] traps, GameObject pushGlowRim = null, AudioClip snapClip = null)
         {
             _nearbyGlueTraps = traps;
+            _pushGlowRim = pushGlowRim;
+            _snapClip = snapClip;
         }
 
         public void TryPush(Vector3 moveDir, float dt)
         {
+            if (_lockedAsBridge) return;
             moveDir.y = 0f;
             if (moveDir.sqrMagnitude < 0.01f) return;
             moveDir.Normalize();
 
             Vector3 step = moveDir * (_pushSpeed * dt);
-            Vector3 center = transform.position + Vector3.up * 0.04f;
-            int n = Physics.BoxCastNonAlloc(center, new Vector3(0.42f, 0.08f, 0.42f), moveDir, _hits, Quaternion.identity, step.magnitude + 0.06f, ~0, QueryTriggerInteraction.Ignore);
+            Vector3 center = transform.position + Vector3.up * 0.05f;
+            Vector3 half = new Vector3(transform.localScale.x * 0.45f, 0.08f, transform.localScale.z * 0.45f);
+            int n = Physics.BoxCastNonAlloc(center, half, moveDir, _hits, Quaternion.identity, step.magnitude + 0.06f, ~0, QueryTriggerInteraction.Ignore);
             bool blocked = false;
             for (int i = 0; i < n; i++)
             {
@@ -42,13 +49,16 @@ namespace HamsterEscape.GameSystems
             if (_nearbyGlueTraps == null) return;
             for (int i = 0; i < _nearbyGlueTraps.Length; i++)
             {
-                if (_nearbyGlueTraps[i] == null || _nearbyGlueTraps[i].IsBridged) continue;
-                float distXZ = Vector2.Distance(
-                    new Vector2(transform.position.x, transform.position.z),
-                    new Vector2(_nearbyGlueTraps[i].transform.position.x, _nearbyGlueTraps[i].transform.position.z));
-                if (distXZ < 1.15f)
+                GlueTrap gt = _nearbyGlueTraps[i];
+                if (gt == null || gt.IsBridged) continue;
+                if (Mathf.Abs(transform.position.z - gt.transform.position.z) < 0.95f)
                 {
-                    _nearbyGlueTraps[i].SetBridged(true);
+                    gt.SetBridged(true);
+                    transform.position = new Vector3(transform.position.x, transform.position.y, gt.transform.position.z);
+                    _lockedAsBridge = true;
+                    if (_pushGlowRim != null) _pushGlowRim.SetActive(false);
+                    if (_snapClip != null) AudioSource.PlayClipAtPoint(_snapClip, transform.position, 0.85f);
+                    break;
                 }
             }
         }

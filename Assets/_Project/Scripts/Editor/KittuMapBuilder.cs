@@ -56,18 +56,18 @@ namespace HamsterEscape.Editor
 
         private static readonly BoxSpec[] Specs =
         {
-            new BoxSpec(12.0f, 24f, 4.6f,  0.0f),
-            new BoxSpec( 8.0f, 28f, 4.0f,  0.0f),
-            new BoxSpec(14.0f, 24f, 5.2f,  0.0f),
-            new BoxSpec(12.0f, 24f, 4.4f,  1.8f),
-            new BoxSpec(12.0f, 28f, 4.6f, -2.2f),
-            new BoxSpec( 8.4f, 28f, 4.2f,  0.0f),
-            new BoxSpec(11.0f, 24f, 4.4f,  2.0f),
-            new BoxSpec(13.5f, 24f, 4.4f,  0.0f),
-            new BoxSpec(15.0f, 24f, 5.6f,  0.0f),
-            new BoxSpec(14.0f, 26f, 5.2f,  2.4f),
-            new BoxSpec( 9.6f, 28f, 5.4f,  0.0f),
-            new BoxSpec(20.0f, 20f, 5.0f,  0.0f),
+            new BoxSpec(12.0f, 24f, 4.6f,  0.0f), // 01 BoxTown (kept as-is)
+            new BoxSpec( 8.0f, 28f, 4.0f,  0.0f), // 02 LeakyHall (kept as-is)
+            new BoxSpec(14.0f, 24f, 5.2f,  0.0f), // 03 SpinZone (kept as-is)
+            new BoxSpec(10.0f, 24f, 4.4f,  1.8f), // 04 TapeDecoy (sealed twin-door choice)
+            new BoxSpec( 7.6f, 28f, 4.4f,  0.0f), // 05 VacuumHall (tight duct — must use mugs!)
+            new BoxSpec( 8.4f, 28f, 4.2f,  0.0f), // 06 SparkAlley (full-width wires — must use bridges!)
+            new BoxSpec( 8.0f, 26f, 4.4f,  0.0f), // 07 HeatVent (alternating full-width dryers!)
+            new BoxSpec(10.0f, 24f, 4.4f,  0.0f), // 08 GlueTrap (full-width sticky rivers — push rafts!)
+            new BoxSpec(11.6f, 25f, 5.4f,  0.0f), // 09 KitchenBlender (locked gate — chew plug latch!)
+            new BoxSpec( 8.8f, 26f, 5.0f,  0.0f), // 10 QuietTV (tight stealth corridor — sneak/hide!)
+            new BoxSpec( 9.6f, 28f, 5.4f,  0.0f), // 11 BookBridge (full-width trap chasm — drop bridge!)
+            new BoxSpec(20.0f, 20f, 5.0f,  0.0f), // 12 BirthdayEnding (kept as-is)
         };
 
         [MenuItem("Hamster Escape/Build KITTU: THE ESCAPEE (Linear Tunnels + Poly Pizza)")]
@@ -292,80 +292,159 @@ namespace HamsterEscape.Editor
                     Debug.Log($"[KittuMapBuilder] Map03 Wheel aligned: drum={(drum != null ? drum.transform.position.ToString() : "NULL")} fan={(fan != null ? fan.transform.position.ToString() : "NULL")}");
                     break;
 
-                case 3: // 04 TapeDecoy: Twin-Lane Fork Maze (Left dark wet decoy vs Right bright dry door!)
-                    MakeSolidBox("CenterSpine", new Vector3(0f, 1.3f, 14.0f), new Vector3(0.55f, 2.6f, 7.6f), mArch);
-                    MakeSolidBox("WallL", new Vector3(-4.4f, 1.3f, 10.4f), new Vector3(2.8f, 2.6f, 0.4f), mWall);
-                    MakeSolidBox("WallR", new Vector3(4.4f, 1.3f, 10.4f), new Vector3(2.8f, 2.6f, 0.4f), mWall);
+                case 3: // 04 TapeDecoy: Sealed Twin-Door Choice (LEFT wet/taped trap vs RIGHT sunlit dry door!)
+                    MakeSolidBox("CenterSpine", new Vector3(0f, 1.3f, 14.4f), new Vector3(0.55f, 2.6f, 7.6f), mArch);
+                    MakeSolidBox("WallL", new Vector3(-4.0f, 2.2f, 10.4f), new Vector3(2.0f, 4.4f, 0.45f), mWall);
+                    MakeSolidBox("WallMid", new Vector3(0.0f, 2.2f, 10.4f), new Vector3(1.25f, 4.4f, 0.45f), mWall);
+                    MakeSolidBox("WallR", new Vector3(4.0f, 2.2f, 10.4f), new Vector3(2.0f, 4.4f, 0.45f), mWall);
+                    MakeSolidBox("LintelTwin", new Vector3(0f, 3.1f, 10.4f), new Vector3(10.0f, 2.6f, 0.45f), mWall);
                     GameObject decoy = MakeChewDoor("Door_DecoyWet", new Vector3(-1.8f, 0f, 10.4f), CardboardChewSystem.WallKind.WetCollapseTrap, sfxSrc);
                     decoy.AddComponent<SoggyCardboardTrap>().ConfigureAudio(Clip("sfx_cardboard_rip.wav"));
+                    // Unmistakable glossy yellow packing-tape X + dripping bottle + puddle on Left Door!
+                    Material tapeWarnMat = MakeLitMat(new Color(0.95f, 0.80f, 0.22f), 0.78f);
+                    var tx1 = GameObject.CreatePrimitive(PrimitiveType.Cube); tx1.name = "TapeX_1";
+                    tx1.transform.position = new Vector3(-1.8f, 0.92f, 10.20f); tx1.transform.rotation = Quaternion.Euler(0f, 0f, 38f);
+                    tx1.transform.localScale = new Vector3(2.15f, 0.16f, 0.04f); Object.DestroyImmediate(tx1.GetComponent<Collider>()); tx1.GetComponent<Renderer>().sharedMaterial = tapeWarnMat;
+                    var tx2 = GameObject.CreatePrimitive(PrimitiveType.Cube); tx2.name = "TapeX_2";
+                    tx2.transform.position = new Vector3(-1.8f, 0.92f, 10.20f); tx2.transform.rotation = Quaternion.Euler(0f, 0f, -38f);
+                    tx2.transform.localScale = new Vector3(2.15f, 0.16f, 0.04f); Object.DestroyImmediate(tx2.GetComponent<Collider>()); tx2.GetComponent<Renderer>().sharedMaterial = tapeWarnMat;
+                    SpawnProp(PropsOld + "SM_WaterBottle.fbx", "DecoyBottle", new Vector3(-1.8f, 2.85f, 9.5f), Quaternion.Euler(180f, 0f, 0f), Vector3.one * 1.15f, false, groundToPosY: false);
+                    var decoyPuddle = GameObject.CreatePrimitive(PrimitiveType.Cylinder); decoyPuddle.name = "DecoyPuddle";
+                    decoyPuddle.transform.position = new Vector3(-1.8f, 0.012f, 9.5f); decoyPuddle.transform.localScale = new Vector3(2.2f, 0.012f, 1.4f);
+                    Object.DestroyImmediate(decoyPuddle.GetComponent<Collider>());
+                    decoyPuddle.GetComponent<Renderer>().sharedMaterial = MakeLitMat(new Color(0.12f, 0.44f, 0.62f), 0.94f);
+                    AddPointLight("DecoyRedWarn", new Vector3(-1.8f, 1.6f, 9.4f), new Color(1.0f, 0.25f, 0.20f), 5f, 4.5f);
+                    // Clean dry door on Right beckons with warm sunlight!
                     MakeChewDoor("Door_SafeDry", new Vector3(1.8f, 0f, 10.4f), CardboardChewSystem.WallKind.DryChewable, sfxSrc);
-                    SpawnProp(PP + "PP_CardboardBoxes.fbx", "BoxDecorL", new Vector3(-4.2f, 0f, 15.8f), Quaternion.identity, Vector3.one * 0.9f, true);
-                    MakeHollowArch("CoverSafeR", new Vector3(3.4f, 0f, 15.2f), 2.1f, 1.35f, 2.2f, mArch);
+                    AddPointLight("SafeSunPeek", new Vector3(1.8f, 1.35f, 11.8f), new Color(1.0f, 0.90f, 0.56f), 14f, 6.5f);
+                    SpawnProp(PP + "PP_CardboardBoxes.fbx", "BoxDecorL", new Vector3(-3.8f, 0f, 16.0f), Quaternion.identity, Vector3.one * 0.9f, true);
+                    MakeHollowArch("CoverSafeR", new Vector3(2.6f, 0f, 15.2f), 2.1f, 1.35f, 2.2f, mArch);
+                    MakeCue("Cue_Decoy", new Vector3(0f, 0.7f, 6.0f), "Wet tape means collapse. Chew the dry sunlit door.", sub);
                     break;
 
-                case 4: // 05 VacuumHall: Zig-Zag Baffle Gallery + 2 Hollow Heavy Ceramic Mugs!
-                    MakeSolidBox("Baffle_1", new Vector3(-2.6f, 1.1f, 7.6f), new Vector3(5.6f, 2.2f, 0.45f), mWall);
-                    MakeSolidBox("Baffle_2", new Vector3(2.6f, 1.1f, 16.4f), new Vector3(5.6f, 2.2f, 0.45f), mWall);
-                    GameObject vac = SpawnProp(Gen + "SM_Vacuum_Hose.fbx", "VacuumHose", new Vector3(3.8f, 0f, 12.0f), Quaternion.Euler(0f, -90f, 0f), Vector3.one * 1.3f, true);
-                    if (vac != null) vac.AddComponent<VacuumTrap>().ConfigureAudio(Clip("sfx_vacuum_roar.wav"));
-                    SpawnProp(Gen + "SM_Heavy_Mug_Cover.fbx", "SafeMug_1", new Vector3(-2.4f, 0f, 12.0f), Quaternion.identity, Vector3.one * 1.3f, false);
-                    MakeHollowArch("SafeMugCol_1", new Vector3(-2.4f, 0f, 12.0f), 1.9f, 1.3f, 1.9f, mArch, invisible: true);
-                    SpawnProp(Gen + "SM_Heavy_Mug_Cover.fbx", "SafeMug_2", new Vector3(1.2f, 0f, 19.6f), Quaternion.Euler(0f, 180f, 0f), Vector3.one * 1.3f, false);
-                    MakeHollowArch("SafeMugCol_2", new Vector3(1.2f, 0f, 19.6f), 1.9f, 1.3f, 1.9f, mArch, invisible: true);
+                case 4: // 05 VacuumHall: Tight 7.6m Duct — Vacuum pulls FULL width; MUST hide in Heavy Ceramic Mugs!
+                    SpawnProp(Gen + "SM_Vacuum_Hose.fbx", "VacuumHose", new Vector3(3.15f, 0f, 12.6f), Quaternion.Euler(0f, -90f, 0f), Vector3.one * 1.45f, true);
+                    var sucCone = GameObject.CreatePrimitive(PrimitiveType.Cube); sucCone.name = "VacuumSuctionZone";
+                    sucCone.transform.position = new Vector3(-0.35f, 0.48f, 12.6f); sucCone.transform.localScale = new Vector3(6.8f, 0.85f, 5.4f);
+                    Object.DestroyImmediate(sucCone.GetComponent<Collider>());
+                    sucCone.GetComponent<Renderer>().sharedMaterial = MakeGlassMat(new Color(0.95f, 0.22f, 0.22f, 0.24f));
+                    Light vacLight = AddPointLight("VacuumStatusLight", new Vector3(2.2f, 2.0f, 12.6f), new Color(1.0f, 0.14f, 0.14f), 18f, 9f);
+                    var vacRoar = new GameObject("VacuumRoarAudio").AddComponent<AudioSource>(); vacRoar.spatialBlend = 0f;
+                    var vacHost = new GameObject("VacuumController"); vacHost.transform.position = new Vector3(2.8f, 0.4f, 12.6f);
+                    vacHost.AddComponent<VacuumTrap>().ConfigureVacuum(vacHost.transform, 8.8f, 4.4f, sucCone, vacLight, vacRoar, Clip("sfx_vacuum_roar.wav"), laneHalfDepth: 2.9f);
+                    // Two hollow ceramic mug shelters right along the escape lane!
+                    SpawnProp(Gen + "SM_Heavy_Mug_Cover.fbx", "SafeMug_1", new Vector3(-1.4f, 0f, 9.0f), Quaternion.identity, Vector3.one * 1.35f, false);
+                    MakeHollowArch("SafeMugCol_1", new Vector3(-1.4f, 0f, 9.0f), 1.95f, 1.3f, 2.0f, mArch, invisible: true);
+                    AddPointLight("MugGlow_1", new Vector3(-1.4f, 0.7f, 9.0f), new Color(0.60f, 1.0f, 0.72f), 5f, 3.8f);
+                    SpawnProp(Gen + "SM_Heavy_Mug_Cover.fbx", "SafeMug_2", new Vector3(0.4f, 0f, 16.4f), Quaternion.identity, Vector3.one * 1.35f, false);
+                    MakeHollowArch("SafeMugCol_2", new Vector3(0.4f, 0f, 16.4f), 1.95f, 1.3f, 2.0f, mArch, invisible: true);
+                    AddPointLight("MugGlow_2", new Vector3(0.4f, 0.7f, 16.4f), new Color(0.60f, 1.0f, 0.72f), 5f, 3.8f);
+                    MakeCue("Cue_Vac", new Vector3(0f, 0.7f, 5.8f), "Wait inside the mugs when it glows red, then dash!", sub);
                     break;
 
-                case 5: // 06 SparkAlley: Catwalk hopping over crackling copper wires!
-                    PlaceWire(new Vector3(0f, 0f, 8.8f)); PlaceWire(new Vector3(0f, 0f, 14.2f)); PlaceWire(new Vector3(0f, 0f, 18.4f));
-                    MakeWalkableRamp("BridgeRamp_1", new Vector3(-2.2f, 0f, 8.8f), 1.5f, 4.2f, 0.35f, mDry);
-                    MakeWalkableRamp("BridgeRamp_2", new Vector3(2.2f, 0f, 14.2f), 1.5f, 4.2f, 0.35f, mDry);
-                    MakeHollowArch("AlleyShelter", new Vector3(-2.0f, 0f, 17.6f), 2.0f, 1.35f, 2.0f, mArch);
+                case 5: // 06 SparkAlley: Full-width Electrified Wire Fences — MUST climb raised dry bridges!
+                    Material wireWarnMat = MakeLitMat(new Color(0.25f, 0.92f, 1.0f), 0.7f, new Color(0.25f, 0.92f, 1.0f), 2.2f);
+                    Material safeStripMat = MakeLitMat(new Color(0.98f, 0.84f, 0.24f), 0.25f, new Color(0.98f, 0.80f, 0.16f), 0.6f);
+                    float[] wireZs = { 9.0f, 13.5f, 18.0f };
+                    float[] bridgeXs = { -2.2f, 2.2f, 0.0f };
+                    for (int wi = 0; wi < 3; wi++)
+                    {
+                        float wz = wireZs[wi];
+                        float bx = bridgeXs[wi];
+                        // Full wall-to-wall sparking cable barrier!
+                        MakeSolidBox($"WireDangerStrip_{wi}", new Vector3(0f, 0.02f, wz), new Vector3(8.4f, 0.04f, 0.75f), wireWarnMat);
+                        SpawnProp(Gen + "SM_Exposed_Wire_Spark.fbx", $"WireL_{wi}", new Vector3(-2.6f, 0f, wz), Quaternion.identity, Vector3.one * 1.15f, false);
+                        SpawnProp(Gen + "SM_Exposed_Wire_Spark.fbx", $"WireM_{wi}", new Vector3( 0.0f, 0f, wz), Quaternion.identity, Vector3.one * 1.15f, false);
+                        SpawnProp(Gen + "SM_Exposed_Wire_Spark.fbx", $"WireR_{wi}", new Vector3( 2.6f, 0f, wz), Quaternion.identity, Vector3.one * 1.15f, false);
+                        MakeTrigger($"Trap_Wire_{wi}", new Vector3(0f, 0.20f, wz), new Vector3(8.4f, 0.40f, 0.72f)).AddComponent<ExposedWireTrap>().ConfigureAudio(Clip("sfx_electric_zap.wav"));
+                        // Raised flat walkable dry cardboard bridge spanning OVER the wire (deck top y=0.58 > trigger top 0.40)!
+                        MakeSolidBox($"WireBridgeDeck_{wi}", new Vector3(bx, 0.50f, wz), new Vector3(2.1f, 0.16f, 1.9f), mDry);
+                        MakeSolidBox($"BridgeGuide_{wi}", new Vector3(bx, 0.59f, wz), new Vector3(0.45f, 0.02f, 1.85f), safeStripMat);
+                        MakeSlopedBridgeRamp($"BridgeUp_{wi}", new Vector3(bx, 0f, wz - 1.95f), 2.1f, 2.0f, 0.58f, ascendingToPlusZ: true, mDry);
+                        MakeSlopedBridgeRamp($"BridgeDown_{wi}", new Vector3(bx, 0f, wz + 1.95f), 2.1f, 2.0f, 0.58f, ascendingToPlusZ: false, mDry);
+                    }
+                    MakeCue("Cue_Wire", new Vector3(0f, 0.7f, 5.8f), "Live wires wall to wall! Follow the yellow bridges!", sub);
                     break;
 
-                case 6: // 07 HeatVent: Cross-wind blast shields between hair dryer heat waves!
-                    SpawnProp(Gen + "SM_Hair_Dryer_Vent.fbx", "HairDryer", new Vector3(4.0f, 0f, 12.2f), Quaternion.Euler(0f, -90f, 0f), Vector3.one * 1.4f, true);
-                    MakeTrigger("Trap_HeatBlast", new Vector3(0.4f, 0.6f, 12.2f), new Vector3(6.0f, 1.2f, 1.5f)).AddComponent<HairDryerVentTrap>().ConfigureAudio(Clip("sfx_hairdryer_pop.wav"));
-                    MakeSolidBox("Shield_1", new Vector3(-1.4f, 0.9f, 9.2f), new Vector3(2.6f, 1.8f, 0.45f), mArch);
-                    MakeSolidBox("Shield_2", new Vector3(1.6f, 0.9f, 15.2f), new Vector3(2.6f, 1.8f, 0.45f), mArch);
-                    MakeHollowArch("VentShelter", new Vector3(-3.0f, 0f, 12.2f), 2.0f, 1.35f, 2.2f, mArch);
+                case 6: // 07 HeatVent: Two Alternating Full-Width Hair Dryer Furnace Blasts!
+                    Material heatBeamMat = MakeGlassMat(new Color(1.0f, 0.36f, 0.08f, 0.42f));
+                    // Dryer #1 (Right -> Left)
+                    SpawnProp(Gen + "SM_Hair_Dryer_Vent.fbx", "HairDryer_1", new Vector3(3.4f, 0f, 11.4f), Quaternion.Euler(0f, -90f, 0f), Vector3.one * 1.45f, true);
+                    var hb1 = GameObject.CreatePrimitive(PrimitiveType.Cube); hb1.name = "HeatBeam_1";
+                    hb1.transform.position = new Vector3(-0.3f, 0.58f, 11.4f); hb1.transform.localScale = new Vector3(7.4f, 0.72f, 1.65f);
+                    Object.DestroyImmediate(hb1.GetComponent<Collider>()); hb1.GetComponent<Renderer>().sharedMaterial = heatBeamMat;
+                    Light hl1 = AddPointLight("HeatLight_1", new Vector3(0.0f, 1.5f, 11.4f), new Color(1.0f, 0.40f, 0.12f), 22f, 9f);
+                    var wind1 = new GameObject("WindAudio_1").AddComponent<AudioSource>(); wind1.spatialBlend = 0f;
+                    MakeTrigger("Trap_HeatBlast_1", new Vector3(-0.3f, 0.6f, 11.4f), new Vector3(7.4f, 1.2f, 1.65f))
+                        .AddComponent<HairDryerVentTrap>().ConfigureVisual(hl1, hb1, wind1, Clip("sfx_hairdryer_pop.wav"), phaseOffset: 0f);
+                    // Dryer #2 (Left -> Right, alternating rhythm!)
+                    SpawnProp(Gen + "SM_Hair_Dryer_Vent.fbx", "HairDryer_2", new Vector3(-3.4f, 0f, 16.4f), Quaternion.Euler(0f, 90f, 0f), Vector3.one * 1.45f, true);
+                    var hb2 = GameObject.CreatePrimitive(PrimitiveType.Cube); hb2.name = "HeatBeam_2";
+                    hb2.transform.position = new Vector3(0.3f, 0.58f, 16.4f); hb2.transform.localScale = new Vector3(7.4f, 0.72f, 1.65f);
+                    Object.DestroyImmediate(hb2.GetComponent<Collider>()); hb2.GetComponent<Renderer>().sharedMaterial = heatBeamMat;
+                    Light hl2 = AddPointLight("HeatLight_2", new Vector3(0.0f, 1.5f, 16.4f), new Color(1.0f, 0.40f, 0.12f), 22f, 9f);
+                    var wind2 = new GameObject("WindAudio_2").AddComponent<AudioSource>(); wind2.spatialBlend = 0f;
+                    MakeTrigger("Trap_HeatBlast_2", new Vector3(0.3f, 0.6f, 16.4f), new Vector3(7.4f, 1.2f, 1.65f))
+                        .AddComponent<HairDryerVentTrap>().ConfigureVisual(hl2, hb2, wind2, Clip("sfx_hairdryer_pop.wav"), phaseOffset: 2.2f);
+                    // Safe shelter baffles positioned between blasts
+                    MakeHollowArch("VentShelter_1", new Vector3(-2.0f, 0f, 8.6f), 2.1f, 1.35f, 2.0f, mArch);
+                    MakeHollowArch("VentShelter_2", new Vector3(2.0f, 0f, 13.9f), 2.1f, 1.35f, 2.0f, mArch);
+                    MakeCue("Cue_Heat", new Vector3(0f, 0.7f, 5.8f), "Wait for the furnace beam to stop, then sprint across!", sub);
                     break;
 
-                case 7: // 08 GlueTrap: Quaternius Chocolate Bar baits + 2 PUSHABLE flat golden seed pads!
-                    var g1 = PlaceGlue(new Vector3(0f, 0f, 10.6f));
-                    var g2 = PlaceGlue(new Vector3(0f, 0f, 15.2f));
-                    Material padMat = MakeLitMat(new Color(0.96f, 0.78f, 0.22f), 0.35f);
-                    var pushBlock1 = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                    pushBlock1.name = "PushableSeedBridge_1";
-                    pushBlock1.transform.position = new Vector3(-2.3f, 0.12f, 9.0f);
-                    pushBlock1.transform.localScale = new Vector3(1.15f, 0.24f, 1.15f);
-                    pushBlock1.GetComponent<Renderer>().sharedMaterial = padMat;
-                    pushBlock1.AddComponent<SqueakPushable>().Configure(new[] { g1, g2 });
-                    var pushBlock2 = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                    pushBlock2.name = "PushableSeedBridge_2";
-                    pushBlock2.transform.position = new Vector3(2.3f, 0.12f, 13.6f);
-                    pushBlock2.transform.localScale = new Vector3(1.15f, 0.24f, 1.15f);
-                    pushBlock2.GetComponent<Renderer>().sharedMaterial = padMat;
-                    pushBlock2.AddComponent<SqueakPushable>().Configure(new[] { g1, g2 });
-                    MakeCue("Cue_Glue", new Vector3(0f, 0.7f, 6.2f), "A shiny lie. Push seeds over it. Never lick the floor candy.", sub);
-                    SpawnProp(PropsOld + "SM_Carrot.fbx", "GiantCarrot", new Vector3(-4.6f, 0f, 10.6f), Quaternion.identity, Vector3.one * 2.2f, true);
-                    SpawnProp(PropsOld + "SM_Cucumber.fbx", "GiantCucumber", new Vector3(4.4f, 0f, 8.8f), Quaternion.Euler(0f, 40f, 0f), Vector3.one * 2.2f, true);
-                    SpawnProp(PropsOld + "SM_Grapes.fbx", "GiantGrapes", new Vector3(4.6f, 0f, 15.0f), Quaternion.identity, Vector3.one * 2.0f, true);
+                case 7: // 08 GlueTrap: 2 FULL-WIDTH Sticky Chocolate Rivers — MUST push golden seed rafts onto them!
+                    GlueTrap g1 = PlaceFullGlueRiver(10.6f, 10.0f);
+                    GlueTrap g2 = PlaceFullGlueRiver(15.2f, 10.0f);
+                    Material guideMat = MakeLitMat(new Color(0.98f, 0.88f, 0.30f), 0.3f, new Color(0.98f, 0.84f, 0.22f), 0.5f);
+                    MakeSolidBox("PushGuide_1", new Vector3(0f, 0.01f, 8.9f), new Vector3(0.6f, 0.015f, 2.0f), guideMat);
+                    MakeSolidBox("PushGuide_2", new Vector3(0f, 0.01f, 13.6f), new Vector3(0.6f, 0.015f, 2.0f), guideMat);
+                    MakeSeedRaft("PushableSeedBridge_1", new Vector3(0f, 0.11f, 7.6f), g1);
+                    MakeSeedRaft("PushableSeedBridge_2", new Vector3(0f, 0.11f, 12.8f), g2);
+                    MakeCue("Cue_Glue", new Vector3(0f, 0.7f, 5.8f), "Sticky wall to wall! Push the golden pads to bridge across!", sub);
+                    SpawnProp(PropsOld + "SM_Carrot.fbx", "GiantCarrot", new Vector3(-4.0f, 0f, 12.8f), Quaternion.identity, Vector3.one * 2.0f, true);
+                    SpawnProp(PropsOld + "SM_Cucumber.fbx", "GiantCucumber", new Vector3(4.0f, 0f, 8.4f), Quaternion.Euler(0f, 40f, 0f), Vector3.one * 2.0f, true);
                     break;
 
-                case 8: // 09 KitchenBlender: Kenney CC0 Kitchen Blender + Checkerboard Island + Blood Splash!
-                    SpawnProp(PP + "PP_KitchenBlender.fbx", "PPKitchenBlender", new Vector3(0f, 0f, 10.8f), Quaternion.Euler(0f, 180f, 0f), Vector3.one * 1.45f, true);
-                    MakeTrigger("Trap_Blender", new Vector3(0f, 0.7f, 10.8f), new Vector3(2.4f, 1.5f, 2.4f)).AddComponent<BlenderTrap>().ConfigureAudio(Clip("sfx_blender_whir.wav"));
-                    SpawnProp(PP + "PP_CardboardBoxes.fbx", "IslandStack_L", new Vector3(-4.8f, 0f, 9.6f), Quaternion.identity, Vector3.one, true);
-                    MakeHollowArch("KitchenArch_1", new Vector3(-3.2f, 0f, 14.0f), 2.2f, 1.35f, 2.4f, mArch);
-                    MakeHollowArch("KitchenArch_2", new Vector3(3.2f, 0f, 8.2f), 2.2f, 1.35f, 2.4f, mArch);
-                    MakeBloodDecalQuad("KitchenBlood", new Vector3(-1.5f, 0.02f, 10.4f), 2.2f);
+                case 8: // 09 KitchenBlender: Locked Gate + Spinning Blender — MUST chew plug latch to cut power!
+                    GameObject blenderObj = SpawnProp(PP + "PP_KitchenBlender.fbx", "PPKitchenBlender", new Vector3(0f, 0f, 10.8f), Quaternion.Euler(0f, 180f, 0f), Vector3.one * 1.45f, true);
+                    var bRing = GameObject.CreatePrimitive(PrimitiveType.Cylinder); bRing.name = "BlenderDangerRing";
+                    bRing.transform.position = new Vector3(0f, 0.025f, 10.8f); bRing.transform.localScale = new Vector3(2.9f, 0.02f, 2.9f);
+                    Object.DestroyImmediate(bRing.GetComponent<Collider>());
+                    bRing.GetComponent<Renderer>().sharedMaterial = MakeGlassMat(new Color(0.95f, 0.08f, 0.12f, 0.45f));
+                    BlenderTrap blenderTrap = MakeTrigger("Trap_Blender", new Vector3(0f, 0.7f, 10.8f), new Vector3(2.5f, 1.5f, 2.5f)).AddComponent<BlenderTrap>();
+                    blenderTrap.ConfigureAudio(Clip("sfx_blender_whir.wav"));
+                    blenderTrap.ConfigureVisual(blenderObj != null ? blenderObj.transform : null, bRing);
+                    // Full-width locked counter gate sealing exit until plug latch is chewed!
+                    MakeSolidBox("GateWall_L", new Vector3(-4.0f, 2.7f, 14.4f), new Vector3(3.6f, 5.4f, 0.55f), mArch);
+                    MakeSolidBox("GateWall_R", new Vector3(4.0f, 2.7f, 14.4f), new Vector3(3.6f, 5.4f, 0.55f), mArch);
+                    MakeSolidBox("GateLintel", new Vector3(0f, 3.9f, 14.4f), new Vector3(4.6f, 3.0f, 0.55f), mArch);
+                    var exitGate = GameObject.CreatePrimitive(PrimitiveType.Cube); exitGate.name = "BlenderExitGate";
+                    exitGate.transform.position = new Vector3(0f, 1.2f, 14.4f); exitGate.transform.localScale = new Vector3(4.4f, 2.4f, 0.35f);
+                    exitGate.GetComponent<Renderer>().sharedMaterial = MakeLitMat(new Color(0.28f, 0.12f, 0.14f), 0.72f, metallic: 0.75f);
+                    Light alarmLight = AddPointLight("GateAlarmLight", new Vector3(0f, 2.3f, 13.6f), new Color(1.0f, 0.10f, 0.12f), 20f, 9f);
+                    // Red power cable linking Blender to Chewable Plug Latch on the Left!
+                    MakeSolidBox("PowerCable", new Vector3(-1.9f, 0.03f, 10.8f), new Vector3(3.8f, 0.06f, 0.24f),
+                        MakeLitMat(new Color(0.95f, 0.14f, 0.16f), 0.5f, new Color(0.95f, 0.14f, 0.16f), 1.4f));
+                    GameObject plugLatch = MakeChewDoor("ChewPlugLatch", new Vector3(-3.8f, 0f, 10.8f), CardboardChewSystem.WallKind.DryChewable, sfxSrc);
+                    plugLatch.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
+                    new GameObject("BlenderPowerLatch").AddComponent<SqueakPowerLatch>().Configure(
+                        plugLatch.GetComponent<CardboardChewSystem>(), blenderTrap, exitGate.transform, alarmLight, Clip("sfx_cardboard_rip.wav"));
+                    MakeHollowArch("KitchenArch_L", new Vector3(-3.2f, 0f, 7.6f), 2.2f, 1.35f, 2.2f, mArch);
+                    MakeHollowArch("KitchenArch_R", new Vector3(3.2f, 0f, 8.2f), 2.2f, 1.35f, 2.2f, mArch);
+                    MakeBloodDecalQuad("KitchenBlood", new Vector3(1.6f, 0.02f, 10.4f), 2.2f);
+                    MakeCue("Cue_Blend", new Vector3(0f, 0.7f, 6.2f), "Follow the red cord! Chew the latch to kill the blender!", sub);
                     break;
 
-                case 9: // 10 QuietTV: Kenney CC0 Vintage TV with glowing flashing static + 3 Diagonal Stealth Screens!
-                    MakeSolidBox("StealthWall_1", new Vector3(-2.6f, 1.1f, 7.6f), new Vector3(4.2f, 2.2f, 0.4f), mArch);
-                    MakeSolidBox("StealthWall_2", new Vector3(2.2f, 1.1f, 12.4f), new Vector3(4.2f, 2.2f, 0.4f), mArch);
-                    MakeSolidBox("StealthWall_3", new Vector3(-1.8f, 1.1f, 16.8f), new Vector3(4.2f, 2.2f, 0.4f), mArch);
-                    // Rx(-90) maps Blender screen (+Y) to local -Z; wrapper Euler(0,-90,0) aims local -Z toward world +X (into the hallway)!
-                    GameObject tv = SpawnProp(PP + "PP_VintageTV.fbx", "PPVintageTV", new Vector3(-4.2f, 0f, 12.2f), Quaternion.Euler(0f, -90f, 0f), Vector3.one * 1.15f, true);
+                case 9: // 10 QuietTV: Tight 8.8m Dark Corridor Swept by Flashing Vintage TV (Real Line-of-Sight Stealth!)
+                    MakeSolidBox("StealthWall_1", new Vector3(0.8f, 1.15f, 8.2f), new Vector3(3.8f, 2.3f, 0.45f), mArch);
+                    MakeSolidBox("StealthWall_2", new Vector3(0.4f, 1.15f, 12.4f), new Vector3(0.45f, 2.3f, 3.8f), mArch);
+                    MakeSolidBox("StealthWall_3", new Vector3(-1.2f, 1.15f, 16.8f), new Vector3(4.0f, 2.3f, 0.45f), mArch);
+                    // Safe shadow strips tucked cleanly in the TV's shadow behind each wall!
+                    Material safeShadowMat = MakeLitMat(new Color(0.18f, 0.34f, 0.56f), 0.25f);
+                    MakeSolidBox("SafeZone_1", new Vector3(0.8f, 0.01f, 7.3f), new Vector3(3.6f, 0.015f, 1.2f), safeShadowMat);
+                    MakeSolidBox("SafeZone_2", new Vector3(1.5f, 0.01f, 12.4f), new Vector3(1.6f, 0.015f, 3.4f), safeShadowMat);
+                    MakeSolidBox("SafeZone_3", new Vector3(-1.2f, 0.01f, 15.9f), new Vector3(3.6f, 0.015f, 1.2f), safeShadowMat);
+                    GameObject tv = SpawnProp(PP + "PP_VintageTV.fbx", "PPVintageTV", new Vector3(-3.4f, 0f, 12.4f), Quaternion.Euler(0f, -90f, 0f), Vector3.one * 1.2f, true);
                     if (tv != null)
                     {
                         var staticScreen = GameObject.CreatePrimitive(PrimitiveType.Quad);
@@ -375,29 +454,34 @@ namespace HamsterEscape.Editor
                         staticScreen.transform.localRotation = Quaternion.identity;
                         staticScreen.transform.localScale = new Vector3(0.95f, 0.72f, 1f);
                         Object.DestroyImmediate(staticScreen.GetComponent<Collider>());
-                        staticScreen.GetComponent<Renderer>().sharedMaterial = MakeTexturedMat("TEX_TV_Static.png", null, Vector2.one, 0.25f, Color.white, 2.2f);
+                        staticScreen.GetComponent<Renderer>().sharedMaterial = MakeTexturedMat("TEX_TV_Static.png", null, Vector2.one, 0.25f, Color.white, 2.4f);
                         staticScreen.SetActive(false);
-                        Light tvGlow = AddPointLight("TVFlashGlow", tv.transform.position + new Vector3(1.4f, 0.8f, 0f), new Color(0.76f, 0.90f, 1.0f), 14f, 9f);
+                        Light tvGlow = AddPointLight("TVFlashGlow", tv.transform.position + new Vector3(1.8f, 0.9f, 0f), new Color(0.76f, 0.92f, 1.0f), 22f, 12f);
                         tvGlow.enabled = false;
+                        var tvAudio = new GameObject("TVStaticAudio").AddComponent<AudioSource>(); tvAudio.spatialBlend = 0f;
                         var tvTrap = tv.AddComponent<ScareTvTrap>();
-                        tvTrap.ConfigureAudio(Clip("sfx_tv_scare.wav"));
-                        tvTrap.ConfigureVisual(tvGlow, staticScreen);
+                        tvTrap.ConfigureVisual(tvGlow, staticScreen, wheelPrompt, tvAudio, Clip("sfx_tv_scare.wav"));
                     }
-                    MakeCue("Cue_TV", new Vector3(0f, 0.7f, 5.8f), "Too quiet. My heart can't take surprises. Sneak slow.", sub);
+                    MakeCue("Cue_TV", new Vector3(0f, 0.7f, 5.8f), "Hold [C] to sneak or duck behind walls when TV flashes!", sub);
                     break;
 
-                case 10: // 11 BookBridge: Quaternius Book + WIRED Chewable Side Support Strut + Mouse Trap!
-                    SpawnProp(Gen + "SM_Mouse_Trap_Bar.fbx", "MouseTrap", new Vector3(0f, 0f, 11.4f), Quaternion.identity, Vector3.one * 1.3f, false);
-                    // Rotate flat (thickness X -> vertical Y, height Y=2 -> Z bridge length, depth Z=1.49 -> X bridge width)
-                    GameObject book = SpawnProp(PP + "PP_Book.fbx", "PPGiantBook", new Vector3(0f, 1.58f, 11.4f), Quaternion.Euler(90f, 0f, 90f), new Vector3(0.55f, 1.35f, 1.35f), true, groundToPosY: false);
-                    GameObject strut = MakeChewDoor("BookSideStrut", new Vector3(-2.0f, 0f, 10.6f), CardboardChewSystem.WallKind.DryChewable, sfxSrc);
-                    var bookTrap = MakeTrigger("Trap_Book", new Vector3(0f, 0.55f, 11.4f), new Vector3(2.1f, 1.2f, 2.4f)).AddComponent<FallingBookTrap>();
-                    bookTrap.Configure(
+                case 10: // 11 BookBridge: FULL-WIDTH 3-Trap Mouse Trap Chasm — MUST chew side leg to drop Dictionary Bridge!
+                    MakeSolidBox("TrapChasmFloor", new Vector3(0f, 0.015f, 11.4f), new Vector3(9.6f, 0.03f, 3.4f),
+                        MakeLitMat(new Color(0.55f, 0.08f, 0.08f), 0.35f));
+                    SpawnProp(Gen + "SM_Mouse_Trap_Bar.fbx", "MouseTrap_L", new Vector3(-3.0f, 0f, 11.4f), Quaternion.identity, Vector3.one * 1.35f, false);
+                    SpawnProp(Gen + "SM_Mouse_Trap_Bar.fbx", "MouseTrap_M", new Vector3( 0.0f, 0f, 11.4f), Quaternion.identity, Vector3.one * 1.35f, false);
+                    SpawnProp(Gen + "SM_Mouse_Trap_Bar.fbx", "MouseTrap_R", new Vector3( 3.0f, 0f, 11.4f), Quaternion.identity, Vector3.one * 1.35f, false);
+                    GameObject fullTrapKill = MakeTrigger("Trap_Book_Chasm", new Vector3(0f, 0.55f, 11.4f), new Vector3(9.6f, 1.1f, 3.0f));
+                    // Propped hardcover Dictionary towering over chasm; drops flat into a wide 2.76m x 4.0m walkable bridge!
+                    GameObject book = SpawnProp(PP + "PP_Book.fbx", "PPGiantBook", new Vector3(0f, 1.72f, 11.4f), Quaternion.Euler(62f, 0f, 90f), new Vector3(0.55f, 2.0f, 1.85f), true, groundToPosY: false);
+                    GameObject strut = MakeChewDoor("BookSideStrut", new Vector3(-2.2f, 0f, 8.8f), CardboardChewSystem.WallKind.DryChewable, sfxSrc);
+                    fullTrapKill.AddComponent<FallingBookTrap>().Configure(
                         book != null ? book.transform : null,
                         strut != null ? strut.GetComponent<CardboardChewSystem>() : null,
                         Clip("sfx_book_slam.wav"),
-                        fallDropY: 1.45f);
-                    MakeCue("Cue_Book", new Vector3(0f, 0.7f, 6.2f), "One wrong step and I'm page 412. Chew the side leg.", sub);
+                        fallDropY: 1.58f,
+                        hazardsToDisable: new[] { fullTrapKill });
+                    MakeCue("Cue_Book", new Vector3(0f, 0.7f, 6.2f), "Wall-to-wall mouse traps! Chew the wooden leg to drop a bridge!", sub);
                     MakeHollowArch("LibArch_L", new Vector3(-2.6f, 0f, 15.8f), 2.0f, 1.35f, 2.2f, mArch);
                     MakeWalkableRamp("FinalRamp", new Vector3(0f, 0f, zEnd - 4.2f), 3.0f, 3.8f, 0.08f, mDry);
                     Debug.Log($"[KittuMapBuilder] Map11 BookBridge wired: book={(book != null ? book.transform.position.ToString() : "NULL")} strut={(strut != null ? strut.name : "NULL")}");
@@ -457,15 +541,47 @@ namespace HamsterEscape.Editor
             MakeTrigger("Trap_Wire", pos + Vector3.up * 0.25f, new Vector3(1.8f, 0.6f, 0.9f)).AddComponent<ExposedWireTrap>().ConfigureAudio(Clip("sfx_electric_zap.wav"));
         }
 
-        private static GlueTrap PlaceGlue(Vector3 pos)
+        private static void MakeSlopedBridgeRamp(string name, Vector3 centerPos, float w, float len, float rise, bool ascendingToPlusZ, Material mat)
         {
-            GameObject vis = SpawnProp(Gen + "SM_Glue_Trap_Strip.fbx", "GlueVisual", pos + Vector3.up * 0.01f, Quaternion.identity, Vector3.one * 1.25f, false);
-            SpawnProp(PP + "PP_ChocolateBar.fbx", "PPChocBait", pos + Vector3.up * 0.08f, Quaternion.identity, Vector3.one * 0.85f, false);
-            var gt = MakeTrigger("Trap_Glue", pos + Vector3.up * 0.15f, new Vector3(1.7f, 0.4f, 1.1f)).AddComponent<GlueTrap>();
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cube); go.name = name;
+            float angle = Mathf.Atan2(rise, len) * Mathf.Rad2Deg;
+            float diag = Mathf.Sqrt(len * len + rise * rise);
+            go.transform.position = centerPos + Vector3.up * (rise * 0.5f - 0.04f);
+            go.transform.rotation = Quaternion.Euler(ascendingToPlusZ ? -angle : angle, 0f, 0f);
+            go.transform.localScale = new Vector3(w, 0.14f, diag);
+            go.GetComponent<Renderer>().sharedMaterial = mat;
+        }
+
+        private static GlueTrap PlaceFullGlueRiver(float z, float width)
+        {
+            var river = GameObject.CreatePrimitive(PrimitiveType.Cube); river.name = $"GlueRiver_{z:F0}";
+            river.transform.position = new Vector3(0f, 0.015f, z);
+            river.transform.localScale = new Vector3(width, 0.03f, 1.55f);
+            Object.DestroyImmediate(river.GetComponent<Collider>());
+            Renderer rr = river.GetComponent<Renderer>();
+            rr.sharedMaterial = MakeLitMat(new Color(0.68f, 0.50f, 0.14f), 0.90f);
+            // Scatter tempting Quaternius chocolate bars across the sticky river!
+            SpawnProp(PP + "PP_ChocolateBar.fbx", $"ChocL_{z:F0}", new Vector3(-2.8f, 0.04f, z), Quaternion.Euler(0f, 18f, 0f), Vector3.one * 0.85f, false);
+            SpawnProp(PP + "PP_ChocolateBar.fbx", $"ChocC_{z:F0}", new Vector3(0.0f, 0.04f, z), Quaternion.Euler(0f, -12f, 0f), Vector3.one * 0.85f, false);
+            SpawnProp(PP + "PP_ChocolateBar.fbx", $"ChocR_{z:F0}", new Vector3(2.8f, 0.04f, z), Quaternion.Euler(0f, 25f, 0f), Vector3.one * 0.85f, false);
+            var gt = MakeTrigger($"Trap_Glue_{z:F0}", new Vector3(0f, 0.10f, z), new Vector3(width, 0.22f, 1.40f)).AddComponent<GlueTrap>();
             gt.ConfigureAudio(Clip("sfx_glue_squelch.wav"));
-            Renderer r = vis != null ? vis.GetComponentInChildren<Renderer>() : null;
-            gt.ConfigureVisual(r, MakeLitMat(new Color(0.92f, 0.78f, 0.30f), 0.25f));
+            gt.ConfigureVisual(rr, MakeLitMat(new Color(0.28f, 0.84f, 0.42f), 0.28f));
             return gt;
+        }
+
+        private static void MakeSeedRaft(string name, Vector3 pos, GlueTrap targetTrap)
+        {
+            var pad = GameObject.CreatePrimitive(PrimitiveType.Cube); pad.name = name;
+            pad.transform.position = pos; pad.transform.localScale = new Vector3(2.4f, 0.22f, 1.85f);
+            pad.GetComponent<Renderer>().sharedMaterial = MakeLitMat(new Color(0.96f, 0.78f, 0.22f), 0.35f);
+            var rim = GameObject.CreatePrimitive(PrimitiveType.Cube); rim.name = "GlowRim";
+            rim.transform.SetParent(pad.transform, false);
+            rim.transform.localPosition = Vector3.zero;
+            rim.transform.localScale = new Vector3(1.06f, 0.55f, 1.06f);
+            Object.DestroyImmediate(rim.GetComponent<Collider>());
+            rim.GetComponent<Renderer>().sharedMaterial = MakeLitMat(new Color(1.0f, 0.86f, 0.20f), 0.3f, new Color(1.0f, 0.82f, 0.14f), 1.9f);
+            pad.AddComponent<SqueakPushable>().Configure(new[] { targetTrap }, rim, Clip("sfx_cardboard_rip.wav"));
         }
 
         private static GameObject MakeChewDoor(string name, Vector3 pos, CardboardChewSystem.WallKind kind, AudioSource sfxSrc)
