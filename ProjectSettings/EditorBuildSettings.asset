@@ -6,7 +6,40 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_Project/Scenes/Levels/Level_3D_Horror_Box.unity
-    guid: a94fd6ee424c954408f3314006541f13
+    path: Assets/_Project/Scenes/Map01_BoxTown.unity
+    guid: 642d9b0a2b645f0feaf3afdaa01d2b00
+  - enabled: 1
+    path: Assets/_Project/Scenes/Map02_LeakyHall.unity
+    guid: 33674d6f01e4a296c958194fb049e1f1
+  - enabled: 1
+    path: Assets/_Project/Scenes/Map03_SpinZone.unity
+    guid: c728fe563a88041f4b1df2d58b4d7482
+  - enabled: 1
+    path: Assets/_Project/Scenes/Map04_TapeDecoy.unity
+    guid: 0d185ec3ca5bde0789866f81aa1f0054
+  - enabled: 1
+    path: Assets/_Project/Scenes/Map05_VacuumHall.unity
+    guid: 34dd0de8c819e877e925668fbb8e348b
+  - enabled: 1
+    path: Assets/_Project/Scenes/Map06_SparkAlley.unity
+    guid: 928ed0177dc498b4b8944ca46c06ccdf
+  - enabled: 1
+    path: Assets/_Project/Scenes/Map07_HeatVent.unity
+    guid: ec9486dc3d815064982f903143248e5e
+  - enabled: 1
+    path: Assets/_Project/Scenes/Map08_GlueTrap.unity
+    guid: d21873dd5214c356796405ba649c75d3
+  - enabled: 1
+    path: Assets/_Project/Scenes/Map09_KitchenBlender.unity
+    guid: 9a9095cc7167f95619c37c5cdb2a6660
+  - enabled: 1
+    path: Assets/_Project/Scenes/Map10_QuietTV.unity
+    guid: d0b2ff61954b92a218504fdeaebcabcb
+  - enabled: 1
+    path: Assets/_Project/Scenes/Map11_BookBridge.unity
+    guid: e8af3503cd8e9f669adf66a714e473bf
+  - enabled: 1
+    path: Assets/_Project/Scenes/Map12_BirthdayEnding.unity
+    guid: 8adf29ac83923b80bb90b5c254b2844a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

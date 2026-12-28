@@ -1,0 +1,350 @@
+[
+  {
+    "name": "SM_Hamster_Pancake",
+    "tris": 560,
+    "budget": 3000,
+    "status": "OK",
+    "size": [
+      0.95,
+      1.167,
+      0.117
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Hamster_Pancake.fbx"
+  },
+  {
+    "name": "SM_Giant_Hand_Hero",
+    "tris": 696,
+    "budget": 3000,
+    "status": "OK",
+    "size": [
+      1.064,
+      0.92,
+      2.678
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Giant_Hand_Hero.fbx"
+  },
+  {
+    "name": "SM_Owner_Silhouette",
+    "tris": 944,
+    "budget": 3000,
+    "status": "OK",
+    "size": [
+      1.438,
+      1.032,
+      2.696
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Owner_Silhouette.fbx"
+  },
+  {
+    "name": "SM_Roomba_Bot",
+    "tris": 640,
+    "budget": 3000,
+    "status": "OK",
+    "size": [
+      1.215,
+      1.165,
+      0.246
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Roomba_Bot.fbx"
+  },
+  {
+    "name": "SM_Cardboard_Wall_Dry",
+    "tris": 128,
+    "budget": 800,
+    "status": "OK",
+    "size": [
+      2.4,
+      0.26,
+      1.825
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Cardboard_Wall_Dry.fbx"
+  },
+  {
+    "name": "SM_Cardboard_Wall_Dry_50",
+    "tris": 192,
+    "budget": 800,
+    "status": "OK",
+    "size": [
+      2.4,
+      0.24,
+      1.8
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Cardboard_Wall_Dry_50.fbx"
+  },
+  {
+    "name": "SM_Cardboard_Wall_Dry_Hole",
+    "tris": 180,
+    "budget": 800,
+    "status": "OK",
+    "size": [
+      2.4,
+      0.24,
+      1.8
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Cardboard_Wall_Dry_Hole.fbx"
+  },
+  {
+    "name": "SM_Cardboard_Wall_Reinforced",
+    "tris": 152,
+    "budget": 800,
+    "status": "OK",
+    "size": [
+      2.44,
+      0.44,
+      1.9
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Cardboard_Wall_Reinforced.fbx"
+  },
+  {
+    "name": "SM_Cardboard_Floor_Dry",
+    "tris": 56,
+    "budget": 800,
+    "status": "OK",
+    "size": [
+      2.02,
+      2.0,
+      0.17
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Cardboard_Floor_Dry.fbx"
+  },
+  {
+    "name": "SM_Cardboard_Floor_Wet",
+    "tris": 132,
+    "budget": 800,
+    "status": "OK",
+    "size": [
+      2.005,
+      2.003,
+      0.278
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Cardboard_Floor_Wet.fbx"
+  },
+  {
+    "name": "SM_Cardboard_Ramp_Bridge",
+    "tris": 80,
+    "budget": 800,
+    "status": "OK",
+    "size": [
+      2.04,
+      3.024,
+      1.461
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Cardboard_Ramp_Bridge.fbx"
+  },
+  {
+    "name": "SM_Tape_Strip",
+    "tris": 24,
+    "budget": 800,
+    "status": "OK",
+    "size": [
+      1.404,
+      0.32,
+      0.183
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Tape_Strip.fbx"
+  },
+  {
+    "name": "SM_Shredded_Bedding",
+    "tris": 168,
+    "budget": 800,
+    "status": "OK",
+    "size": [
+      1.145,
+      1.268,
+      0.177
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Shredded_Bedding.fbx"
+  },
+  {
+    "name": "SM_Blender_Trap",
+    "tris": 520,
+    "budget": 3000,
+    "status": "OK",
+    "size": [
+      1.271,
+      1.608,
+      1.902
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Blender_Trap.fbx"
+  },
+  {
+    "name": "SM_Vacuum_Hose",
+    "tris": 424,
+    "budget": 3000,
+    "status": "OK",
+    "size": [
+      0.96,
+      2.203,
+      1.1
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Vacuum_Hose.fbx"
+  },
+  {
+    "name": "SM_Ceiling_Fan",
+    "tris": 516,
+    "budget": 3000,
+    "status": "OK",
+    "size": [
+      3.19,
+      3.19,
+      1.044
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Ceiling_Fan.fbx"
+  },
+  {
+    "name": "SM_Exposed_Wire_Spark",
+    "tris": 232,
+    "budget": 3000,
+    "status": "OK",
+    "size": [
+      1.97,
+      0.341,
+      0.206
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Exposed_Wire_Spark.fbx"
+  },
+  {
+    "name": "SM_Hair_Dryer_Vent",
+    "tris": 572,
+    "budget": 3000,
+    "status": "OK",
+    "size": [
+      0.663,
+      1.255,
+      1.084
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Hair_Dryer_Vent.fbx"
+  },
+  {
+    "name": "SM_Glue_Trap_Strip",
+    "tris": 48,
+    "budget": 800,
+    "status": "OK",
+    "size": [
+      1.6,
+      1.0,
+      0.053
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Glue_Trap_Strip.fbx"
+  },
+  {
+    "name": "SM_Chocolate_Chunk",
+    "tris": 132,
+    "budget": 800,
+    "status": "OK",
+    "size": [
+      0.48,
+      0.42,
+      0.21
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Chocolate_Chunk.fbx"
+  },
+  {
+    "name": "SM_Mouse_Trap_Bar",
+    "tris": 208,
+    "budget": 3000,
+    "status": "OK",
+    "size": [
+      0.95,
+      1.85,
+      0.57
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Mouse_Trap_Bar.fbx"
+  },
+  {
+    "name": "SM_Giant_Book_Prop",
+    "tris": 168,
+    "budget": 800,
+    "status": "OK",
+    "size": [
+      1.68,
+      2.26,
+      0.61
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Giant_Book_Prop.fbx"
+  },
+  {
+    "name": "SM_TV_Set_Small",
+    "tris": 212,
+    "budget": 3000,
+    "status": "OK",
+    "size": [
+      1.45,
+      1.11,
+      1.944
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_TV_Set_Small.fbx"
+  },
+  {
+    "name": "SM_Bowl_Seeds_Ending",
+    "tris": 1032,
+    "budget": 3000,
+    "status": "OK",
+    "size": [
+      2.41,
+      2.373,
+      0.735
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Bowl_Seeds_Ending.fbx"
+  },
+  {
+    "name": "SM_Carrot_Slice",
+    "tris": 80,
+    "budget": 800,
+    "status": "OK",
+    "size": [
+      0.52,
+      0.52,
+      0.1
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Carrot_Slice.fbx"
+  },
+  {
+    "name": "SM_Tiny_Party_Hat",
+    "tris": 340,
+    "budget": 800,
+    "status": "OK",
+    "size": [
+      0.552,
+      0.538,
+      0.693
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Tiny_Party_Hat.fbx"
+  },
+  {
+    "name": "SM_Birthday_Cardboard_Sign",
+    "tris": 80,
+    "budget": 800,
+    "status": "OK",
+    "size": [
+      2.6,
+      0.909,
+      1.301
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Birthday_Cardboard_Sign.fbx"
+  },
+  {
+    "name": "SM_Heavy_Mug_Cover",
+    "tris": 476,
+    "budget": 3000,
+    "status": "OK",
+    "size": [
+      1.929,
+      1.69,
+      1.68
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Heavy_Mug_Cover.fbx"
+  },
+  {
+    "name": "SM_Blood_Splat_Mesh",
+    "tris": 456,
+    "budget": 800,
+    "status": "OK",
+    "size": [
+      1.723,
+      1.76,
+      0.018
+    ],
+    "path": "/home/justy/Documents/GitHub/Hamster-Escape/Assets/Models/Generated/SM_Blood_Splat_Mesh.fbx"
+  }
+]

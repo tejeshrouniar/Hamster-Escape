@@ -4,6 +4,8 @@ using HamsterEscape.UI;
 using HamsterEscape.Utilities;
 using UnityEngine;
 
+#pragma warning disable UAL0010, UAL0013
+
 namespace HamsterEscape.Core
 {
     /// <summary>

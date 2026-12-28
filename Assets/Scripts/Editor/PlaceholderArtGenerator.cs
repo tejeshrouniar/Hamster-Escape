@@ -313,7 +313,7 @@ namespace HamsterEscape.EditorTools
             settings.spritePixelsPerUnit = ppu;
             settings.spriteBorder = border;
             settings.spriteExtrude = 1;
-            settings.spriteGenerateFallbackPhysicsShape = false;
+            settings.spriteGenerateFallbackPhysicsOutline = false;
             settings.filterMode = filter;
             settings.mipmapEnabled = decompress;
             settings.alphaIsTransparency = true;

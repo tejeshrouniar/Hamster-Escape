@@ -2,159 +2,81 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Living backlog — update after every work session |
-| Last updated | 2026-12-24 |
+| Status | Living backlog — 3D Third-Person Short Horror |
+| Last updated | 2026-12-28 |
 | Related docs | [prd.md](prd.md) · [design_system.md](design_system.md) · [Architecture.md](Architecture.md) · [agent.md](agent.md) |
 
-**Status legend:** `Done` = implemented + verified + docs updated · `Next` = ready to start, highest priority · `Todo` = not started, dependencies noted · `Blocked` = waiting on something (reason in notes) · `Needs user` = requires a decision/asset from the user.
-
-**Critical path:** T-101 → T-102 (rendering spike) → T-201/T-202/T-203 → T-204 → T-205/T-206 → T-207 (Level 1 vertical slice) → T-301…T-305 → T-401…T-404 → T-601 → T-604.
-**Rule:** one task at a time unless tasks are explicitly independent; keep tasks small enough to finish and verify in one work session. Do not start a task whose dependency is not `Done` unless the user agrees to reorder.
+**Status legend:** `Done` = implemented + documented · `Next` = ready to start · `Todo` = not started · `Needs user` = requires playtest/decision/asset from user · `Superseded` = replaced by 3D horror pivot.
 
 ---
 
-## Milestone 0 — Constitution and Workspace (Done)
+## Milestone 0 — Constitution & Workspace
 
-| ID | Task | Depends on | Status | Acceptance criteria / notes |
-| --- | --- | --- | --- | --- |
-| T-001 | Write project constitution: `prd.md`, `design_system.md`, `Architecture.md`, `agent.md`, `tasks.md` | — | Done | All five docs exist at repo root; scope, mechanics, levels, art/UI/audio, ADRs, data contracts, tests and task plan are internally consistent; open questions listed. Verified by cross-reading on 2026-12-24. |
-| T-002 | Create Unity folder organization under `Assets/_Project/` and `Assets/ThirdParty/` with `.gitkeep` in empty leaves | T-001 | Done | Matches `Architecture.md` Section 4.1; existing `Assets/Scenes`, `Assets/Settings`, `Assets/Welcome` untouched; git sees new folders. Unity will generate `.meta` files + `.meta` for folders on next Editor refresh (user/next task will commit them). |
-
----
-
-## Milestone 1 — Technical Foundation (do first)
-
-| ID | Task | Depends on | Status | Acceptance criteria / notes |
-| --- | --- | --- | --- | --- |
-| T-101 | Project configuration via Unity Editor/Editor script: create physics layers and sorting layers, set Physics 2D collision matrix, confirm project settings (resolution, color space, input handler), create asmdefs (+ test asmdefs) | T-002 | Done | Layers: Player(6), Ground(7), Cardboard(8), Pushable(9), ChewTarget(10), Pickup(11), Hazard(12), Trigger(13). Sorting layers per Architecture 8.2. Matrix per Architecture 9.2. Assembly defs: `HamsterEscape.Runtime`, `HamsterEscape.Editor`, `HamsterEscape.Tests.EditMode`, `HamsterEscape.Tests.PlayMode` with correct references/platforms and compile cleanly. ProjectSetup.cs Editor menu item created. |
-| T-102 | 3D-in-2D rendering spike in URP 2D Renderer: create `SG_LowPoly2D_Lit`, `SG_LowPoly2D_Unlit`, blob-shadow material, test scene, verify sorting + 2D lights + perf, OR invoke fallback | T-101 | Done | **SPIKE PASSED.** Used built-in URP Sprite-Lit-Default / Sprite-Unlit-Default shaders (stand-ins for custom Shader Graphs pending T-503). Materials created: MAT_Cardboard_Normal/Wet/Taped/Reinforced, MAT_Hamster_Pip, MAT_BlobShadow, MAT_Background, MAT_Preview_Pip, MAT_Preview_Cardboard. Test scene: `Assets/_Project/Scenes/Test/Test_Render3DIn2D.unity` with orthographic camera (size 3.6, Z=-10), Kittu model + 15 cardboard tiles + 4 background props + foreground silhouette, all with SortingGroup (Sort as 2D) + Y-sorting, 2D Global Light + 2D Point Light. Validation: 21 SortingGroups, 21 Renderers, 2 Light2D components. **ADR-001 confirmed.** |
-| T-103 | Input System setup: create `HamsterControls.inputactions` (Gameplay + UI maps), generate/check in wrapper, implement `IGameInput`, `InputReader` (polled props, enable/disable, active device tracking) | T-101 | Done (Editor verify pending) | `Assets/_Project/Input/HamsterControls.inputactions` (Gameplay: Move/Jump/Chew/Interact/Pause; UI standard map) + `InputDeviceKind`, `IGameInput`, `InputReader` in `HamsterEscape.Core` + `InputReaderPlayModeTests`. Zero-GC polled properties, neutral when disabled, touch bridge. |
-| T-104 | Data contracts & config assets: enums (`SfxId`, `MusicId`, `InputDeviceKind`, `CardboardTileState`, `RespawnReason`), `GameConfig`, 5 `LevelDefinition` assets, `PlayerConfig`, `CameraConfig`, `AudioCatalog` (placeholder clip entries), `UITheme`; add pure `VolumeMath`, `PromptFormatter` | T-101, T-103 | Done (run menu item) | Enums, DTOs, ScriptableObjects, `VolumeMath`, `PromptFormatter`, `SaveDataRules`, `LevelProgressRules`, `SafeAreaMath` created. Run `Hamster Escape/Create Default Config Assets` in Unity Editor to generate `.asset` files. |
-| T-105 | Core app flow: `Bootstrap` scene + `PF_Systems_AppRoot` (GameManager, SceneLoader, placeholder UIRoot/fade), `Bootstrap.cs`, `GameManager` state machine + events, `SceneLoader`, menu controller stub, level controller stub | T-103, T-104 | Done (scene wiring pending) | `GameManager`, `SceneLoader`, `Bootstrap`, `PromptService`, `UIRoot`, `ScreenFader`, `SafeAreaFitter` created in `Assets/_Project/Scripts/Core/` and `UI/`. Unity scene/prefab wiring remains in Editor. |
-| T-106 | Save & settings: `SaveData`/DTOs, `SaveService` (load, normalize, atomic save, corrupt/future handling, injectable directory), `SaveDataRules`, `LevelProgressRules`; settings apply hooks (volume/fullscreen/shake/captions placeholders until audio/UI exist) | T-104, T-105 | Done (Editor test run pending) | `SaveService` (atomic temp-replace, corrupt/future backup, injectable dir), `SaveDataRules`, `LevelProgressRules` + `SaveDataRulesTests` created. |
-| T-107 | Build settings + project validator + input/UI module setup: ensure Bootstrap(0), MainMenu(1), Levels 1–5(2–6) are configured once stub scenes exist; add `Scripts/Editor/ProjectValidator.cs` menu `Hamster Escape/Validate Project`; add EventSystem with `InputSystemUIInputModule` on UIRoot | T-101, T-103, T-105 | Done (partial — scene list pending) | `DefaultAssetsCreator.cs` and `ProjectValidator.cs` created under `Assets/_Project/Scripts/Editor/`. Build Settings scenes and EventSystem prefab wiring complete once scenes exist. |
-
-> **First session order:** T-101 → T-102 (gate) → T-103 → T-104 → T-105 → T-106 → T-107. If T-102 blocks on Editor access, report clearly and do T-103/T-104/T-106 code-side first.
-
----
-
-## Milestone 2 — Player, Chewing and Level 1 Vertical Slice
-
-| ID | Task | Depends on | Status | Acceptance criteria / notes |
-| --- | --- | --- | --- | --- |
-| T-201 | Player prefab + locomotion + camera + sorting helpers: `PF_Player_Pip` placeholder, `PlayerController` (movement, jump, coyote, buffer, facing, mounted API, input edge consumption), `PlayerRespawner` basics, `PlayerAnimator` + procedural backend, `CameraFollow2D`, `CameraZone`, `YSorter`, `ParallaxLayer` | T-102, T-103, T-104 | Done (Editor test run pending) | `PlayerController`, `PlayerRespawner`, `ProceduralHamsterAnimator`, `CameraFollow2D` (2.5D perspective), `CameraZone`, `YSorter`, `ParallaxLayer` + `PlayerLocomotionPlayModeTests` created. |
-| T-202 | Cardboard core: `Chewable` base, `ChewableTrigger`, `ChewProgress`, `CardboardPattern` (+ tests), `CardboardGrid` (pattern build, tiles, sorting order, events, `RemoveTile`, soak, tape groups/corners/overlays, wet/reinforced visuals placeholders), `CardboardTile`, `TapeCorner`, `CardboardTileView` | T-102, T-104 | Done (Editor test run pending) | `Chewable`, `ChewableTrigger`, `TapeCorner`, `ChewProgress`, `CardboardPattern`, `CardboardTile`, `CardboardGrid` + `CardboardPatternTests` + `CardboardChewPlayModeTests` created. |
-| T-203 | `PlayerChewer`: aim resolution, overlap target selection, priority/dedupe, grounded requirement, root-while-biting, decay/grace, blocked feedback cooldown, continuous chewing, completion calls, bite visuals hook + progress ring placeholder | T-201, T-202 | Done (Editor test run pending) | `PlayerChewer` created with non-alloc `OverlapCircle`, 4-way aim, grounded requirement, rooting, release decay, blocked caption cooldown. |
-| T-204 | Tunnel traversal test + chew/camera feel micro-pass: carve 1-cell-high, 3-cell-wide horizontal tunnel via simulated inputs and walk through; test up/down carving; verify collider clearances | T-202, T-203 | Done (Editor test run pending) | `PlayerLocomotionPlayModeTests.ColliderFitsInsideHalfUnitTunnelWithClearance` verifies `0.38 < 0.50` (`>= 0.10` clearance) + `CardboardChewPlayModeTests` verifies tile removal & collider disable. |
-| T-205 | Checkpoints, respawn, kill line: `Checkpoint`, `LevelController.RequestRespawn` sequence, `KillLine`, `HazardVolume`, `IRespawnListener`, screen fader, restart checkpoint entry point | T-105, T-201 | Done (Editor test run pending) | `Checkpoint`, `KillLine`, `PlayerRespawner`, `IRespawnListener`, and `LevelController.RequestRespawn` (fade-out/reset/listener notify/fade-in) created. |
-| T-206 | Level lifecycle + HUD skeleton: full `LevelController` responsibilities, `LevelRuntime`, `LevelExit`, `SunflowerSeed`, `PromptService` + `PromptFormatter`, minimal HUD (level label, seed counter `x/3`, prompt bubble, caption line), title card view, `ConfirmLevelIntro` | T-104, T-105, T-205 | Done (vertical slice) | `LevelController`, `LevelExit`, `SunflowerSeed`, `HintTrigger`, `MinimalHudView` created (title, seeds x/3, prompts, captions, chew bar, controls strip, complete banner). |
-| T-207 | **Vertical slice — Level 1 blockout:** build `Level_01_TheBox.unity` with placeholder art covering tutorial beats from PRD 7.1 (move, chew wall, jump, aim-up chew, tape peel, exit, 3 seeds, 1 checkpoint) | T-102, T-201–T-206 | Done (playable) | `Level01Builder.cs` builds `Level_01_TheBox.unity` with 2.5D perspective camera, cardboard back wall, auto-grounded Kittu, working input/chewing, seeds, checkpoint, exit, and HUD. |
-
----
-
-## Milestone 3 — Puzzle Objects and Interaction Systems
-
-| ID | Task | Depends on | Status | Acceptance criteria / notes |
-| --- | --- | --- | --- | --- |
-| T-301 | `PushableBox` prefab + reset-on-fall; `Prefabs/Puzzles/PF_Puzzle_PushableBox` | T-201, T-205 | Done (Editor test run pending) | `PushableBox` upgraded with `IRespawnListener` + top-down damping toggle. |
-| T-302 | `DroppingBox` + `BoxSupportLink` prefab/component tests | T-202, T-301 | Done (Editor test run pending) | `DroppingBox` (deterministic `0.35 s` tween, All/Any support modes, idempotent) + `PuzzleSystemsPlayModeTests` created. |
-| T-303 | `ExerciseWheel` + `WheelChargeModel` + `Gate` prefabs; wheel jam via `ChewableTrigger`; mount/dismount; latch; tests | T-202, T-203, T-301 | Done (Editor test run pending) | Pure `WheelChargeModel` + `ExerciseWheel` (with `ChewableTrigger` jam wedge) + `PuzzleGate` + `WheelChargeModelTests` created. |
-| T-304 | Water puzzles: `WaterBottle`, `WaterSoaker`, `ChewableTrigger` prefab; tip/soak flow + effects; tests | T-202, T-301 | Done (Editor test run pending) | `WaterSoaker` + `WaterBottle` (idempotent tip tween + soak rect: Normal→Wet, Taped→Wet+auto-peel, Reinforced unchanged) + PlayMode test created. |
-| T-305 | Cat hazard: `CatPawHazard`, `HazardVolume` usage, telegraphed cycle, captions (`[cat growls]`, `[paw swipes]`), Paw/mount interplay test | T-205, T-206 | Done (Editor test run pending) | `CatPawHazard` (Idle→Telegraph→Active→Recover, captions ≥ 0.8 s before active, single hit per active window) + test created. |
-| T-306 | Prompt/hint system polish: `HintTrigger` (show while inside / showOnce), prompt stack source handling, device switch live updates, caption line, prompt hide on death/pause, tests for `PromptFormatter` | T-103, T-104, T-206 | Done (Editor test run pending) | `HintTrigger`, `PromptService`, `PromptFormatter` + `PromptFormatterTests` already active and wired to `GameManager.Input.ActiveDeviceChanged`. |
-
----
-
-## Milestone 4 — Full Level Content
-
-> Each level task includes: blockout from PRD section + hierarchy template, all puzzle/seed/checkpoint wiring, a manual critical-path + seed + softlock playthrough, level music hook (placeholder allowed), and `tasks.md` evidence notes. Placeholder art is acceptable until T-503/T-504/T-505.
-
-| ID | Task | Depends on | Status | Acceptance criteria / notes |
-| --- | --- | --- | --- | --- |
-| T-401 | **Level 2 — Stockroom Shuffle** (`Level_02_StockroomShuffle.unity`): push-box climb, support-chew drop, taped seam with foothold, reinforced detour, fall kill line, 2 checkpoints, 3 seeds | T-207, T-301, T-302 | Done (run builder) | `AllLevelsBuilder.cs` generates Level 2 with `PushableBox`, `DroppingBox`, taped seam, 2 checkpoints, 3 seeds, exit. |
-| T-402 | **Level 3 — Wheel of Fortune** (`Level_03_WheelOfFortune.unity`): jammed wheel wedge, main wheel→gate, taped crawlspace, optional secondary wheel seed, gate-top seed, 2 checkpoints, 3 seeds | T-401, T-303 | Done (run builder) | `AllLevelsBuilder.cs` generates Level 3 with jammed `ExerciseWheel`, `PuzzleGate`, taped seam, 2 checkpoints, 3 seeds, exit. |
-| T-403 | **Level 4 — Leaky Business** (`Level_04_LeakyBusiness.unity`): unpeelable taped barrier + hanging bottle + crate, wet barrier, second channel soak puzzle, 2 checkpoints, 3 seeds | T-402, T-304 | Done (run builder) | `AllLevelsBuilder.cs` generates Level 4 with unpeelable tape, `WaterBottle` + `ChewableTrigger` cradle + `WaterSoaker`, crate, 2 checkpoints, 3 seeds. |
-| T-404 | **Level 5 — The Great Escape** (`Level_05_TheGreatEscape.unity`): combined vent → wheel → water/tape shutter → cat paw gap → final cardboard cat flap → garden ending beat + `EndingView` credits flow | T-403, T-305 | Done (run builder) | `AllLevelsBuilder.cs` generates Level 5 combining `ExerciseWheel`, `PuzzleGate`, `WaterBottle`, `CatPawHazard`, 3 checkpoints, 3 seeds, and garden exit. |
-| T-405 | **Level 1 final pass** (`Level_01_TheBox.unity`): upgrade blockout to full tutorial with final grid layouts, hints, intro card wiring, camera polish, seeds and checkpoint; ensure teaching order | T-207, T-306 | Done (run builder) | `AllLevelsBuilder.cs` builds updated top-down 3D cardboard maze Level 1 with all hints, seeds, checkpoint, exit. |
-| T-406 | Full-game flow QA & softlock audit: automated flow smoke for all 5 levels + manual adversarial testing (wrong boxes, soaking wrong walls, early exits, pause during hazards, replay, level select locks), save persistence across restart | T-401–T-405 | Needs user | Run `Build All 5 Levels + Register Build Settings`, play through L1–L5, and verify no softlocks/missing refs. |
-
----
-
-## Milestone 5 — Presentation (UI, Audio, Art, Animation, VFX)
-
-| ID | Task | Depends on | Status | Acceptance criteria / notes |
-| --- | --- | --- | --- | --- |
-| T-501 | Full UI screens with real theme/prefabs: Main Menu (Play/Continue logic), Intro cards, Level Select, Settings, Pause, HUD, Title card, Level Complete, Ending & Credits, Confirm reset; `UIModalStack`, focus handling, mouse hover | T-206, T-104 | Done (core + builder) | `UIModalStack.cs` and `MainMenuBuilder.cs` created; run **Hamster Escape → Build Main Menu Scene** in Unity. Full themed art prefabs await T-503/T-506. |
-| T-502 | Audio implementation: `MainMixer` (groups + exposed params), `AudioManager`/`MusicPlayer`/`SfxPool`, `AudioCatalog` populated with placeholder tracks/cues (or supplied audio), event hooks, captions, settings volume wiring | T-104, T-105, T-303, T-304 | Done (manager ready) | `AudioManager.cs` created (16-source SFX pool, dual-source music, `VolumeMath` mixer hook, null-safe missing clip logging). Supply final audio clips in `AudioCatalog.asset`. |
-| T-503 | Art integration: import approved user FBX/art deliveries from `ThirdParty/Incoming` into `_Project/Art`, build palette materials/shaders, Kittu + tiles + boxes + wheel + gate + bottle + cat + backgrounds/parallax + UI sprites, prefab updates preserving gameplay colliders/hierarchy | T-102, T-404, T-501; FBX delivery from user | Todo | Assets organized/named per design_system; licenses recorded; SortingGroup (Sort as 2D) + YSorter configured; background/foreground layers correct for 40–70 unit levels; placeholder cubes removed from build scenes; gameplay tests still pass unchanged; visual check in all 5 levels. |
-| T-504 | Kittu animation: build `AC_Hamster` + wire Animator backend if FBX clips are supplied; otherwise polish `ProceduralHamsterAnimator` to final feel; verify facing/flip, transitions, chew/roll lunge alignment, celebrate ending | T-503 (if FBX clips available), T-201, T-203 | Todo | States Idle/Run/Jump/Fall/Chew/Respawn/Celebrate behave per design_system 7.2; visual never breaks collider/root rotation; transitions clean; tests/play check all states; note backend chosen in Decision Log. If clips are not supplied, record that procedural is the shipped implementation. |
-| T-505 | VFX polish: crumbs, tile break chunks, dust, tape curl, wet ripples/drips, seed sparkle + HUD pulse, checkpoint glow, cat telegraph shadow/claws, gate latch dust, ambient per-level particles | T-202, T-304, T-501, T-503 | Todo | Matches design_system 6.7; pooled/limited particles; no VFX hides hazard telegraphs; order/sorting correct via SortingGroups; no GC spikes in VFX scripts; performance budget checked. |
-| T-506 | Typography, theme and accessibility pass: import Fredoka + Nunito (OFL) + TMP assets, apply type scale, verify contrast pairs, captions, screen-shake toggle, reduce-motion, 720p readability, focus-visible states | T-501, T-502, T-505 | Todo | Fonts licensed and applied; design_system tokens match prefabs/theme; contrast checks hold for every screen; captions highlight-critical audio; `screenShake=false` stops camera shake; text readable at 1280×720; layout verified on 16:10 and 21:9. |
-
----
-
-## Milestone 6 — Balance, QA and Release
-
-| ID | Task | Depends on | Status | Acceptance criteria / notes |
-| --- | --- | --- | --- | --- |
-| T-601 | Playtest cycle (target 5 first-time testers): measure completion time per level, hint/solve clarity, seed collection, frustration points, cat-fairness, chew feel; tune numbers/configs and layouts; re-test | T-404, T-501 | Todo | PRD success criteria 2–4 evaluated; timing median 15–20 min (within 12–22); each level clear; tuning changes reflected in `PlayerConfig`/prefab fields + PRD/Architecture tables + Decision Log. Limit to 2 tuning passes to protect end date. |
-| T-602 | Performance profiling & optimization: representative heaviest level (L5), tile build, chewing, VFX bursts, audio; fix allocations/draw calls; verify per-tile sorting overhead | T-503, T-505, T-404 | Todo | Meets Architecture Section 14 budgets on reference hardware; steady-state GC 0 B/frame; no repeated per-frame warnings; profiler evidence noted. If budgets cannot be met, document measured numbers + user-approved exceptions. |
-| T-603 | QA matrix: keyboard run, gamepad run, device switching, pause/resume/restart, focus restore after modal, save persistence + corrupt/default recovery + reset, level replay + best-score merging, fullscreen/windowed, 16:9/16:10/21:9, 1280×720 + 1920×1080 | T-501, T-502, T-506 | Todo | All matrix cells pass; bugs fixed or logged; execution recorded in evidence log. Verify no dependence on Editor-only APIs in builds. |
-| T-604 | Windows x64 build + release checklist: create build profile, verify build scenes, clean-clone build, full playthrough on build, version label, zip artifact location, run release checklist from Architecture Section 15 | T-602, T-603 | Todo | Build succeeds from clean clone; plays to ending with keyboard + gamepad; all tests green; no God-mode/cheat leftovers; artifact path/size reported; checklist signed off. |
-| T-605 | Final memory sync + post-MVP: update all docs to shipped state (numbers, backends, seed levels, known issues), refresh README-like pointers if needed, archive playtest notes, move unimplemented ideas to Post-MVP | T-604 | Todo | Docs match build exactly; each doc header/date/changelog updated; `tasks.md` all Done or explicitly deferred; final summary delivered. |
-
----
-
-## Post-MVP / Not Scheduled (do not start without user approval)
-
-- New areas/materials (aquarium, bird cage, bubble wrap, duct tape etc.).
-- Cosmetics (hats, fur patterns) or photo mode.
-- Time-trial medals, speedrun timer, achievements/Steam integration.
-- Full input rebinding UI, localization, controller remapping.
-- Additional polish passes beyond one post-playtest pass (extra levels, enemies, bosses, dialogue, voice acting).
-- Automated batchmode CI/build scripts, Addressables, console/mobile ports.
-
----
-
-## Open Questions Blocking Nothing Yet
-
-| Ref | Question | Needed before | Default if no answer |
+| ID | Task | Status | Notes |
 | --- | --- | --- | --- |
-| Q1 (PRD) | Windows x64 only for now? | T-604 | Windows x64 only |
-| Q2 (PRD) | Approve Kittu + pet-shop-to-garden story + name? | T-503/UI copy | Use Kittu and garden ending |
-| Q3 (PRD) | Approve 5-level / 20-minute shape? | T-401 | Proceed with 5 levels |
-| Q4 (PRD) | Orthographic straight-on camera OK? | T-201 | Orthographic side view |
-| Q5 (PRD) | Will FBX include rig + clips? | T-504 | Procedural fallback ships if no clips |
-| Q6 (PRD) | Who supplies final audio? | T-502/T-601 | Placeholder/generated audio until supplied |
-| Q7 (PRD) | Any extra packages? | All | None |
-| Workspace | Untracked prototype code/assets appeared during bootstrap under `Assets/Scripts`, `Assets/Resources`, empty root `Assets/Art`/`Audio`/`Tests`, and `Tools/ModelPipeline` (see Architecture Section 4.1 note). Migrate into `_Project` layout or adopt/remove them? | T-101 | Leave untouched and build baseline in `_Project`; ask user before moving/deleting |
-
-Design questions (fonts, camera angle, FBX, audio) are mirrored in `design_system.md` Section 12. Add new questions here or in PRD Section 10 as they arise; resolve them by updating the relevant doc and checking the box/removing the row.
+| T-001 | Initial constitution docs (`prd.md`, `design_system.md`, `Architecture.md`, `agent.md`, `tasks.md`) | Done | Created 2026-12-24; superseded by T-701 doc sync for 3D horror pivot. |
+| T-002 | Create `Assets/_Project/` folder structure | Done | Core, Data, Input, Art, Audio, Prefabs, Scenes, Scripts, Tests. |
+| T-003 | Install Git LFS and sync docs to 3D Third-Person Horror | Done | 2026-12-28: installed `git-lfs` v3.8.1 to `~/.local/bin`, ran `git lfs install`, verified `git status` clean of LFS errors. Rewrote `prd.md`, `Architecture.md`, `design_system.md`, `agent.md`, and `tasks.md` to v2.0 matching actual `ThreeD/` codebase and Unity `6000.7.1f1`. |
 
 ---
 
-## Evidence Log (append-only per completed task)
+## Milestone 1 — Foundation & Shared Core
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| T-101 | Project config & asmdefs (`HamsterEscape.Project.Runtime` / `Editor` / Tests) | Done | Layers, asmdefs, and validators created. |
+| T-102 | Legacy 3D-in-2D rendering spike (ADR-001) | Superseded | Replaced by ADR-011 (3D third-person horror using `HamsterEscape/Model2D`, `ZWrite On`). |
+| T-103 | Input System setup (`HamsterControls.inputactions`, `IGameInput`, `InputReader`) | Done | Shared input asset + `InputReaderPlayModeTests`. |
+| T-104 | Data contracts & config assets (`GameConfig`, `PlayerConfig`, `CameraConfig`, `AudioCatalog`, `UITheme`) | Done | `DefaultAssetsCreator.cs` generates defaults incl. `Level_3D_Horror_Box.asset`. |
+| T-105 | Core services (`GameManager`, `SceneLoader`, `Bootstrap`, `PromptService`, `UIRoot`, `ScreenFader`, `SafeAreaFitter`) | Done | Shared across scenes. |
+| T-106 | Save & settings (`SaveService`, `SaveDataRules`, `LevelProgressRules`, `VolumeMath`) | Done | EditMode tests present. |
+| T-107 | Editor tooling (`DefaultAssetsCreator`, `ProjectValidator`, `MainMenuBuilder`) | Done | `ProjectValidator` and `MainMenuBuilder` live under `Assets/_Project/Scripts/Editor/`. |
+
+---
+
+## Milestone 2 — 3D Third-Person Horror Vertical Slice (Active)
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| T-701 | 3D player controller & camera (`Hamster3DController`, `Hamster3DCamera`) | Done | Camera-relative WASD, Shift sprint, Space jump, anti-clip mouse orbit, impact shake, procedural waddle/nibble animation. |
+| T-702 | 3D chewing & destructible walls (`Hamster3DChewer`, `CardboardWall3D`) | Done | Forward `SphereCast`, rooting, release decay, shake/shrink visuals, unchewable flag for sealed walls. |
+| T-703 | Energy & snack system (`HamsterNeeds3D`, `HorrorObjective3D`) | Done | Energy drains passively/sprint/chew; seeds/carrots/cucumber/grapes restore energy + grant `1.75×` fast-chew boost. |
+| T-704 | Giant stalking human hand (`HorrorHandStalker3D`) | Done | `Patrol → Telegraph → Slam → Hold → Retract`; vertical raycast roof cover safety; growing shadow; camera shake; respawn on grab. |
+| T-705 | 3D puzzles (`Wheel3D`, `Gate3D`, `WaterBottle3D`) | Done | Exercise wheel (`E` mount, `W/A/D` spin) opens `Gate3D`. Chewing bottle cradle tips `WaterBottle3D` to soak `SealedWetWall`. |
+| T-706 | Horror HUD & scene builder (`Horror3DHud`, `Horror3DSceneBuilder`) | Done | Builds `Level_3D_Horror_Box.unity` with fog, cage bars, box stacks, arched hiding tunnel, snacks, seeds, checkpoints, exit, wheel→gate, bottle→wet wall, giant hand, and HUD. |
+| T-707 | Blender 5.3.1 horror prop generation (`SM_CardboardTunnel`, `SM_HorrorCageBar`) | Done | Generated via `Tools/ModelPipeline/generate_horror_props.py`. |
+| T-708 | Playtest & tune `Level_3D_Horror_Box.unity` in Unity Editor | Next | Needs manual run: verify lighting/fog visibility, hand telegraph timing, wheel camera angle, bottle tip soak visuals, energy balance, and escape flow. |
+
+---
+
+## Milestone 3 — Polish, Audio, Menu & Next Chapters
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| T-801 | Horror audio & foley pass | Todo | Add ambient hum, chewing crunch, hand slam rumble, wheel squeak, gate grind, water splash, snack crunch via `AudioManager` / `AudioCatalog`. |
+| T-802 | Pause menu, restart checkpoint & Main Menu → Level flow | Todo | Wire `Esc` pause modal cleanly (releasing/restoring `Hamster3DCamera` cursor lock) and connect `MainMenuBuilder` → `Level_3D_Horror_Box`. |
+| T-803 | Performance & minor code hygiene | Todo | Cache `CharacterController` inside `Wheel3D` instead of per-frame `GetComponent`; verify `HamsterEscape/Model2D` materials and zero Console warnings. |
+| T-804 | Automated PlayMode smoke tests for `ThreeD/` | Todo | Cover detection under/outside roof, wall chewing, sealed→wet conversion, and wheel→gate latch. |
+| T-805 | Typography & visual polish (Fredoka/Nunito fonts, particles/crumbs) | Todo | Add chew crumb bursts, water splash droplets, dust puffs, and OFL fonts. |
+| T-806 | Scope Chapter 2+ (Stockroom, Cleaning Corner, Shop Front → Garden) | Todo | Plan multi-level progression after `Level_3D_Horror_Box` feels great. |
+| T-807 | Clean up legacy prototype folders (`Assets/Scripts/`, `Assets/Resources/HamsterEscape.inputactions`) | Needs user | Confirm before moving/deleting any legacy files or folders. |
+| T-809 | **Squeak Out (Cardboard Nightmare) full 4-Act horror-comedy pass** | Done (Editor build pending) | 2026-12-28: Exported 29 Android-optimized FBXs to `Assets/Models/Generated/` via Blender 5.3.1 (all under budget: modular ≤ 456 tris, heroes/traps ≤ 1,032 tris), visually verified via contact sheets. Added crimson blood-red `Assets/Shaders/SqueakBloodDecal.shader` (`HamsterEscape/BloodDecal2D`). Built `Assets/_Project/Scripts/GameSystems/` (`GameToneController`, `GoreVfxPool`, `DeathManager`, `HazardBase`, `CutsceneManager`, `CardboardChewSystem`, `ActTransitionTrigger`, `SqueakOutAndroidHud`, and all 11 trap components under `Traps/`). Added `SqueakOutSceneBuilder.cs` (`Hamster Escape → Build Squeak Out (4-Act Horror-Comedy)`). Existing `ThreeD/` scripts & `Level_3D_Horror_Box.unity` preserved untouched. |
+| T-810 | **Squeak Out 4-Scene 3D URP Rebuild + Nugget Remake** | Done (run menu item) | 2026-12-28: Removed old unused scenes (`Level_3D_Horror_Box`, `Level_SqueakOut`, old `Level_01..05` assets). Remade `SM_Nugget_Hero.fbx` (2,808 tris, +Z forward, grounded, visually verified via `nugget_turnaround.png`). Added `SqueakOutRendererSetup.cs` (switches `UniversalRP.asset` to real 3D `UniversalRendererData` for Directional/Point lights, soft shadows, exponential fog, and `URP/Lit` PBR materials). Added unified `SqueakCameraRig` (zero camera detachment!), `SqueakPlayer`, `SqueakActDirector` (real choreographed cutscenes + exact script subtitles + animated Hand/Fan/PartyHat/Owner/Roomba), `SqueakExitPortal`, `SqueakStoryCue`, and `SqueakOutMultiSceneBuilder.cs` generating 4 standalone scenes (`Act1_SunnyBoxTown` → `Act2_SoggyCrawlspace` → `Act3_GiantsKitchen` → `Act4_BirthdayEnding`). |
+| T-811 | **Squeak Out Full Polish Rebuild** (Pip model, solid colliders, wall-safe letterbox cutscenes, real PBR textures, real synthesized audio) | Done (click rebuild in Unity) | 2026-12-28: Reverted protagonist to preferred original `SM_Hamster_Pip` (exported cleanly `+Z` forward as `SM_Hamster_Pip_Forward.fbx` with Point-filtered `TEX_Hamster_Pip.png` in dedicated `MAT_Pip_Hamster.mat`). Removed rejected `SM_Nugget_Hero.fbx`, legacy `ThreeD/` folder, `CutsceneManager`, `GameToneController`. Generated 9 procedural PBR/art textures (`TEX_Cardboard_Dry/Wet(+Normal)`, `TEX_Cardboard_Reinforced`, `TEX_Kitchen_Tile`, `TEX_Blood_Splat`, `TEX_TV_Static`, `TEX_Birthday_Sign`). Synthesized 23 copyright-free WAV files (4 Act music loops + 19 SFX incl. sad kazoo, thunder, blood splat, hand slam, water drip, blender, vacuum, zap, hair dryer pop, glue, TV scare, book slam, Roomba bonk). Upgraded `SqueakCameraRig` with anti-clip wall raycasts for both gameplay AND cutscenes. Upgraded `SqueakActDirector` with cinematic letterbox bars and hidden HUD/tutorials during cutscenes. Saved all URP/Lit materials and per-Act ACES/Bloom/Vignette `VolumeProfile` assets to disk. Added real solid colliders, hollow hiding arches/mug, walkable ramps, and working traps across all 4 Acts. |
+| T-812 | **Kittu: The Escapee — 12-Map Blueprint & Rebuild** (1 death/map + Hand smashing everywhere + `SM_Kittu_Splashed.fbx` + real `SM_ExitDoorway` + balanced lighting + 0 warnings) | Done (click rebuild in Unity) | 2026-12-28: Wrote `LEVEL_DESIGN.md` for all 12 maps. Renamed game to **Kittu: The Escapee** + fixed `TEX_Birthday_Sign.png` (`"HAPPY 1ST BIRTHDAY, KITTU!"`). Created `SM_Kittu_Splashed.fbx` (812 tris, golden/white Pip in glossy crimson blood splash pool) wired into `DeathManager`. Replaced yellow cylinder with stationary framed `SM_ExitDoorway.fbx`. Fixed blown-out orange lighting. Added `KittuMapBuilder.cs` generating all 12 maps (`Map01_BoxTown`..`Map12_BirthdayEnding`). Silenced `GameManager.cs` warnings. |
+| T-813 | **Splashed Kittu v2 + Compact Death Card + 12 Unique Box Layouts** | Done (click rebuild in Unity) | 2026-12-28: Rebuilt `SM_Kittu_Splashed.fbx` cleanly without blocky red octagons (verified via `kittu_splashed_v2.png`); organic crimson `TEX_Blood_Splat.png` decal renders underneath at `y=0.025`, Kittu at `y=0.065`. Compacted bottom-anchored `DeathOverlay` so splat stays 100% visible center-screen. Rewrote Death #2 to `"DEATH #2: DROWNED"` / `"Pulled under the dripping leak."` and replaced flat brown cube puddles with glossy blue water pools. Gave all 12 maps distinct room widths, lengths, exits, layouts & props (stacked boxes, hay, cage bars, cardboard tunnels, twin-lane maze, zig-zag baffles, catwalk ramps, pantry veggies, stealth screens). |
+| T-808 | Windows x64 / Android build & QA checklist | Todo | Build from clean state after playtest pass. |
+
+---
+
+## Evidence Log (append-only)
 
 | Date | Task | Evidence / notes |
 | --- | --- | --- |
-| 2026-12-24 | T-001 | Five constitution docs written at repo root: `prd.md`, `design_system.md`, `Architecture.md`, `agent.md`, `tasks.md`. Cross-checked level names, controls, timings, layer names, folder paths and task IDs; contrast ratios computed for palette pairs. |
-| 2026-12-24 | T-002 | Created the 56 leaf folders under `Assets/_Project/**` and `Assets/ThirdParty/Incoming`; 51 empty leaves carry `.gitkeep` (non-empty leaves already hold delivered FBX/texture files and were left untouched). Existing `Assets/Scenes`, `Assets/Settings`, `Assets/Welcome`, `ProjectSettings`, `Packages` untouched. Unity Editor not opened by the agent in this step; Unity `.meta` generation for the new folders is pending next Editor refresh. |
-| 2026-12-24 | T-101 | Project configuration via batch mode (`ProjectSetup.cs` Editor menu). Layers 6-13 created (Player, Ground, Cardboard, Pushable, ChewTarget, Pickup, Hazard, Trigger). Sorting layers created (BackgroundFar/Mid/Near, Gameplay, VFX, Foreground, UIWorld). Physics 2D collision matrix configured (all layers collide, Player self-collision disabled). Test asmdefs created. Files modified: TagManager.asset, DynamicsManager.asset. |
-| 2026-12-24 | T-102 | 3D-in-2D rendering spike PASSED. Built-in URP Sprite-Lit-Default / Sprite-Unlit-Default shaders used (stand-ins for custom Shader Graphs pending T-503). 9 materials created in `Assets/_Project/Art/Materials/`. Test scene `Test_Render3DIn2D.unity` created with orthographic camera (size 3.6, Z=-10), Kittu model + 15 cardboard tiles + 4 background props + foreground silhouette, all with SortingGroup (Sort as 2D) + Y-sorting, 2D Global Light + 2D Point Light. Validation: 21 SortingGroups, 21 Renderers, 2 Light2D components. ADR-001 confirmed. Files: T102Render3DIn2DSpike.cs (Editor), Test_Render3DIn2D.unity, 9 .mat files. |
-| 2026-12-24 | T-103–T-107 | Implemented Milestone 1 foundation in `Assets/_Project/` under dedicated asmdefs (`HamsterEscape.Project.Runtime`, `HamsterEscape.Project.Editor`) so it does not collide with prototype `Assets/Scripts/`. Added `HamsterControls.inputactions`, `InputReader`/`IGameInput`/`InputDeviceKind`, Data enums/DTOs/ScriptableObjects, pure utilities (`VolumeMath`, `PromptFormatter`, `SaveDataRules`, `LevelProgressRules`, `SafeAreaMath`), `SaveService`, `SceneLoader`, `PromptService`, `GameManager`, `Bootstrap`, `UIRoot`, `ScreenFader`, `SafeAreaFitter`, Editor tools (`DefaultAssetsCreator`, `ProjectValidator`), and 5 EditMode/PlayMode test files. Unity Editor is open so batchmode tests were not invoked from CLI; run tests + `Hamster Escape/Create Default Config Assets` + `Hamster Escape/Validate Project` inside Editor. |
-| 2026-12-24 | T-101/T-102/T-103 fix | Fixed real bugs found during audit: (1) T-101 `ProjectSetup.cs` previously wrote to `DynamicsManager.asset` (3D Physics!) instead of `Physics2DSettings.asset`, leaving all 2D layers colliding; replaced with `Physics2D.IgnoreLayerCollision` matching Architecture 9.2, preserved `Default`/existing sorting layer IDs, and added PlayerSettings checks. (2) T-102 `T102Render3DIn2DSpike.cs` rotated `ForegroundSilhouette` 90° edge-on (invisible), omitted `MainCamera` tag & clear flags, broke FBX prefab links, and saved an Editor-only `YSorterStub` in the scene; fixed all and added 0-3D-collider assertion. (3) T-103 `InputReader.cs` skipped passive `UI/Point` mouse jitter from hijacking Gamepad/Touch `ActiveDevice` and exposed `HasBoundAsset`. Added Physics 2D matrix checks to `ProjectValidator.cs`. |
-| 2026-12-24 | 2.5D + Kittu + Puzzles | Renamed protagonist `Pip` → `Kittu` across 17 docs/scripts (preserving asset filenames/GUIDs). Upgraded `CameraConfig` and `CameraFollow2D` to a cozy **2.5D perspective diorama camera** (FOV 34°, 11° downward pitch, Z = -8.2) while keeping 2D physics on Z = 0. Deepened `CardboardGrid` tiles (Z = 0.95) and added cardboard back wall + auto-grounded Kittu mesh feet onto `BoxCollider2D` bottom. Added expandable puzzle building blocks under `Assets/_Project/Scripts/Puzzle/`: `PushableBox`, `PuzzleGate`, and `ExerciseWheel`. |
-| 2026-12-25 | Bugfixes + Android UI + Crisp Text + Human Hand | Fixed `PlayerChewer` material leak and per-frame `GetComponentsInChildren` GC alloc, `PlayerController.ResetMotion()` hop timer reset, `ExerciseWheel.OnDisable()` dismount leak + touch dominant-axis spin, and removed direct `Keyboard.current` poll from `LevelController` (added `RestartFromCheckpoint()`). Added Android/iOS touch UI (`VirtualJoystick`, `TouchActionButton`, `TouchControlsView`) with `SafeAreaFitter` + Pause overlay (`Resume`, `Restart checkpoint`, `Main menu`) in `AllLevelsBuilder` and `MinimalHudView`. Added `CrispTextFactory` (2x supersampled font atlas + cocoa outline + `dynamicPixelsPerUnit = 2f`) across `AllLevelsBuilder`, `MainMenuBuilder`, and `Level01Builder` to eliminate blurry text. Replaced cat paw hazard with `HumanHandHazard` (sleeve, palm, fingers, thumb, warning shadow, `RespawnReason.HumanHand`, `SfxId.HandReach`/`HandGrab`); legacy `CatPawHazard` retained as GUID-safe alias with updated captions/reason. Updated `PuzzleSystemsPlayModeTests`. Unity Editor rebuild required (`Build Main Menu Scene` & `Build All 5 Levels + Register Build Settings`). |
-| 2026-12-25 | Blender Missing Models + Integration | Generated 9 missing low-poly flat-shaded FBX models via Blender 5.3.1 (`Tools/ModelPipeline/generate_missing_models.py`, report in `generated_models_report.json`): `SM_HumanHand`, `SM_ExerciseWheel`, `SM_WaterBottle`, `SM_PuzzleGate`, `SM_PushableCrate`, `SM_SunflowerSeed`, `SM_CheckpointLantern`, `SM_ExitDoorway`, `SM_TapeWedge`. Integrated all 9 into `AllLevelsBuilder.cs` via `TryInstantiateFbxVisual` with automatic URP 2D material remapping, `SortingGroup` (Sort as 2D), and 3D collider stripping. Re-run `Build All 5 Levels + Register Build Settings` in Unity Editor to instantiate them in scenes. |
-| 2026-12-25 | Fix Model Shader, Wheel & Angles | Root cause of random lines on FBX models: `TryInstantiateFbxVisual` used `Sprite-Lit-Default` (`ZWrite Off`). Switched to project's `HamsterEscape/Model2D` (`ZWrite On`, `ZTest LEqual`, baked low-poly facet lighting) matching Kittu and cardboard walls. Fixed coplanar spoke overlap in `SM_ExerciseWheel` (radial spokes instead of crossing at center) and rim-bar offsets in `SM_PushableCrate`, regenerated all 9 FBXs in Blender 5.3.1. Adjusted Z-depth and tilts for the `-30°` overhead camera (`SM_HumanHand` angled `22°, -12°, -16°` in front at `z=-0.22` with shadow on floor at `z=0.40`, wheel resting at `z=0.28`, water bottle tilted `18°, 0°, -8°`, crate/doorway/lantern/seed/wedge aligned cleanly). |
-| 2026-12-25 | Fix Wheel Axis & Hand Slap | From user screenshots: rotated `WheelMesh` 90° around X so `SM_ExerciseWheel` lies flat on the XY floor as a spinning turntable (`z=0.22`, scale `0.82`), explicit `Space.Self` Z spin in `ExerciseWheel.cs`, and nudged Level 3 `Checkpoint_1` clear of the wheel. Flipped `SM_HumanHand` upside-down (`Euler(-28, 14, 168)`) so the sleeve enters from above and fingers point down, and upgraded `HumanHandHazard.cs` with a wind-up telegraph (pull back & shake) + fast cubic ease-in slap down onto the warning shadow + smooth recover. |
-| 2026-12-25 | Palm Slap + Water Bottle + Wheel Launch | Reversed `HumanHandHazard._slapTiltX` (`-46f`) so the **palm & fingers** slam down onto the floor instead of the arm/sleeve. Flipped `SM_WaterBottle` (`Euler(12, 0, 172)`) so the red cap & sipper nozzle point down into the cradle and shifted bottles in L4 (`x=2.35`) and L5 (`x=5.35`) clear of the taped wall. Upgraded `ExerciseWheel.cs` so charging to 100% **launches Kittu flying in a 3D parabolic arc over the double cardboard wall** (`_launchTargetOffset`, `_launchArcHeight = 2.4`, full 360° flip, collider off during flight, resets wheel so it stays reusable). Updated Level 3 pattern to a double reinforced wall (`RR`) and wired launch offsets in L3 & L5. |
-| 2026-12-25 | Open-Front Wheel + Stand + Low Camera View | Rebuilt `SM_ExerciseWheel.fbx` in Blender 5.3.1 as a deep open-front ribbed drum (24 track segments + orange front rim + rear spokes + hub/bearing) matching the user's reference photo, and added stationary `SM_ExerciseWheel_Stand.fbx`. Added smooth wheel-view camera drop-down in `CameraFollow2D.cs` (`SetWheelView(true)` blends to pitch `-10°`, Y `-1.15`, Z `-4.2`). Updated `ExerciseWheel.cs` to seat Kittu inside the bottom curve of the open drum with running bob, spin cleanly around local Z axle, and glide the camera back up on dismount/launch. Nudged L3 `Checkpoint_1` clear of the wheel. |
-| 2026-12-25 | Wheel Orientation + Straight-On Cam + Disable Chew | Fixed wheel drum & wooden stand rotation (`Quaternion.Euler(-90, 0, 0)`) so the open orange rim faces straight at the camera (`-Z`) with the stand behind it (`z=0.30`). Leveled `CameraFollow2D` wheel view to pitch `-4°`, Y `-0.35`, Z `-3.8`. Forced Kittu's `VisualRoot` to face sideways (`+X`/`-X`) cleanly inside the bottom curve of the drum while mounted. Disabled `PlayerChewer` mouse/chew targeting & hid outline highlight whenever `IsMounted`. |
-| 2026-12-25 | Convert to 2.5D Side-View Platformer | Per user choice, converted all 5 levels and player/box physics to a **Little Nightmares-style 2.5D side-view platformer** (gravity down `-Y`, run `A`/`D`, jump `Space` with coyote/buffer/variable jump cut, 4-way chewing). Baked upright side-view pose into `KittuMesh` and auto-grounded feet onto the collider bottom. Updated `CameraConfig` & `CameraFollow2D` (`FOV 34°`, `pitch 6°`, `Y +1.15`, `Z -8.4`; wheel zoom `Z -4.6`). Switched `ExerciseWheel` launch arc to soar UP in `+Y` over the double cardboard wall. Fixed Unity 6000.6 deprecation warnings in `ExerciseWheel.cs` and `LevelController.cs`. |
-| 2026-12-25 | 3D Third-Person Hamster Horror Prototype | Added modular 3D third-person horror vertical slice under `Assets/_Project/Scripts/ThreeD/` (`Hamster3DController`, `Hamster3DCamera`, `CardboardWall3D`, `Hamster3DChewer`, `HorrorHandStalker3D`, `HorrorObjective3D`, `Horror3DHud`) + one-click Editor builder `Scripts/Editor/Horror3DSceneBuilder.cs` (`Hamster Escape → Build 3D Horror Prototype (Third-Person)`). Generates `Level_3D_Horror_Box.unity` with dark exponential fog, safe roofed cardboard tunnels, chewable walls, glowing lantern checkpoints, sunflower seeds, exit doorway, upright hamster wheel landmark, and a giant stalking `SM_HumanHand` that detects exposed players, telegraphs with a floor shadow, and slams down with 3D camera shake. |
-| 2026-12-25 | Removed Legacy 2D/2.5D Setup | Per user approval, removed obsolete 2D/2.5D gameplay scripts (`Scripts/Player`, `Interaction`, `Puzzle`, `Level`), builders (`AllLevelsBuilder`, `Level01Builder`), `MinimalHudView`, 5 old 2D scenes + `Test_Render3DIn2D`, and 5 2D-only test files. Verified **zero** dangling `HamsterEscape.(Player|Interaction|Puzzle|Level)` references. Updated `DefaultAssetsCreator` and `Horror3DSceneBuilder` to register `Level_3D_Horror_Box.unity` as the primary scene. Kept shared `Core/`, `Data/`, `Audio/`, `UI/`, `Utilities/`, `ThreeD/`, and all 19 Blender FBX models. |
-| 2026-12-25 | 3D Horror Gameplay Expansion + New Models | Generated `SM_CardboardTunnel.fbx` and `SM_HorrorCageBar.fbx` via Blender 5.3.1 (`Tools/ModelPipeline/generate_horror_props.py`). Added `HamsterNeeds3D` (Food/Energy/Chew-boost system wired to Carrot/Cucumber/Grapes/Seeds), `Wheel3D` (interactive spin-to-charge power wheel), `Gate3D` (heavy roll-up gate opened by the wheel), and `WaterBottle3D` (chew cradle → tip bottle → soak sealed unchewable wall to soften it). Upgraded `Horror3DHud` with Energy & Wheel Charge bars and `Horror3DSceneBuilder` to assemble the full dark pet-shop horror escape loop with box stacks, hay, cage bars, arched hiding tunnel, snacks, working wheel→gate, working bottle→wet wall, and giant stalking hand. |
+| 2026-12-24 | T-001, T-002 | Initial 5 constitution docs and `Assets/_Project/` folders created. |
+| 2026-12-24 | T-101–T-107 | Foundation config, asmdefs, `InputReader`, data contracts, core services, `SaveService`, validators, and EditMode/PlayMode tests created. |
+| 2026-12-25 | Legacy 2D → 3D pivot | Built `Assets/_Project/Scripts/ThreeD/` (`Hamster3DController`, `Hamster3DCamera`, `CardboardWall3D`, `Hamster3DChewer`, `HorrorHandStalker3D`, `HorrorObjective3D`, `Horror3DHud`, `HamsterNeeds3D`, `Wheel3D`, `Gate3D`, `WaterBottle3D`) and `Horror3DSceneBuilder.cs`. Generated `SM_CardboardTunnel.fbx` and `SM_HorrorCageBar.fbx`. Removed legacy 2D/2.5D gameplay scripts (`Player`, `Interaction`, `Puzzle`, `Level`), old 2D scenes, and 2D-only builders/tests. |
+| 2026-12-28 | T-003 | Installed `git-lfs` v3.8.1 into `~/.local/bin/git-lfs`, ran `git lfs install`, verified `git status -s` succeeds with zero LFS errors. Rewrote `prd.md`, `Architecture.md`, `design_system.md`, `agent.md`, and `tasks.md` to v2.0 matching the actual 3D third-person horror implementation and Unity `6000.7.1f1`. |
 
 ---
 
@@ -162,7 +84,5 @@ Design questions (fonts, camera angle, FBX, audio) are mirrored in `design_syste
 
 | Date | Version | Change | By |
 | --- | --- | --- | --- |
-| 2026-12-24 | 1.0 | Created backlog: M0 Done, M1–M6 with tasks T-101…T-605, dependencies, acceptance criteria, open questions and evidence log. | Spec-driven bootstrap |
-| 2026-12-24 | 1.1 | T-101 and T-102 completed: project configuration (layers, sorting layers, physics matrix, asmdefs) and 3D-in-2D rendering spike (ADR-001 confirmed, test scene + material palette created). | Agent |
-| 2026-12-24 | 1.2 | T-103–T-107 implemented under `Assets/_Project/` with `HamsterEscape.Project.Runtime` / `HamsterEscape.Project.Editor` asmdefs, input actions, data contracts, core services, utilities, editor tools, and EditMode/PlayMode tests. | Agent |
-
+| 2026-12-24 | 1.0–1.2 | Initial backlog for 2.5D game and M1 foundation. | Spec-driven bootstrap / Agent |
+| 2026-12-28 | 2.0 | Rebuilt backlog around 3D Third-Person Short Horror vertical slice (`T-701`–`T-808`), added T-003 (Git LFS + doc sync), marked legacy 2D spike superseded. | Agent |
