@@ -28,12 +28,13 @@ namespace HamsterEscape.GameSystems
         private Vector3 _slamStart;
         private Vector3 _shadowScale = new Vector3(2.4f, 0.02f, 2.4f);
 
-        public void Configure(SqueakPlayer player, SqueakCameraRig cam, Transform warningShadow, AudioClip slamClip = null)
+        public void Configure(SqueakPlayer player, SqueakCameraRig cam, Transform warningShadow, AudioClip slamClip = null, float detectRadius = 7.2f)
         {
             _player = player;
             _camera = cam;
             _warningShadow = warningShadow;
             _deathSfx = slamClip;
+            _detectRadius = detectRadius;
         }
 
         protected override void Awake()
@@ -53,7 +54,22 @@ namespace HamsterEscape.GameSystems
 
         private void Update()
         {
-            if (_player == null || _player.IsLocked || Time.timeScale <= 0f) return;
+            if (_player == null || Time.timeScale <= 0f) return;
+
+            // Keep retracting cleanly even while player is locked (dead) so the Hand never blocks the Death Camera!
+            if (_player.IsLocked && _state != State.Retract)
+            {
+                if (_warningShadow != null) _warningShadow.localScale = Vector3.zero;
+                if (_state == State.Slam || _state == State.Hold)
+                {
+                    _state = State.Retract;
+                    _timer = 0f;
+                }
+                else
+                {
+                    return;
+                }
+            }
 
             switch (_state)
             {

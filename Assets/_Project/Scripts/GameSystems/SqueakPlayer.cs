@@ -41,6 +41,7 @@ namespace HamsterEscape.GameSystems
         private Vector3 _baseVisScale = Vector3.one;
         private Quaternion _baseVisRot = Quaternion.identity;
         private CardboardChewSystem _hoveredWall;
+        private Puzzles.ChewableProp _hoveredProp;
 
         private Vector2 _touchMove;
         private bool _touchJump;
@@ -108,6 +109,7 @@ namespace HamsterEscape.GameSystems
         private void ClearHover()
         {
             if (_hoveredWall != null) { _hoveredWall.SetTargeted(false); _hoveredWall = null; }
+            if (_hoveredProp != null) { _hoveredProp.SetTargeted(false); _hoveredProp = null; }
             if (_chewUiRoot != null) _chewUiRoot.SetActive(false);
         }
 
@@ -117,6 +119,10 @@ namespace HamsterEscape.GameSystems
             if (hit.collider.TryGetComponent(out SqueakPushable pushable))
             {
                 pushable.TryPush(hit.moveDirection, Time.deltaTime);
+            }
+            else if (hit.collider.TryGetComponent(out Puzzles.PushableProp propPush))
+            {
+                propPush.TryPush(hit.moveDirection, Time.deltaTime);
             }
         }
 
@@ -148,8 +154,9 @@ namespace HamsterEscape.GameSystems
             if (!chew && Mouse.current != null && Mouse.current.leftButton.isPressed) chew = true;
             _isSneaking = sneak; _touchJump = false;
 
-            // Scan forward for ANY chewable cardboard door & HIGHLIGHT it accessibly!
+            // Scan forward for ANY chewable cardboard door OR modular ChewableProp & HIGHLIGHT it accessibly!
             CardboardChewSystem found = null;
+            Puzzles.ChewableProp foundProp = null;
             Vector3 bitePoint = transform.position + transform.forward * 0.6f;
             Vector3 origin = transform.position + Vector3.up * 0.30f;
             if (Physics.SphereCast(origin, _chewRadius, transform.forward, out RaycastHit hit, _chewReach, ~0, QueryTriggerInteraction.Ignore))
@@ -160,6 +167,15 @@ namespace HamsterEscape.GameSystems
                     found = w;
                     bitePoint = hit.point;
                 }
+                else
+                {
+                    Puzzles.ChewableProp cp = hit.collider.GetComponentInParent<Puzzles.ChewableProp>();
+                    if (cp != null && !cp.IsChewedOpen)
+                    {
+                        foundProp = cp;
+                        bitePoint = hit.point;
+                    }
+                }
             }
 
             if (_hoveredWall != found)
@@ -167,6 +183,13 @@ namespace HamsterEscape.GameSystems
                 if (_hoveredWall != null) _hoveredWall.SetTargeted(false);
                 _hoveredWall = found;
                 if (_hoveredWall != null) _hoveredWall.SetTargeted(true);
+            }
+
+            if (_hoveredProp != foundProp)
+            {
+                if (_hoveredProp != null) _hoveredProp.SetTargeted(false);
+                _hoveredProp = foundProp;
+                if (_hoveredProp != null) _hoveredProp.SetTargeted(true);
             }
 
             _isChewing = false;
@@ -188,6 +211,24 @@ namespace HamsterEscape.GameSystems
                     {
                         ClearHover();
                     }
+                }
+            }
+            else if (_hoveredProp != null)
+            {
+                if (_chewUiRoot != null) _chewUiRoot.SetActive(true);
+                if (_chewFill != null) _chewFill.fillAmount = _hoveredProp.Progress;
+                if (_chewPromptText != null)
+                {
+                    _chewPromptText.text = _hoveredProp.IsReinforced
+                        ? "TOO TOUGH! (REINFORCED / TAPED)"
+                        : (chew ? "CHEWING..." : $"HOLD [J / CLICK]: {_hoveredProp.Label}");
+                }
+
+                if (chew && _cc.isGrounded)
+                {
+                    _isChewing = true;
+                    _hoveredProp.ApplyChew(Time.deltaTime, bitePoint, this);
+                    if (_hoveredProp.IsChewedOpen) ClearHover();
                 }
             }
             else if (_chewUiRoot != null && _chewUiRoot.activeSelf)

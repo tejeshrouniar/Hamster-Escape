@@ -60,17 +60,17 @@ namespace HamsterEscape.GameSystems
 
         public static readonly DeathInfo[] All = new[]
         {
-            new DeathInfo(DeathId.PancakeProtocol, 1, "DEATH #1: PANCAKE PROTOCOL", "Folded. Literally.", true, true, false, 1),
-            new DeathInfo(DeathId.SoggyCollapse, 2, "DEATH #2: DROWNED", "Pulled under the dripping leak.", false, false, false, 2),
-            new DeathInfo(DeathId.OrbitalSplat, 3, "DEATH #3: ORBITAL SPLAT", "Aimed for the stars. Hit the fan.", true, true, false, 3),
-            new DeathInfo(DeathId.SplinterChoke, 4, "DEATH #4: SPLINTERED", "Should have checked the label.", true, true, false, 4),
-            new DeathInfo(DeathId.StrawberrySmoothie, 5, "DEATH #5: STRAWBERRY SMOOTHIE", "At least Kittu is delicious.", true, true, false, 9),
-            new DeathInfo(DeathId.IntoTheVoid, 6, "DEATH #6: INTO THE VOID", "Tell the sunflower seeds I loved them.", true, true, true, 5),
-            new DeathInfo(DeathId.CrispyNugget, 7, "DEATH #7: CRISPY KITTU", "Extra crunchy.", true, true, true, 6),
-            new DeathInfo(DeathId.PopcornMode, 8, "DEATH #8: POPCORN MODE", "Best served warm.", true, true, true, 7),
-            new DeathInfo(DeathId.ForbiddenSnack, 9, "DEATH #9: FORBIDDEN SNACK", "Worth it? No.", true, true, false, 8),
-            new DeathInfo(DeathId.HeartAttack, 10, "DEATH #10: HEART ATTACK", "Literally died of vibes.", true, true, false, 10),
-            new DeathInfo(DeathId.Bookmark, 11, "DEATH #11: BOOKMARK", "Saved your place on page 412.", true, true, false, 11)
+            new DeathInfo(DeathId.PancakeProtocol, 1, "DEATH #1: FLATTENED", "Should have stayed under the arch.", true, true, false, 1),
+            new DeathInfo(DeathId.SoggyCollapse, 2, "DEATH #2: SOGGY SOUP", "Divert the bottle next time.", false, false, false, 2),
+            new DeathInfo(DeathId.OrbitalSplat, 3, "DEATH #3: ORBITAL SPLAT", "Aimed for the window. Hit the blades.", true, true, false, 1),
+            new DeathInfo(DeathId.SplinterChoke, 4, "DEATH #4: SPLINTERED", "Too shiny. Teeth glued shut.", true, true, false, 1),
+            new DeathInfo(DeathId.StrawberrySmoothie, 5, "DEATH #8: STRAWBERRY SMOOTHIE", "Now I match the owner's breakfast.", true, true, false, 3),
+            new DeathInfo(DeathId.IntoTheVoid, 6, "DEATH #4: INTO THE VOID", "Hide in the mug.", true, true, true, 2),
+            new DeathInfo(DeathId.CrispyNugget, 7, "DEATH #5: CRISPY KITTU", "Spicy black vine.", true, true, true, 2),
+            new DeathInfo(DeathId.PopcornMode, 8, "DEATH #7: POPCORN MODE", "Cool it to amber first.", true, true, true, 2),
+            new DeathInfo(DeathId.ForbiddenSnack, 9, "DEATH #6: FORBIDDEN SNACK", "Never trust floor chocolate.", true, true, false, 2),
+            new DeathInfo(DeathId.HeartAttack, 10, "DEATH #9: HEART ATTACK", "Too loud. Too spooky.", true, true, false, 3),
+            new DeathInfo(DeathId.Bookmark, 11, "DEATH #10: BOOKMARKED", "Saved your spot on Page 412.", true, true, false, 3)
         };
 
         public static DeathInfo Get(DeathId id)

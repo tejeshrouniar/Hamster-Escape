@@ -1,57 +1,55 @@
-# Kittu: The Escapee — Master Level & Map Design Blueprint
+# Kittu the Hamster — Master Level & Blueprint Specification
 
 | Field | Value |
 | --- | --- |
-| Game Title | **Kittu: The Escapee** (formerly Squeak Out) |
-| Protagonist | **Kittu** (`SM_Hamster_Pip_Forward.fbx` + Point-filtered `TEX_Hamster_Pip.png`) |
-| Death Model | **Splashed Kittu** (`SM_Kittu_Splashed.fbx` — flattened golden/cream hamster in crimson blood splash pool) |
-| Engine | Unity 6000.7.1f1 (URP 3D Forward Renderer, ACES Tonemapping, Soft Shadows) |
-| Core Rule | **1 Signature Death per Map + Active Smashing Giant Hand in EVERY playable map (Maps 1–11)** |
+| Official Game Title | **Kittu the Hamster** (older working names *Squeak Out* / *Nugget* superseded) |
+| Protagonist | **Kittu** (`SM_Hamster_Pip_Forward.fbx`, `0.36m × 0.42m × 0.66m`) |
+| Death Model | **Splashed Kittu** (`SM_Kittu_Splashed.fbx`) + crimson berry-red decal (`TEX_Blood_Splat.png`) |
+| Birthday Sign | **`"HAPPY 1ST BIRTHDAY, KITTU!"`** |
+| Target Playtime | 20–25 minutes across 4 Acts, 10 Zones, 10 Unique Deaths |
+| Scale Rule | `1 grid square = 1m × 1m` · `1 corridor width ≈ 5× hamster width` · West → East (`+X`) |
+| Occlusion Strategy | Unity 6.7 LTS uses **GPU Occlusion Culling** (legacy CPU Occlusion Bake is deprecated). Static architecture uses `StaticEditorFlags.BatchingStatic`. |
 
 ---
 
-## Universal Diorama Layout Template (Maps 01–11)
+## Connected Elevation & Zone Table (`Level_Main.unity`)
 
-Every playable map is a crisp, readable, symmetric-guided **10m × 26m** cardboard enclosure (`x = -5..+5`, `z = -3..+23`) so props are always tightly framed on screen with ZERO dead empty desert:
-
-```text
-  z = -3  ┌────────── WALL_BACK ──────────┐
-          │   [START SAFE ZONE (roofed)]  │  Spawn: (0, 0.04, 0)
-  z =  3  ├─── ARCHED ENTRANCE (hollow) ──┤  Hand CANNOT reach inside z < 3!
-          │                               │
-          │     [LEFT COVER]              │  Hollow Reinforced Cardboard Arch
-  z =  8  │            (DEATH TRAP)       │  Signature Map Puzzle (DEAD CENTER!)
-          │               [RIGHT COVER]   │  Hollow Reinforced Cardboard Arch
-          │                               │
-  z = 14  │     [MID COVER ARCH (hollow)] │  Hand actively patrols & smashes
-          │                               │  open lanes (z = 4 .. 17)!
-          │        (SECONDARY PROP)       │
-  z = 18  ├────── WALKABLE RAMP ──────────┤  Optional elevated ledge (flush!)
-  z = 21  │     [SM_ExitDoorway FRAME]    │  Real framed glowing doorway!
-  z = 23  └────────── WALL_FRONT ─────────┘
-```
-
-### Lighting Balance Rules (fixing washed-out orange!)
-- Never push `ambient` > `0.42` or `sunIntensity` > `1.20` on warm light colors.
-- Floor is always **darker** than walls so golden-cream **Kittu pops cleanly** against the ground.
-- Every cutscene camera sits strictly inside `x ∈ [-4.2, +4.2], z ∈ [-2.0, +21.5], y ∈ [0.9, 3.6]` (backed by `SqueakCameraRig` anti-clip `SphereCastNonAlloc`).
-- **Exit:** ALWAYS `SM_ExitDoorway.fbx` with glowing doorway plane inside the arch (NO primitive yellow cylinders!).
+| Zone | Act | Size (`X × Z`) | World Origin (`X, Y, Z`) | Checkpoint | Deaths | Blueprint Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| **1A** Cardboard Castle Nursery | 1 | `8m × 6m` | `(0, 0.0, 0)` | `CP-1A` | `#1` Flattened | `01_Act1_Zone1A_Cardboard_Castle_Nursery.png` |
+| **1B** Sunroom Box Maze | 1 | `10m × 6m` | `(8, 0.0, 0)` | `CP-1B` | `#3` Orbital Splat | `02_Act1_Zone1B_Sunroom_Box_Maze.png` |
+| **2A** Leaky Water-Bottle Tunnel | 2 | `12m × 4m` | `(18, -2.0, 1)` | `CP-2A` | `#2` Soggy Soup | `03_Act2_Zone2A_Water_Bottle_Tunnel.png` |
+| **2B** Utility Duct & Vacuum Hall | 2 | `14m × 5m` | `(30, -2.0, 0.5)` | `CP-2B` | `#4` Void, `#5` Crispy | `04_Act2_Zone2B_Utility_Duct_Vacuum_Hall.png` |
+| **2C** Pantry Shelf & Heat Vent | 2 | `10m × 5m` | `(44, -2.0, 0.5)` → `+3.5m` | `CP-2C` | `#6` Snack, `#7` Popcorn | `05_Act2_Zone2C_Pantry_Shelf_Heat_Vent.png` |
+| **3A** Countertop Blender Maze | 3 | `12m × 6m` | `(54, 3.5, 0)` | `CP-3A` | `#8` Smoothie | `06_Act3_Zone3A_Countertop_Blender_Maze.png` |
+| **3B** Silent TV Shelf | 3 | `10m × 5m` | `(66, 3.5, 0.5)` | `CP-3B` | `#9` Heart Attack | `07_Act3_Zone3B_Silent_TV_Shelf.png` |
+| **3C** Book-Bridge & Mouse Trap | 3 | `9m × 6m` | `(76, 3.5, 0)` | `CP-3C` | `#10` Bookmarked | `08_Act3_Zone3C_Book_Bridge_Mouse_Trap.png` |
+| **4A** Window Sprint Ramp | 4 | `12m × 3m` | `(85, 3.5→4.5, 1.5)` | `CP-4A` | `#1`, `#3` | `09_Act4_Zone4A_Window_Sprint_Ramp.png` |
+| **4B** Exterior Birthday Set | 4 | `8m × 6m` | `(110, 4.5, 0)` | None | None (Win!) | `10_Act4_Zone4B_Exterior_Birthday_Set.png` |
 
 ---
 
-## All 12 Maps
+## 10 Unique Death Cards
 
-| # | Scene File | Theme / Lighting | Signature Death (#) | Smashing Hand + Puzzle Escape |
+| # | Card Title | Subtitle | Zone | Handler |
 | --- | --- | --- | --- | --- |
-| 01 | `Map01_BoxTown` | Warm morning (`sun 1.15`, `amb 0.36`, warm kraft shadows) | **#1 Pancake Protocol** | Opening cutscene → chew dry wall (`100%→50%→hole`) at `z=5` → dodge Hand between hollow arches at `z=9.5` & `z=14.5` → Exit Door! |
-| 02 | `Map02_LeakyHall` | Damp amber-yellow flicker (`sun 0.62`, `amb 0.24`, flickering bulb) | **#2 Soggy Collapse** | Two dripping bottle nozzles form soggy pools dead-center at `z=9` & `z=14`. Dash past between safe arches while evading the Hand! |
-| 03 | `Map03_SpinZone` | Golden-dusk cardboard (`sun 0.95`, `amb 0.32`) | **#3 Orbital Splat** | Spinning Wheel + overhead **Ceiling Fan** blades at `z=11`. Skirt the hazard cone under safe cover while evading the Hand! |
-| 04 | `Map04_TapeDecoy` | Uneasy yellow flicker (`sun 0.72`, `amb 0.26`) | **#4 Splintered** | Read the wall grain! Chewable **dry tan** door on the right vs **wet/taped decoy** trap door on the left (`z=9.5`), plus Hand! |
-| 05 | `Map05_VacuumHall` | Cold slate-yellow (`sun 0.62`, `amb 0.24`) | **#5 Into The Void** | Sweeping **Vacuum Hose** at `z=11.5`. Duck inside the **hollow Heavy Ceramic Mug** (`(-2.3, 0, 11.5)`) & arches while evading the Hand! |
-| 06 | `Map06_SparkAlley` | Dim moody amber + cyan spark glow | **#6 Crispy Nugget** | Crackling **Exposed Copper Wires** block center lanes (`z=9.5`, `z=14`). Follow dry raised bypass planks while evading the Hand! |
-| 07 | `Map07_HeatVent` | Warm industrial dark orange | **#7 Popcorn Mode** | **Hair Dryer Heat Vent** blasts cyclic glowing red waves across `z=11.5`. Wait in cover until the heat light turns off, then sprint past the Hand! |
-| 08 | `Map08_GlueTrap` | Eerie dim brown-olive | **#8 Forbidden Snack** | Sticky golden **Glue Traps** baited with chocolate chunks (`z=9.5`, `z=14`). Steer wide along dry cardboard edges while dodging the Hand! |
-| 09 | `Map09_KitchenBlender` | Cold kitchen blue + pulsing red glow (`TEX_Kitchen_Tile`) | **#9 Strawberry Smoothie** | Kitchen Reveal cutscene! Towering **Blender** + crimson blood splat on tile at `z=10.5`. Skirt wide behind hollow arches while dodging the Hand! |
-| 10 | `Map10_QuietTV` | Dark quiet blue, crisp shadows | **#10 Heart Attack** | Retro CRT **Flashing Static TV** at `(-2.8, 0, 11.5)`. Hold **Sneak (`C`)** when screen flashes or shelter under arches to survive the Hand! |
-| 11 | `Map11_BookBridge` | Red kitchen glow + blazing window sunbeam | **#11 Bookmark** | Leaning **Giant Dictionary** + **Mouse Trap** at `z=11.5`. Chew the **side support strut** from the safe side to drop it safely, climb ramp to sunlit Exit! |
-| 12 | `Map12_BirthdayEnding` | Bright joyful daylight (`sun 1.35`, `amb 0.55`) | **Goofy Ending Twist!** | Giant seed bowl → Hand boops pink party hat onto Kittu → smiling Owner holds **`"HAPPY 1ST BIRTHDAY, KITTU!"`** sign → deadpan kazoo → Roomba bonk stinger! |
+| 1 | `DEATH #1: FLATTENED` | Should have stayed under the arch. | 1A, 4A | Existing Hand slam |
+| 2 | `DEATH #2: SOGGY SOUP` | Divert the bottle next time. | 2A | Existing `DrownRoutine()` |
+| 3 | `DEATH #3: ORBITAL SPLAT` | Aimed for the window. Hit the blades. | 1B, 4A | `WheelLauncherPuzzle` |
+| 4 | `DEATH #4: INTO THE VOID` | Hide in the mug. | 2B | `VacuumCycleZone` (`3s` Pull / `4.5s` Pause) |
+| 5 | `DEATH #5: CRISPY KITTU` | Spicy black vine. | 2B | `ChewableProp` / `UniqueDeathTrigger` |
+| 6 | `DEATH #6: FORBIDDEN SNACK` | Never trust floor chocolate. | 2C | `UniqueDeathTrigger` |
+| 7 | `DEATH #7: POPCORN MODE` | Cool it to amber first. | 2C | `UpdraftLiftZone` |
+| 8 | `DEATH #8: STRAWBERRY SMOOTHIE` | Now I match the owner's breakfast. | 3A | `UniqueDeathTrigger` |
+| 9 | `DEATH #9: HEART ATTACK` | Too loud. Too spooky. | 3B | `FearMeter` (`+35%/flash` + foil) |
+| 10 | `DEATH #10: BOOKMARKED` | Saved your spot on Page 412. | 3C | `UniqueDeathTrigger` |
+
+---
+
+## 5 Story Cutscenes (`CutsceneManager.cs`)
+
+1. **Opening Cutscene (12s, Zone 1A)** — Sleeping Kittu → giant shadow & Hand → *"Okay. No more morning pets..."* → **`KITTU THE HAMSTER`** title card.
+2. **Act 2 Intro (8s, Zone 2A)** — Flickering yellow bulb, distorted lullaby, dripping bottle → *"Great. I fell behind the boxes..."*
+3. **Act 3 Kitchen Reveal (10s, Zone 3A)** — Blender + red smoothie streaks + Hand slam → *"Wait... is that red juice inside a glass tornado machine?!"*
+4. **Act 4 Pre-Launch Chase (8s, Zone 4A)** — Frantic ramp toward sunlit window → *"One brittle flap. One thick tunnel. One last wheel."*
+5. **Zone 4B Goofy Ending (18s)** — Pillow bounce → Seed Bowl → Party Hat boop → **`CAM_1_WideReveal`** (`Owner` + `"HAPPY 1ST BIRTHDAY, KITTU!"` + strawberry smoothie cup) → **`CAM_2_CrashZoom`** + flat kazoo → 8s Credits → 3s `Roomba_Bot` bonk stinger!

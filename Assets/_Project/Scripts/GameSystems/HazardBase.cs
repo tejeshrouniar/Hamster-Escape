@@ -26,6 +26,7 @@ namespace HamsterEscape.GameSystems
         protected bool IsPlayerUnderCover(Transform playerTransform)
         {
             if (playerTransform == null) return false;
+            if (playerTransform.TryGetComponent(out SqueakPlayer sp) && Puzzles.SafeCoverZone.IsPlayerSheltered(sp)) return true;
             Vector3 origin = playerTransform.position + Vector3.up * 0.35f;
             return Physics.Raycast(origin, Vector3.up, 2.5f, ~0, QueryTriggerInteraction.Ignore);
         }
