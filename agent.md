@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Active v3.2 — Prefab-First Showcase + Android 60 FPS Overhaul (`Level_Main.unity`, No Story / No Cutscenes) |
+| Status | Active v3.3 — Wave 5 High-Poly, Realism, Audio, Physics & Android/itch.io Polish (`Level_Main.unity`) |
 | Last updated | 2026-12-31 |
 | Applies to | Every AI agent and human contributor |
 | Related docs | [prd.md](prd.md) · [design_system.md](design_system.md) · [Architecture.md](Architecture.md) · [LEVEL_DESIGN.md](LEVEL_DESIGN.md) · [tasks.md](tasks.md) |
@@ -22,7 +22,7 @@
    - Hazards & traps: `HazardMotionDriver` + `Assets/_Project/Scripts/GameSystems/Traps/` (`Assets/Prefabs/Hazards/`)
    - Puzzles: `Assets/_Project/Scripts/Puzzles/` (`Assets/Prefabs/Puzzles/`)
    - Core mobile runtime & UI: `MobilePerformanceBootstrap` (`Assets/_Project/Scripts/Core/`), `SqueakOutAndroidHud` (`Assets/Prefabs/UI/PF_ShowcaseHUD.prefab`), `MeshHighlightFX` (`Assets/_Project/Scripts/GameSystems/`)
-   - Existing kept art & SFX: `Assets/Models/`, `Assets/Prefabs/Props/`, `Assets/_Project/Art/Textures/SqueakOut/`, `Assets/_Project/Art/Materials/{Showcase,Textures,DeathFX}/`, `Assets/_Project/Audio/SqueakOut/` (19 SFX)
+   - Existing kept art & SFX: `Assets/Models/`, `Assets/Prefabs/Props/`, `Assets/_Project/Art/Textures/SqueakOut/` (24 PNGs + `TEX_Hamster_Pip.png` = 25), `Assets/_Project/Art/UI/` (10 rounded UI sprites), `Assets/_Project/Art/Materials/{Showcase,Textures,DeathFX}/`, `Assets/_Project/Audio/SqueakOut/` (25 SFX WAVs)
 5. **Follow the existing docs and props:** Honor the 3D third-person horror design pillars, feel, controls, and props documented in `prd.md`, `design_system.md`, `Architecture.md`, and `LEVEL_DESIGN.md`.
 6. **Antigravity Pack v3 is REMOVED and banned:** Do not re-add `KittuTheHamster_Antigravity_Pack_v3/`, `Assets/_Kittu/`, `LevelMainV3Enhancer.cs`, or `Assets/UI Toolkit/`. Only its 12 salvaged URP DeathFX shaders (`Assets/Shaders/DeathFX/`) are kept and wired into `Assets/Prefabs/Deaths/`.
 
@@ -113,3 +113,4 @@
 | 2026-12-28 | 2.0 | Aligned working agreement with 3D Third-Person Short Horror. | Agent |
 | 2026-12-31 | 3.1 | Pivoted to Prefab-First Showcase Phase (`ShowcaseGymBuilder.cs`, 12 DeathFX prefabs, 7 Hazard prefabs, 10 Puzzle prefabs, Props/Textures museum in `Level_Main.unity`); removed story/cutscene scripts, act music, birthday props, and 315 duplicate materials. | Agent |
 | 2026-12-31 | 3.2 | Visual/alignment overhaul + Android 60 FPS & touch overhaul: fixed stale v2/v3 doc drift (`ShowcaseGymBuilder.cs`, `AndroidUrpSetup.cs`, `ProjectValidator.cs`, `Android_URP.asset`, `Assets/Shaders/Effects/`), transparent mesh-shaped Fresnel highlighting (`MeshHighlightFX`), selective bones/skull/blast bursts on `#3/#8/#9/#10`, 12 DeathFX shader/animation fixes, 83 kept prop prefabs, upgraded textures, Landscape-only multi-touch controls, ASTC overrides, and `MobilePerformanceBootstrap`. | Agent |
+| 2026-12-31 | 3.3 | Wave 5 swarm polish: 35 high-poly smooth FBXs (`120,708` tris, `wave5_coords_report.json`), 25 pow2 realistic PBR/VFX textures (`5.22 MB`, Bilinear `512×512` Pip), 25 layered SFX (`1.09 MB`, 6 new game-feel clips), 10 anti-aliased rounded UI sprites (`96.9 KB`), Trilight lighting + cool rim fill + radial contact shadows + capped ParticleSystem rigs, controller/push/death physics polish, `Android_URP` (`PerVertex`, `24m` shadows), and itch.io WebGL (`1280×720`, Brotli + Decompression Fallback). | Agent |

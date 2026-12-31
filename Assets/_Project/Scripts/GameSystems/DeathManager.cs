@@ -28,6 +28,7 @@ namespace HamsterEscape.GameSystems
         private bool _isDead;
         private int _deathToken;
         private DeathInfo _lastDeath;
+        private Coroutine _hitstopRoutine;
 
         public bool IsDead => _isDead;
         public DeathInfo LastDeath => _lastDeath;
@@ -94,6 +95,15 @@ namespace HamsterEscape.GameSystems
 
             float groundY = ResolveSurfaceY(_player != null ? _player.transform.position : impactPoint);
             EmitVfx(_lastDeath.Id, impactPoint, groundY, myToken);
+            Core.MobilePerformanceBootstrap.TriggerHaptic(true);
+
+            if (_hitstopRoutine != null)
+            {
+                StopCoroutine(_hitstopRoutine);
+                _hitstopRoutine = null;
+            }
+
+            _hitstopRoutine = StartCoroutine(HitstopPunchRoutine(myToken));
 
             GameObject prefabToSpawn = (idx >= 0 && _deathPrefabs != null && idx < _deathPrefabs.Length && _deathPrefabs[idx] != null)
                 ? _deathPrefabs[idx]
@@ -244,6 +254,48 @@ namespace HamsterEscape.GameSystems
             _camera?.AddShake(0.55f, 0.45f);
             _vfxPool?.SpawnSkullAndBonesBurst(pos, groundY, 12, true, true);
             if (_sfxSource != null && _deathSplatClip != null) _sfxSource.PlayOneShot(_deathSplatClip, 1.0f);
+            Core.MobilePerformanceBootstrap.TriggerHaptic(true);
+        }
+
+        private IEnumerator HitstopPunchRoutine(int token)
+        {
+            if (Time.timeScale <= 0f) yield break;
+            Time.timeScale = 0.14f;
+            yield return new WaitForSecondsRealtime(0.075f);
+            float t = 0f;
+            while (t < 1f)
+            {
+                if (_deathToken != token || Time.timeScale <= 0f)
+                {
+                    _hitstopRoutine = null;
+                    yield break;
+                }
+
+                t += Time.unscaledDeltaTime / 0.18f;
+                Time.timeScale = Mathf.Lerp(0.14f, 1f, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t)));
+                yield return null;
+            }
+
+            if (Time.timeScale > 0f) Time.timeScale = 1f;
+            _hitstopRoutine = null;
+        }
+
+        private void OnDisable()
+        {
+            if (_hitstopRoutine != null)
+            {
+                StopCoroutine(_hitstopRoutine);
+                _hitstopRoutine = null;
+                if (Time.timeScale > 0f && Time.timeScale < 1f) Time.timeScale = 1f;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (_hitstopRoutine != null && Time.timeScale > 0f && Time.timeScale < 1f)
+            {
+                Time.timeScale = 1f;
+            }
         }
 
         private IEnumerator ShowOverlayAfter(float seconds, int token)
@@ -262,6 +314,13 @@ namespace HamsterEscape.GameSystems
         public void RetryCheckpoint()
         {
             _deathToken++;
+            if (_hitstopRoutine != null)
+            {
+                StopCoroutine(_hitstopRoutine);
+                _hitstopRoutine = null;
+            }
+
+            Time.timeScale = 1f;
             if (_activeDeathInstance != null)
             {
                 Destroy(_activeDeathInstance);

@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4434817394097942853}
-  - component: {fileID: 5194821393038632272}
+  - component: {fileID: 6669287620411511163}
   - component: {fileID: 1225091723505844015}
   m_Layer: 0
   m_Name: SM_Pushable_Jam_Jar_Lid
@@ -34,8 +34,8 @@ Transform:
   - {fileID: 7833541820931370227}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &5194821393038632272
-BoxCollider:
+--- !u!136 &6669287620411511163
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -52,9 +52,11 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.92, y: 0.25, z: 1.9199998}
-  m_Center: {x: 0, y: 0.12000015, z: -0.000000014305133}
+  serializedVersion: 2
+  m_Radius: 0.965
+  m_Height: 1.93
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.11999999, z: -0.000000014305114}
 --- !u!114 &1225091723505844015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,8 +71,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: HamsterEscape.Project.Runtime::HamsterEscape.Puzzles.PushableProp
   _propTag: Jam_Jar_Lid
   _pushSpeed: 2.65
+  _frictionDamping: 6.8
   _lockWhenSocketed: 1
   _glowIndicator: {fileID: 0}
+  _pushDust: {fileID: 0}
+  _slideClip: {fileID: 0}
 --- !u!1001 &7727312423370787608
 PrefabInstance:
   m_ObjectHideFlags: 0

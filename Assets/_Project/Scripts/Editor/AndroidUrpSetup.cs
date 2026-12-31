@@ -86,19 +86,19 @@ namespace HamsterEscape.Editor
                 SetInt(so, "m_DefaultRendererIndex", foundIndex);
             }
 
-            // Android 60 FPS tuning (verified against URP 17.7 serialized field names).
+            // Android & WebGL (itch.io) 60 FPS tuning (verified against URP 17.7 serialized field names).
             SetFloat(so, "m_RenderScale", 0.8f);
             SetBool(so, "m_SupportsHDR", false);
             SetInt(so, "m_MSAA", 1);
 
             SetBool(so, "m_MainLightShadowsSupported", true);
             SetInt(so, "m_MainLightShadowmapResolution", 1024);
-            SetFloat(so, "m_ShadowDistance", 18f);
+            SetFloat(so, "m_ShadowDistance", 24f);
             SetInt(so, "m_ShadowCascadeCount", 1);
             SetBool(so, "m_SoftShadowsSupported", false);
 
-            SetInt(so, "m_AdditionalLightsRenderingMode", (int)LightRenderingMode.PerPixel);
-            SetInt(so, "m_AdditionalLightsPerObjectLimit", 2);
+            SetInt(so, "m_AdditionalLightsRenderingMode", (int)LightRenderingMode.PerVertex);
+            SetInt(so, "m_AdditionalLightsPerObjectLimit", 4);
             SetBool(so, "m_AdditionalLightShadowsSupported", false);
 
             SetBool(so, "m_RequireDepthTexture", false);

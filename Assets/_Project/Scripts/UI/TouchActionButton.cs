@@ -29,15 +29,20 @@ namespace HamsterEscape.UI
         [SerializeField] private Color _normalColor = new Color(0.96f, 0.77f, 0.27f, 0.88f);
         [SerializeField] private Color _pressedColor = new Color(0.78f, 0.58f, 0.10f, 0.98f);
         [SerializeField] private Color _toggledColor = new Color(0.28f, 0.85f, 0.42f, 0.96f);
-        [SerializeField] private float _pressedScale = 0.92f;
+        [SerializeField] private float _pressedScale = 0.90f;
         [SerializeField] private bool _toggleMode;
         [SerializeField] private bool _releaseOnExit;
+        [SerializeField] private AudioClip _tapClip;
+        [SerializeField] private AudioSource _tapSource;
 
         private InputReader _input;
         private int _activePointerId = -1;
         private bool _isPressed;
         private bool _isToggled;
         private bool _pressQueued;
+        private bool _highlightPulse;
+        private float _scaleValue = 1f;
+        private float _scaleVel;
 
         public event Action<TouchActionButton> Pressed;
         public event Action<TouchActionButton> Released;
@@ -62,7 +67,9 @@ namespace HamsterEscape.UI
             Color normalColor,
             Color pressedColor,
             bool toggleMode = false,
-            Color? toggledColor = null)
+            Color? toggledColor = null,
+            AudioClip tapClip = null,
+            AudioSource tapSource = null)
         {
             _action = action;
             _background = background;
@@ -74,7 +81,21 @@ namespace HamsterEscape.UI
                 _toggledColor = toggledColor.Value;
             }
 
+            if (tapClip != null) _tapClip = tapClip;
+            if (tapSource != null) _tapSource = tapSource;
+
             ApplyVisual(false);
+        }
+
+        public void SetTapClip(AudioClip tapClip, AudioSource tapSource = null)
+        {
+            _tapClip = tapClip;
+            if (tapSource != null) _tapSource = tapSource;
+        }
+
+        public void SetHighlightPulse(bool active)
+        {
+            _highlightPulse = active;
         }
 
         public bool ConsumePress()
@@ -97,7 +118,11 @@ namespace HamsterEscape.UI
         public void ResetState()
         {
             _isToggled = false;
+            _highlightPulse = false;
             _pressQueued = false;
+            _scaleValue = 1f;
+            _scaleVel = 0f;
+            transform.localScale = Vector3.one;
             Release();
             ApplyVisual(false);
         }
@@ -105,6 +130,10 @@ namespace HamsterEscape.UI
         private void OnDisable()
         {
             _pressQueued = false;
+            _highlightPulse = false;
+            _scaleValue = 1f;
+            _scaleVel = 0f;
+            transform.localScale = Vector3.one;
             Release();
         }
 
@@ -117,6 +146,23 @@ namespace HamsterEscape.UI
             }
         }
 
+        private void Update()
+        {
+            float dt = Time.unscaledDeltaTime;
+            if (dt <= 0f) return;
+            if (dt > 0.05f) dt = 0.05f;
+
+            float pulse = (_highlightPulse && !_isPressed) ? (1f + Mathf.Sin(Time.unscaledTime * 8.5f) * 0.065f) : 1f;
+            float targetScale = _isPressed ? _pressedScale : pulse;
+
+            // Snappy spring-damped scale animation (~100ms bounce back!).
+            const float stiffness = 320f;
+            const float damping = 24f;
+            _scaleVel += (-stiffness * (_scaleValue - targetScale) - damping * _scaleVel) * dt;
+            _scaleValue = Mathf.Clamp(_scaleValue + _scaleVel * dt, 0.78f, 1.18f);
+            transform.localScale = Vector3.one * _scaleValue;
+        }
+
         public void OnPointerDown(PointerEventData eventData)
         {
             if (_isPressed)
@@ -127,6 +173,7 @@ namespace HamsterEscape.UI
             _isPressed = true;
             _activePointerId = eventData.pointerId;
             _pressQueued = true;
+            _scaleVel = -2.2f;
 
             if (_toggleMode)
             {
@@ -134,6 +181,8 @@ namespace HamsterEscape.UI
             }
 
             ApplyVisual(true);
+            PlayTapSound();
+            Core.MobilePerformanceBootstrap.TriggerHaptic(false);
             Pressed?.Invoke(this);
             ResolveInput();
 
@@ -208,7 +257,6 @@ namespace HamsterEscape.UI
 
         private void ApplyVisual(bool pressed)
         {
-            transform.localScale = pressed ? Vector3.one * _pressedScale : Vector3.one;
             if (_background != null)
             {
                 if (pressed)
@@ -223,6 +271,14 @@ namespace HamsterEscape.UI
                 {
                     _background.color = _normalColor;
                 }
+            }
+        }
+
+        private void PlayTapSound()
+        {
+            if (_tapSource != null && _tapClip != null)
+            {
+                _tapSource.PlayOneShot(_tapClip, 0.55f);
             }
         }
 

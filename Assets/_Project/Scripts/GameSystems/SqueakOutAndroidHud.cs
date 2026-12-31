@@ -63,6 +63,10 @@ namespace HamsterEscape.GameSystems
         [SerializeField] private TouchActionButton _sprintBtn;
         [SerializeField] private TouchActionButton _launchBtn;
 
+        [Header("UI Audio (Optional)")]
+        [SerializeField] private AudioClip _uiTapClip;
+        [SerializeField] private AudioSource _uiAudioSource;
+
         private RectTransform _wheelGaugeRect;
         private bool _muted;
         private bool _touchControlsEnabled;
@@ -155,6 +159,36 @@ namespace HamsterEscape.GameSystems
             SyncSensitivitySlider();
             RefreshDeathLog();
             ApplyTouchVisibility();
+            ForwardTapAudio();
+        }
+
+        public void SetUiTapAudio(AudioClip tapClip, AudioSource uiAudioSource = null)
+        {
+            _uiTapClip = tapClip;
+            if (uiAudioSource != null)
+            {
+                _uiAudioSource = uiAudioSource;
+            }
+
+            ForwardTapAudio();
+        }
+
+        private void ForwardTapAudio()
+        {
+            if (_uiTapClip == null) return;
+            _chewBtn?.SetTapClip(_uiTapClip, _uiAudioSource);
+            _jumpBtn?.SetTapClip(_uiTapClip, _uiAudioSource);
+            _sneakBtn?.SetTapClip(_uiTapClip, _uiAudioSource);
+            _sprintBtn?.SetTapClip(_uiTapClip, _uiAudioSource);
+            _launchBtn?.SetTapClip(_uiTapClip, _uiAudioSource);
+        }
+
+        private void PlayUiTap()
+        {
+            if (_uiAudioSource != null && _uiTapClip != null)
+            {
+                _uiAudioSource.PlayOneShot(_uiTapClip, 0.55f);
+            }
         }
 
         private void Awake()
@@ -163,6 +197,7 @@ namespace HamsterEscape.GameSystems
             InitializeTouchDetection();
             WireButtons();
             SyncSensitivitySlider();
+            ForwardTapAudio();
             ApplyTouchVisibility();
         }
 
@@ -308,12 +343,16 @@ namespace HamsterEscape.GameSystems
                 _player.SetTouchInput(move, jump, chew, sneak, sprint);
             }
 
+            bool hasChewTarget = _player != null && _player.HasChewTarget;
+            _chewBtn?.SetHighlightPulse(hasChewTarget);
+
             bool launchPressed = _launchBtn != null && _launchBtn.ConsumePress();
             bool chewPressed = _chewBtn != null && _chewBtn.ConsumePress();
             bool jumpPressed = _jumpBtn != null && _jumpBtn.ConsumePress();
 
             if (_wheelLauncher == null)
             {
+                _launchBtn?.SetHighlightPulse(false);
                 return;
             }
 
@@ -322,6 +361,10 @@ namespace HamsterEscape.GameSystems
             {
                 _launchBtn.gameObject.SetActive(showLaunch);
             }
+
+            bool pulseLaunch = (_wheelLauncher.IsMounted && _wheelLauncher.IsInSafeGreenZone)
+                || (!_wheelLauncher.IsMounted && _wheelLauncher.IsPlayerNear);
+            _launchBtn?.SetHighlightPulse(pulseLaunch);
 
             if (_wheelLauncher.IsMounted)
             {
@@ -346,7 +389,6 @@ namespace HamsterEscape.GameSystems
                     _wasTouchSpinning = false;
                 }
 
-                bool hasChewTarget = _player != null && _player.HasChewTarget;
                 if (_wheelLauncher.IsPlayerNear && (launchPressed || (chewPressed && !hasChewTarget)))
                 {
                     _wheelLauncher.TriggerMountOrInteract();
@@ -377,6 +419,7 @@ namespace HamsterEscape.GameSystems
 
         public void ToggleTouchControls()
         {
+            PlayUiTap();
             SetTouchControlsVisible(!_touchControlsEnabled);
         }
 
@@ -427,6 +470,8 @@ namespace HamsterEscape.GameSystems
         private void ReleaseTouchInputs()
         {
             _joystick?.ResetStick();
+            _chewBtn?.SetHighlightPulse(false);
+            _launchBtn?.SetHighlightPulse(false);
             _chewBtn?.Release();
             _jumpBtn?.Release();
             _sneakBtn?.Release();
@@ -463,6 +508,7 @@ namespace HamsterEscape.GameSystems
 
         public void TogglePause()
         {
+            PlayUiTap();
             bool show = _pausePanel != null && !_pausePanel.activeSelf;
             if (_pausePanel != null) _pausePanel.SetActive(show);
             Time.timeScale = show ? 0f : 1f;
@@ -472,6 +518,7 @@ namespace HamsterEscape.GameSystems
 
         public void Resume()
         {
+            PlayUiTap();
             if (_pausePanel != null) _pausePanel.SetActive(false);
             Time.timeScale = 1f;
             SetCursorLocked(true);
@@ -480,6 +527,7 @@ namespace HamsterEscape.GameSystems
 
         public void RestartCheckpoint()
         {
+            PlayUiTap();
             if (_pausePanel != null) _pausePanel.SetActive(false);
             Time.timeScale = 1f;
             _deathManager?.RetryCheckpoint();
@@ -488,6 +536,7 @@ namespace HamsterEscape.GameSystems
 
         public void ToggleMute()
         {
+            PlayUiTap();
             _muted = !_muted;
             AudioListener.volume = _muted ? 0f : 1f;
             if (_muteLabel != null) _muteLabel.text = _muted ? "Audio: OFF" : "Audio: ON";
@@ -496,6 +545,7 @@ namespace HamsterEscape.GameSystems
         public void ToggleDeathLog()
         {
             if (_deathLogPanel == null) return;
+            PlayUiTap();
             bool next = !_deathLogPanel.activeSelf;
             _deathLogPanel.SetActive(next);
             if (next) RefreshDeathLog();
@@ -509,6 +559,7 @@ namespace HamsterEscape.GameSystems
 
         private void OnRetryClicked()
         {
+            PlayUiTap();
             if (_deathOverlay != null) _deathOverlay.SetActive(false);
             if (_deathLogPanel != null) _deathLogPanel.SetActive(false);
             _deathManager?.RetryCheckpoint();

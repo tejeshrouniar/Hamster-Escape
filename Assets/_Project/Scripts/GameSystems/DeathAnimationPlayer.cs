@@ -471,6 +471,12 @@ namespace HamsterEscape.GameSystems
 
         private void AnimateBonesAndSkull(float b, bool visible, float radiusMax, float arcHeight)
         {
+            const float gravity = 11.8f;
+            const float restitution = 0.44f;
+            const float floorBounceLossXZ = 0.62f;
+
+            float simTime = Mathf.Clamp01(b) * 1.45f;
+
             if (_boneBurstPieces != null)
             {
                 int count = _boneBurstPieces.Length;
@@ -484,11 +490,17 @@ namespace HamsterEscape.GameSystems
                     Quaternion baseRot = (_boneBaseRot != null && i < _boneBaseRot.Length) ? _boneBaseRot[i] : Quaternion.identity;
                     Vector3 baseScale = (_boneBaseScale != null && i < _boneBaseScale.Length) ? _boneBaseScale[i] : Vector3.one;
                     float ang = i * (Mathf.PI * 2f / Mathf.Max(1, count));
-                    float easeOut = 1f - (1f - b) * (1f - b);
-                    float rad = Mathf.Lerp(0.08f, radiusMax, easeOut);
-                    float arcY = Mathf.Sin(Mathf.Clamp01(b * 1.4f) * Mathf.PI) * arcHeight;
-                    bt.localPosition = new Vector3(Mathf.Cos(ang) * rad, 0.08f + arcY, Mathf.Sin(ang) * rad);
-                    bt.localRotation = Quaternion.Euler(b * 360f, ang * Mathf.Rad2Deg, b * 240f) * baseRot;
+                    float speedMul = 0.85f + (i % 3) * 0.16f;
+                    float initVy = Mathf.Sqrt(2f * gravity * Mathf.Max(0.18f, arcHeight * (0.85f + (i % 2) * 0.25f)));
+                    float initHoriz = (radiusMax * speedMul) / 0.82f;
+
+                    EvalBallisticBounce(
+                        simTime, initHoriz, initVy, gravity, restitution, floorBounceLossXZ,
+                        0.058f, 440f + (i % 3) * 95f,
+                        out float distXZ, out float posY, out float spinDeg);
+
+                    bt.localPosition = new Vector3(Mathf.Cos(ang) * distXZ, posY, Mathf.Sin(ang) * distXZ);
+                    bt.localRotation = Quaternion.Euler(spinDeg, ang * Mathf.Rad2Deg, spinDeg * 0.68f) * baseRot;
                     bt.localScale = baseScale;
                 }
             }
@@ -498,13 +510,75 @@ namespace HamsterEscape.GameSystems
                 if (_skullPiece.gameObject.activeSelf != visible) _skullPiece.gameObject.SetActive(visible);
                 if (visible)
                 {
-                    float popY = Mathf.Sin(Mathf.Clamp01(b * 1.35f) * Mathf.PI) * (arcHeight + 0.34f);
-                    float drift = Mathf.Lerp(0.0f, radiusMax * 0.32f, 1f - (1f - b) * (1f - b));
-                    _skullPiece.localPosition = new Vector3(_skullBasePos.x, 0.14f + popY, _skullBasePos.z + drift);
-                    _skullPiece.localRotation = Quaternion.Euler(Mathf.Sin(b * 12f) * 24f, b * 540f, 0f) * _skullBaseRot;
+                    float skullVy = Mathf.Sqrt(2f * gravity * Mathf.Max(0.26f, arcHeight + 0.30f));
+                    float skullHoriz = (radiusMax * 0.36f) / 0.88f;
+
+                    EvalBallisticBounce(
+                        simTime, skullHoriz, skullVy, gravity * 0.92f, 0.48f, 0.66f,
+                        0.115f, 380f,
+                        out float driftXZ, out float skullY, out float skullSpin);
+
+                    _skullPiece.localPosition = new Vector3(_skullBasePos.x, skullY, _skullBasePos.z + driftXZ);
+                    _skullPiece.localRotation = Quaternion.Euler(Mathf.Sin(skullSpin * 0.05f) * 20f, skullSpin, 0f) * _skullBaseRot;
                     _skullPiece.localScale = _skullBaseScale;
                 }
             }
+        }
+
+        /// <summary>
+        /// Deterministic closed-form multi-bounce trajectory with gravity, restitution,
+        /// horizontal bounce friction, and angular spin damping (safe for looping previews!).
+        /// </summary>
+        private static void EvalBallisticBounce(
+            float simTime, float initHorizSpeed, float initVy, float gravity,
+            float restitution, float xzDamp, float restY, float initSpinDegPerSec,
+            out float distXZ, out float posY, out float spinDeg)
+        {
+            float tLeft = Mathf.Max(0f, simTime);
+            float vy = initVy;
+            float vx = initHorizSpeed;
+            float spinVel = initSpinDegPerSec;
+            distXZ = 0f;
+            posY = restY;
+            spinDeg = 0f;
+
+            for (int bounce = 0; bounce < 4 && tLeft > 0f; bounce++)
+            {
+                float flightTime = (2f * vy) / Mathf.Max(1f, gravity);
+                if (flightTime < 0.02f)
+                {
+                    // Settle roll & spin gently to rest on the floor.
+                    float rollDrag = 4.5f;
+                    distXZ += vx * (1f - Mathf.Exp(-rollDrag * tLeft)) / rollDrag;
+                    spinDeg += spinVel * (1f - Mathf.Exp(-rollDrag * tLeft)) / rollDrag;
+                    posY = restY;
+                    return;
+                }
+
+                if (tLeft <= flightTime)
+                {
+                    distXZ += vx * tLeft;
+                    posY = restY + Mathf.Max(0f, vy * tLeft - 0.5f * gravity * tLeft * tLeft);
+                    spinDeg += spinVel * tLeft;
+                    return;
+                }
+
+                distXZ += vx * flightTime;
+                spinDeg += spinVel * flightTime;
+                tLeft -= flightTime;
+                vy *= restitution;
+                vx *= xzDamp;
+                spinVel *= restitution * 1.1f;
+            }
+
+            if (tLeft > 0f)
+            {
+                float rollDrag = 5.0f;
+                distXZ += vx * (1f - Mathf.Exp(-rollDrag * tLeft)) / rollDrag;
+                spinDeg += spinVel * (1f - Mathf.Exp(-rollDrag * tLeft)) / rollDrag;
+            }
+
+            posY = restY;
         }
 
         private void SetFloatProp(int propId, float value)

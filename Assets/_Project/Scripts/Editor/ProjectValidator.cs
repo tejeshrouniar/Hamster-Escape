@@ -4,13 +4,16 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace HamsterEscape.Editor
 {
     /// <summary>
-    /// 3D project health validator: checks Level_Main in Build Settings, GameConfig refs,
-    /// prefab directories, DeathFX + Effects shaders, Android URP binding, landscape orientation,
-    /// stale removed prefabs, Pip point-filter import, and missing scripts in scene &amp; prefabs.
+    /// 3D project health validator: checks Level_Main single-scene Build Settings, GameConfig refs,
+    /// prefab directories, DeathFX + Effects shaders, Android URP binding, WebGL decompression fallback,
+    /// landscape orientation, stale removed prefabs, Pip Bilinear import, all 25 SqueakOut textures,
+    /// all 10 rounded UI sprites, all 25 SFX clips, PF_ShowcaseHUD rounded sprite wiring &amp; raycastTarget
+    /// hygiene, and missing scripts in scene &amp; prefabs.
     /// </summary>
     public static class ProjectValidator
     {
@@ -19,6 +22,10 @@ namespace HamsterEscape.Editor
         private const string QualitySettingsPath = "ProjectSettings/QualitySettings.asset";
         private const string StalePushToSocketPrefab = "Assets/Prefabs/Puzzles/PF_Puzzle_PushToSocket.prefab";
         private const string PipTexPath = "Assets/_Project/Art/Characters/Hamster/Textures/TEX_Hamster_Pip.png";
+        private const string TexDir = "Assets/_Project/Art/Textures/SqueakOut/";
+        private const string UiDir = "Assets/_Project/Art/UI/";
+        private const string AudDir = "Assets/_Project/Audio/SqueakOut/";
+        private const string HudPrefabPath = "Assets/Prefabs/UI/PF_ShowcaseHUD.prefab";
 
         private static readonly string[] RequiredPrefabFolders =
         {
@@ -61,6 +68,41 @@ namespace HamsterEscape.Editor
             "Kittu/VacuumVortexURP",
             "Kittu/AirVentStreamURP",
             "Kittu/WaterRippleURP"
+        };
+
+        private static readonly string[] RequiredTextures =
+        {
+            "TEX_Cardboard_Dry.png", "TEX_Cardboard_Dry_Normal.png",
+            "TEX_Cardboard_Wet.png", "TEX_Cardboard_Wet_Normal.png",
+            "TEX_Cardboard_Reinforced.png", "TEX_Kitchen_Tile.png",
+            "TEX_Glue_Amber.png", "TEX_Glue_Amber_Normal.png",
+            "TEX_Water_Ripple.png", "TEX_Water_Ripple_Normal.png",
+            "TEX_Showroom_Floor.png", "TEX_Showroom_Floor_Normal.png",
+            "TEX_Wood_Oak.png", "TEX_Wood_Oak_Normal.png",
+            "TEX_Brushed_Metal.png", "TEX_Brushed_Metal_Normal.png",
+            "TEX_Blood_Splat.png", "TEX_TV_Static.png", "TEX_XRay_Ribs.png",
+            "TEX_VFX_Droplet.png", "TEX_VFX_SoftPuff.png", "TEX_VFX_WindRibbon.png",
+            "TEX_VFX_Spark.png", "TEX_VFX_DustMote.png"
+        };
+
+        private static readonly string[] RequiredUiSprites =
+        {
+            "UI_RoundedPanel.png", "UI_RoundedBorder.png", "UI_PillButton.png",
+            "UI_CircleSoft.png", "UI_CircleButton.png", "UI_RingJoystick.png",
+            "UI_IconHeart.png", "UI_IconPause.png", "UI_IconSkull.png", "UI_WheelZones.png"
+        };
+
+        private static readonly string[] RequiredSfx =
+        {
+            "sfx_blender_whir.wav", "sfx_blood_splat.wav", "sfx_book_slam.wav",
+            "sfx_cardboard_rip.wav", "sfx_chew_crunch.wav", "sfx_electric_zap.wav",
+            "sfx_footstep_patter.wav", "sfx_glue_squelch.wav", "sfx_hairdryer_pop.wav",
+            "sfx_hand_slam.wav", "sfx_jump_boing.wav", "sfx_land_soft.wav",
+            "sfx_mouse_snap.wav", "sfx_plug_click.wav", "sfx_reinforced_thud.wav",
+            "sfx_roomba_bonk.wav", "sfx_sad_kazoo.wav", "sfx_squeak_happy.wav",
+            "sfx_squeak_scared.wav", "sfx_thunder_boom.wav", "sfx_tv_scare.wav",
+            "sfx_ui_tap.wav", "sfx_vacuum_roar.wav", "sfx_water_drip.wav",
+            "sfx_wheel_spin.wav"
         };
 
         [MenuItem("Hamster Escape/Validate Project")]
@@ -163,11 +205,17 @@ namespace HamsterEscape.Editor
                 errors++;
             }
 
-            // 6. Landscape-only autorotation check.
+            // 6. Landscape-only autorotation & WebGL itch.io decompression fallback.
             if (PlayerSettings.allowedAutorotateToPortrait || PlayerSettings.allowedAutorotateToPortraitUpsideDown)
             {
                 Debug.LogError("[ProjectValidator] Portrait autorotation must be disabled (allowedAutorotateToPortrait and UpsideDown must be false).");
                 errors++;
+            }
+
+            if (!PlayerSettings.WebGL.decompressionFallback)
+            {
+                Debug.LogWarning("[ProjectValidator] PlayerSettings.WebGL.decompressionFallback should be enabled for itch.io Brotli builds.");
+                warnings++;
             }
 
             // 7. Stale removed prefab must not exist.
@@ -177,27 +225,108 @@ namespace HamsterEscape.Editor
                 errors++;
             }
 
-            // 8. TEX_Hamster_Pip keeps FilterMode.Point.
+            // 8. TEX_Hamster_Pip uses FilterMode.Bilinear for smooth organic fur & eye catchlights.
             var pipImporter = AssetImporter.GetAtPath(PipTexPath) as TextureImporter;
             if (pipImporter != null)
             {
-                if (pipImporter.filterMode != FilterMode.Point)
+                if (pipImporter.filterMode != FilterMode.Bilinear)
                 {
-                    Debug.LogWarning($"[ProjectValidator] '{PipTexPath}' should use FilterMode.Point (found {pipImporter.filterMode}).");
+                    Debug.LogWarning($"[ProjectValidator] '{PipTexPath}' should use FilterMode.Bilinear (found {pipImporter.filterMode}).");
                     warnings++;
                 }
             }
             else
             {
                 Texture2D pipTex = AssetDatabase.LoadAssetAtPath<Texture2D>(PipTexPath);
-                if (pipTex != null && pipTex.filterMode != FilterMode.Point)
+                if (pipTex != null && pipTex.filterMode != FilterMode.Bilinear)
                 {
-                    Debug.LogWarning($"[ProjectValidator] '{PipTexPath}' should use FilterMode.Point (found {pipTex.filterMode}).");
+                    Debug.LogWarning($"[ProjectValidator] '{PipTexPath}' should use FilterMode.Bilinear (found {pipTex.filterMode}).");
                     warnings++;
                 }
             }
 
-            // 9. Missing scripts across Player, Deaths, Hazards, Puzzles, and UI prefabs.
+            // 9. Required SqueakOut textures, UI sprites, and SFX clips.
+            for (int i = 0; i < RequiredTextures.Length; i++)
+            {
+                string path = TexDir + RequiredTextures[i];
+                if (AssetDatabase.LoadAssetAtPath<Texture2D>(path) == null)
+                {
+                    Debug.LogError($"[ProjectValidator] Missing required texture: '{path}'.");
+                    errors++;
+                }
+            }
+
+            for (int i = 0; i < RequiredUiSprites.Length; i++)
+            {
+                string path = UiDir + RequiredUiSprites[i];
+                if (AssetDatabase.LoadAssetAtPath<Sprite>(path) == null)
+                {
+                    Debug.LogWarning($"[ProjectValidator] UI sprite missing or not yet imported as Sprite: '{path}' (run ShowcaseGymBuilder).");
+                    warnings++;
+                }
+            }
+
+            for (int i = 0; i < RequiredSfx.Length; i++)
+            {
+                string path = AudDir + RequiredSfx[i];
+                if (AssetDatabase.LoadAssetAtPath<AudioClip>(path) == null)
+                {
+                    Debug.LogError($"[ProjectValidator] Missing required SFX clip: '{path}'.");
+                    errors++;
+                }
+            }
+
+            // 10. PF_ShowcaseHUD rounded sprites & raycastTarget check.
+            GameObject hudPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(HudPrefabPath);
+            if (hudPrefab != null)
+            {
+                int sharpCount = 0;
+                Image[] imgs = hudPrefab.GetComponentsInChildren<Image>(true);
+                for (int i = 0; i < imgs.Length; i++)
+                {
+                    if (imgs[i].color.a > 0.05f && imgs[i].sprite == null)
+                    {
+                        sharpCount++;
+                    }
+                }
+
+                if (sharpCount > 0)
+                {
+                    Debug.LogWarning($"[ProjectValidator] '{HudPrefabPath}' has {sharpCount} visible Image(s) without a rounded sprite (re-run ShowcaseGymBuilder).");
+                    warnings++;
+                }
+
+                Text[] texts = hudPrefab.GetComponentsInChildren<Text>(true);
+                for (int i = 0; i < texts.Length; i++)
+                {
+                    if (texts[i].raycastTarget)
+                    {
+                        Debug.LogWarning($"[ProjectValidator] Text '{texts[i].name}' in HUD has raycastTarget=true.");
+                        warnings++;
+                    }
+                }
+            }
+
+            // 11. ParticleSystem presence check in active scene.
+            Scene activeScene = SceneManager.GetActiveScene();
+            if (activeScene.IsValid())
+            {
+                int psCount = 0;
+                GameObject[] roots = activeScene.GetRootGameObjects();
+                for (int i = 0; i < roots.Length; i++)
+                {
+                    warnings += CheckMissingScriptsRecursive(roots[i].transform, activeScene.name);
+                    psCount += roots[i].GetComponentsInChildren<ParticleSystem>(true).Length;
+                }
+
+                if (psCount == 0 && activeScene.name == MainSceneName)
+                {
+                    Debug.LogWarning("[ProjectValidator] No ParticleSystem rigs found in Level_Main (re-run ShowcaseGymBuilder).");
+                    warnings++;
+                }
+            }
+
+            // 12. Missing scripts across Player, Deaths, Hazards, Puzzles, and UI prefabs.
             for (int f = 0; f < MissingScriptScanFolders.Length; f++)
             {
                 if (!AssetDatabase.IsValidFolder(MissingScriptScanFolders[f])) continue;
@@ -210,17 +339,6 @@ namespace HamsterEscape.Editor
                     {
                         warnings += CheckMissingScriptsRecursive(prefab.transform, path);
                     }
-                }
-            }
-
-            // 10. Missing scripts in active scene.
-            Scene activeScene = SceneManager.GetActiveScene();
-            if (activeScene.IsValid())
-            {
-                GameObject[] roots = activeScene.GetRootGameObjects();
-                for (int i = 0; i < roots.Length; i++)
-                {
-                    warnings += CheckMissingScriptsRecursive(roots[i].transform, activeScene.name);
                 }
             }
 

@@ -14,6 +14,7 @@ namespace HamsterEscape.GameSystems
         [SerializeField] private Transform _snapBar;
         [SerializeField] private float _slamAngleDeg = 165f;
         [SerializeField] private float _resetSeconds = 1.6f;
+        [SerializeField] private ParticleSystem _snapVfx;
 
         private Quaternion _snapBarBaseLocalRot = Quaternion.identity;
         private bool _baseCached;
@@ -21,11 +22,12 @@ namespace HamsterEscape.GameSystems
         private SqueakCameraRig _cam;
         private Coroutine _snapRoutine;
 
-        public void Configure(Transform snapBar, AudioClip snapClip = null, float slamAngleDeg = 165f)
+        public void Configure(Transform snapBar, AudioClip snapClip = null, float slamAngleDeg = 165f, ParticleSystem snapVfx = null)
         {
             _snapBar = snapBar;
             _deathSfx = snapClip;
             _slamAngleDeg = slamAngleDeg;
+            if (snapVfx != null) _snapVfx = snapVfx;
             CacheSnapBarBase();
             if (_snapBar != null) _snapBar.localRotation = _snapBarBaseLocalRot;
         }
@@ -73,17 +75,32 @@ namespace HamsterEscape.GameSystems
         {
             _snapped = true;
             if (_deathSfx != null) AudioSource.PlayClipAtPoint(_deathSfx, transform.position, 0.95f);
-            _cam?.AddShake(0.32f, 0.3f);
+            _cam?.AddShake(0.38f, 0.34f);
+            Core.MobilePerformanceBootstrap.TriggerHaptic(true);
+
+            Vector3 burstPos = transform.position + Vector3.up * 0.22f;
+            if (_snapVfx != null) _snapVfx.Emit(16);
+            _vfxPool?.SpawnSparks(burstPos, 10);
+            _vfxPool?.SpawnCardboardCrumbs(burstPos, 8);
 
             Quaternion armed = _snapBarBaseLocalRot;
             // Pre-multiply around local X axle so both identity and -90 deg X FBX bars slam UP OVER springs onto +Z cheese.
+            Quaternion overshoot = Quaternion.AngleAxis(_slamAngleDeg + 8f, Vector3.right) * _snapBarBaseLocalRot;
             Quaternion slammed = Quaternion.AngleAxis(_slamAngleDeg, Vector3.right) * _snapBarBaseLocalRot;
 
             float t = 0f;
             while (t < 1f)
             {
+                t += Time.deltaTime / 0.055f;
+                if (_snapBar != null) _snapBar.localRotation = Quaternion.Slerp(armed, overshoot, Mathf.Clamp01(t));
+                yield return null;
+            }
+
+            t = 0f;
+            while (t < 1f)
+            {
                 t += Time.deltaTime / 0.06f;
-                if (_snapBar != null) _snapBar.localRotation = Quaternion.Slerp(armed, slammed, Mathf.Clamp01(t));
+                if (_snapBar != null) _snapBar.localRotation = Quaternion.Slerp(overshoot, slammed, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t)));
                 yield return null;
             }
 

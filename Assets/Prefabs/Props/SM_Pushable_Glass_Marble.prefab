@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 290547762380052135}
-  - component: {fileID: 337370460482584583}
+  - component: {fileID: 952707173075722526}
   - component: {fileID: 3961211037559310391}
   m_Layer: 0
   m_Name: SM_Pushable_Glass_Marble
@@ -34,8 +34,8 @@ Transform:
   - {fileID: 2995108705477032109}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &337370460482584583
-BoxCollider:
+--- !u!135 &952707173075722526
+SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -53,7 +53,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.63027686, y: 0.64, z: 0.6399998}
+  m_Radius: 0.32
   m_Center: {x: 0, y: 0.31999996, z: -0.000000038146972}
 --- !u!114 &3961211037559310391
 MonoBehaviour:
@@ -69,8 +69,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: HamsterEscape.Project.Runtime::HamsterEscape.Puzzles.PushableProp
   _propTag: Glass_Marble
   _pushSpeed: 2.65
+  _frictionDamping: 6.8
   _lockWhenSocketed: 1
   _glowIndicator: {fileID: 0}
+  _pushDust: {fileID: 0}
+  _slideClip: {fileID: 0}
 --- !u!1001 &3322101827555434310
 PrefabInstance:
   m_ObjectHideFlags: 0

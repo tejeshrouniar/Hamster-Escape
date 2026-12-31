@@ -20,7 +20,7 @@
 | **Wing 1 — Hub & Movement Gym** | `X = -6..14, Z = -6..6` | Player spawn `(0, 0.06, 0)`, Controls signboard, Demo Reinforced Wall (cannot chew — wobble reject), Jump Steps (`Space`). |
 | **Wing 2 — 10 Playable Puzzles** | `X = 18..76, Z = -10..10` | Wide central aisle with 5 bays North (`Z = +5.5`) and 5 bays South (`Z = -5.5`), each holding a reusable `PF_Puzzle_*.prefab` and a **dark-backed readable world-space sign card** (`ShowcaseBillboard`, culled at distance). |
 | **Wing 3 — 12 Deaths & 7 Hazards** | `X = -6..58, Z = 14..32` | Row 1 (`Z = 19.8`): **12 live looping DeathFX pedestals** + interactive `DeathShowcasePad` circles (`Z = 16.9`, surface rings on `#2/#4`). Row 2 (`Z = 27.5`): **7 live animated Hazard prefabs**. |
-| **Wing 4 — Textures & Props Museum** | `X = -6..74, Z = -15..-30` | **Texture, Normal & VFX Swatch boards** (`Z = -15.2`, incl. `TEX_Glue_Amber`, `TEX_Water_Ripple`, VFX sprites, `TEX_XRay_Ribs`, upgraded `TEX_Hamster_Pip.png`) + **`28×3` museum plinth grid** displaying all **83 kept prop FBXs**. |
+| **Wing 4 — Textures & Props Museum** | `X = -6..74, Z = -15..-30` | **13 Texture, Normal & VFX Swatch boards** (`Z = -15.2`, incl. `TEX_Showroom_Floor`, `TEX_Wood_Oak`, `TEX_Brushed_Metal`, `TEX_Glue_Amber`, `TEX_Water_Ripple`, `TEX_XRay_Ribs`, `512×512` Bilinear `TEX_Hamster_Pip.png`) + **`28×3` museum plinth grid** displaying all **83 kept prop FBXs**. |
 
 ---
 
@@ -72,3 +72,4 @@ Every death prefab uses `DeathAnimationPlayer` (`Anticipation → Impact → Her
 | --- | --- | --- | --- |
 | 2026-12-31 | 3.1 | Initial 4-wing Prefab-First Showcase layout (`Level_Main.unity`). | Agent |
 | 2026-12-31 | 3.2 | Updated Wing 2 (`#2` real `SM_Bottle_Stand` + `1.50m` porcelain basin + visible twine + no ghost wall, `#4` front-faceplate outlet `180° Y`, `#5` transparent vortex cone + dust ribbons, `#6` glossy amber glue board, `#7` red→amber louver air vent + aligned switch cable, `#8` un-sunk spice box + centered foil + horizontal LOS, `#9` `SM_Book_Rope_Retainer` bracing `PP_Book`), Wing 3 (12 DeathFX aligned to showcase hazards, selective bone/skull/blast bursts on `#3/#8/#9/#10`, surface rings on `#2/#4`, 7 live hazards), Wing 4 (`83` FBXs across `28×3` grid + new texture swatches), and dark-backed world sign cards. | Agent |
+| 2026-12-31 | 3.3 | Wave 5 polish: Trilight lighting + cool rim fill + ambient drifting dust motes across Wings 1–4; textured `TEX_Showroom_Floor` wing decks + `TEX_Wood_Oak` plinths + `TEX_Brushed_Metal`; 13 texture swatches in Wing 4; `wave5_coords_report.json` exact nozzle alignment (`Vacuum` `(-0.69, 0.24, 0.4)`) + curved `SphereCollider`/`CapsuleCollider` fits; full `ParticleSystem` & 6-new-SFX wiring across Player, Puzzles, Hazards, and `GoreVfxPool`. | Agent |

@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Active v3.1 — Prefab-First Single-Scene + Android 60 FPS Architecture (`Level_Main.unity`) |
+| Status | Active v3.2 — Wave 5 Single-Scene + Android 60 FPS & itch.io WebGL Architecture (`Level_Main.unity`) |
 | Last updated | 2026-12-31 |
 | Unity | 6000.7.1f1 (URP 3D + Dedicated Android Mobile URP) |
 | Related docs | [agent.md](agent.md) · [prd.md](prd.md) · [LEVEL_DESIGN.md](LEVEL_DESIGN.md) · [design_system.md](design_system.md) · [tasks.md](tasks.md) |
@@ -52,8 +52,9 @@ Hamster-Escape/
 │     │  ├─ Characters/HumanHand/        ← SM_HumanHand.fbx
 │     │  ├─ Environment/{Cardboard,Props}/
 │     │  ├─ Materials/{Showcase,Textures,DeathFX}/
-│     │  └─ Textures/SqueakOut/          ← 17 kept/upgraded PBR & VFX textures (ASTC overrides)
-│     ├─ Audio/SqueakOut/                ← 19 kept SFX WAVs (act music removed)
+│     │  └─ Textures/SqueakOut/          ← 24 PBR & VFX textures (+ TEX_Hamster_Pip.png = 25, ASTC)
+│     ├─ Audio/SqueakOut/                ← 25 layered SFX WAVs (1.091 MB; act music removed)
+│     ├─ Art/UI/                         ← 10 anti-aliased rounded UI sprites (96.9 KB, ASTC 4x4)
 │     ├─ Data/{Config,Levels}/           ← Config assets + Level_Main.asset (via DefaultAssetsCreator)
 │     ├─ Input/HamsterControls.inputactions
 │     ├─ Scenes/Level_Main.unity         ← SOLE build scene (Showcase & Prefab Testing Map)
@@ -113,3 +114,4 @@ Hamster-Escape/
 | 2026-12-24–28 | 1.0–2.0 | Earlier 2.5D and `ThreeD/` architecture docs. | Agent |
 | 2026-12-31 | 3.0 | Updated architecture to match `ShowcaseGymBuilder.cs`, `PF_*` prefab library, 12 DeathFX shaders + `DeathAnimationPlayer`, `HazardMotionDriver`, removed story/cutscene runtime, and ADRs 012–014. | Agent |
 | 2026-12-31 | 3.1 | Removed stale refs to deleted `LevelMainBuilder.cs`, `VacuumTrap`, `ScareTvTrap`, `WheelLauncherTrap`, and `FallingBookTrap`; documented `AndroidUrpSetup.cs` (`Android_URP.asset` on Android Q2), `MobilePerformanceBootstrap.cs`, `MeshHighlightFX.cs`, `Assets/Shaders/Effects/`, Blender→Unity axis rule (`(+X,+Y,+Z) → (-X,+Z,-Y)` with unbaked `-90° X`), `EnhancedTouch` multi-touch right-side look, ASTC texture overrides (`ASTC_6x6` / `ASTC_4x4`), `ShowcaseBillboard` culling, updated script/FBX counts, and ADR-015. | Agent |
+| 2026-12-31 | 3.2 | Wave 5 integration: `Android_URP.asset` tuned to `PerVertex` additional lights (limit 4), `ShadowDistance=24m`, `RenderScale=0.8`, `MSAA=Off`; WebGL itch.io `1280×720`, Brotli + `Decompression Fallback`, `64MB` initial heap; `wave5_coords_report.json` exact coordinates & curved `SphereCollider`/`CapsuleCollider` fits; 25 textures, 10 UI sprites, 25 SFX, expanded `ProjectValidator.cs`. | Agent |

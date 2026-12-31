@@ -34,6 +34,7 @@ namespace HamsterEscape.Editor
         private const string EnvPropsDir = "Assets/_Project/Art/Environment/Props/Models/";
         private const string TexDir = "Assets/_Project/Art/Textures/SqueakOut/";
         private const string AudDir = "Assets/_Project/Audio/SqueakOut/";
+        private const string UiDir = "Assets/_Project/Art/UI/";
         private const string MeshDir = "Assets/_Project/Art/Meshes/";
         private const string PipFbxPath = "Assets/Models/Generated/SM_Hamster_Pip_Forward.fbx";
         private const string PipTexPath = "Assets/_Project/Art/Characters/Hamster/Textures/TEX_Hamster_Pip.png";
@@ -101,6 +102,9 @@ namespace HamsterEscape.Editor
             public Material FloorDeath;
             public Material FloorHazard;
             public Material FloorProps;
+            public Material ShowroomFloorSwatch;
+            public Material WoodOakSwatch;
+            public Material BrushedMetalSwatch;
             public Material Plinth;
             public Material WallTrim;
             public Material MeshHighlight;
@@ -140,7 +144,24 @@ namespace HamsterEscape.Editor
             public Material VfxSpark;
             public Material VfxToxicPuff;
             public Material VfxFireSmoke;
+            public Material VfxDustMote;
+            public Material VfxCrimsonMist;
+            public Material ContactShadow;
             public Material[] DeathFx = new Material[DeathCatalog.TotalDeaths];
+        }
+
+        private class UiSprites
+        {
+            public Sprite RoundedPanel;
+            public Sprite RoundedBorder;
+            public Sprite PillButton;
+            public Sprite CircleSoft;
+            public Sprite CircleButton;
+            public Sprite RingJoystick;
+            public Sprite IconHeart;
+            public Sprite IconPause;
+            public Sprite IconSkull;
+            public Sprite WheelZones;
         }
 
         private class ProceduralMeshes
@@ -218,6 +239,7 @@ namespace HamsterEscape.Editor
             }
 
             ConfigureWave1Textures();
+            UiSprites uiSprites = ConfigureAndLoadUiSprites();
             ProceduralMeshes meshes = EnsureProceduralMeshes();
             Palette pal = BuildMaterials();
             List<string> propPrefabs = BuildAllPropPrefabs(pal);
@@ -225,7 +247,7 @@ namespace HamsterEscape.Editor
             GameObject[] deathPrefabs = BuildDeathPrefabs(pal);
             Dictionary<string, GameObject> hazardPrefabs = BuildHazardPrefabs(pal, meshes);
             Dictionary<string, GameObject> puzzlePrefabs = BuildPuzzlePrefabs(pal, meshes);
-            BuildShowcaseScene(pal, meshes, playerPrefab, deathPrefabs, hazardPrefabs, puzzlePrefabs, propPrefabs);
+            BuildShowcaseScene(pal, uiSprites, meshes, playerPrefab, deathPrefabs, hazardPrefabs, puzzlePrefabs, propPrefabs);
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
@@ -241,23 +263,48 @@ namespace HamsterEscape.Editor
         {
             ConfigureTexImporter(TexDir + "TEX_Glue_Amber_Normal.png", TextureImporterType.NormalMap, false, false, TextureWrapMode.Repeat, true, 512, TextureImporterFormat.ASTC_4x4);
             ConfigureTexImporter(TexDir + "TEX_Water_Ripple_Normal.png", TextureImporterType.NormalMap, false, false, TextureWrapMode.Repeat, true, 512, TextureImporterFormat.ASTC_4x4);
+            ConfigureTexImporter(TexDir + "TEX_Showroom_Floor_Normal.png", TextureImporterType.NormalMap, false, false, TextureWrapMode.Repeat, true, 512, TextureImporterFormat.ASTC_4x4);
+            ConfigureTexImporter(TexDir + "TEX_Wood_Oak_Normal.png", TextureImporterType.NormalMap, false, false, TextureWrapMode.Repeat, true, 512, TextureImporterFormat.ASTC_4x4);
+            ConfigureTexImporter(TexDir + "TEX_Brushed_Metal_Normal.png", TextureImporterType.NormalMap, false, false, TextureWrapMode.Repeat, true, 512, TextureImporterFormat.ASTC_4x4);
 
+            ConfigureTexImporter(TexDir + "TEX_Cardboard_Dry.png", TextureImporterType.Default, true, false, TextureWrapMode.Repeat, true, 512, TextureImporterFormat.ASTC_6x6);
+            ConfigureTexImporter(TexDir + "TEX_Cardboard_Wet.png", TextureImporterType.Default, true, false, TextureWrapMode.Repeat, true, 512, TextureImporterFormat.ASTC_6x6);
+            ConfigureTexImporter(TexDir + "TEX_Cardboard_Reinforced.png", TextureImporterType.Default, true, false, TextureWrapMode.Repeat, true, 512, TextureImporterFormat.ASTC_6x6);
+            ConfigureTexImporter(TexDir + "TEX_Kitchen_Tile.png", TextureImporterType.Default, true, false, TextureWrapMode.Repeat, true, 512, TextureImporterFormat.ASTC_6x6);
             ConfigureTexImporter(TexDir + "TEX_Glue_Amber.png", TextureImporterType.Default, true, false, TextureWrapMode.Repeat, true, 512, TextureImporterFormat.ASTC_6x6);
-            ConfigureTexImporter(TexDir + "TEX_Water_Ripple.png", TextureImporterType.Default, true, false, TextureWrapMode.Repeat, true, 512, TextureImporterFormat.ASTC_6x6);
+            ConfigureTexImporter(TexDir + "TEX_Water_Ripple.png", TextureImporterType.Default, true, true, TextureWrapMode.Repeat, true, 512, TextureImporterFormat.ASTC_6x6);
+            ConfigureTexImporter(TexDir + "TEX_Showroom_Floor.png", TextureImporterType.Default, true, false, TextureWrapMode.Repeat, true, 512, TextureImporterFormat.ASTC_6x6);
+            ConfigureTexImporter(TexDir + "TEX_Wood_Oak.png", TextureImporterType.Default, true, false, TextureWrapMode.Repeat, true, 512, TextureImporterFormat.ASTC_6x6);
+            ConfigureTexImporter(TexDir + "TEX_Brushed_Metal.png", TextureImporterType.Default, true, false, TextureWrapMode.Repeat, true, 512, TextureImporterFormat.ASTC_6x6);
 
+            ConfigureTexImporter(TexDir + "TEX_Blood_Splat.png", TextureImporterType.Default, true, true, TextureWrapMode.Clamp, false, 512, TextureImporterFormat.ASTC_6x6);
+            ConfigureTexImporter(TexDir + "TEX_TV_Static.png", TextureImporterType.Default, true, false, TextureWrapMode.Repeat, true, 256, TextureImporterFormat.ASTC_6x6);
             ConfigureTexImporter(TexDir + "TEX_VFX_Droplet.png", TextureImporterType.Default, true, true, TextureWrapMode.Clamp, false, 256, TextureImporterFormat.ASTC_6x6);
             ConfigureTexImporter(TexDir + "TEX_VFX_SoftPuff.png", TextureImporterType.Default, true, true, TextureWrapMode.Clamp, false, 256, TextureImporterFormat.ASTC_6x6);
             ConfigureTexImporter(TexDir + "TEX_VFX_WindRibbon.png", TextureImporterType.Default, true, true, TextureWrapMode.Clamp, false, 256, TextureImporterFormat.ASTC_6x6);
             ConfigureTexImporter(TexDir + "TEX_VFX_Spark.png", TextureImporterType.Default, true, true, TextureWrapMode.Clamp, false, 256, TextureImporterFormat.ASTC_4x4);
+            ConfigureTexImporter(TexDir + "TEX_VFX_DustMote.png", TextureImporterType.Default, true, true, TextureWrapMode.Clamp, false, 128, TextureImporterFormat.ASTC_6x6);
             ConfigureTexImporter(TexDir + "TEX_XRay_Ribs.png", TextureImporterType.Default, true, true, TextureWrapMode.Clamp, false, 256, TextureImporterFormat.ASTC_4x4);
 
-            // Preserve crisp point-filtered character atlas for Pip.
+            // Smooth Bilinear filtering for high-poly Pip fur & glossy eye catchlights (max 512, ASTC 4x4, Clamp).
             var pipImp = AssetImporter.GetAtPath(PipTexPath) as TextureImporter;
             if (pipImp != null)
             {
                 bool dirty = false;
-                if (pipImp.filterMode != FilterMode.Point) { pipImp.filterMode = FilterMode.Point; dirty = true; }
+                if (pipImp.filterMode != FilterMode.Bilinear) { pipImp.filterMode = FilterMode.Bilinear; dirty = true; }
+                if (pipImp.wrapMode != TextureWrapMode.Clamp) { pipImp.wrapMode = TextureWrapMode.Clamp; dirty = true; }
                 if (pipImp.mipmapEnabled) { pipImp.mipmapEnabled = false; dirty = true; }
+                if (pipImp.isReadable) { pipImp.isReadable = false; dirty = true; }
+                TextureImporterPlatformSettings ps = pipImp.GetPlatformTextureSettings("Android");
+                if (!ps.overridden || ps.maxTextureSize != 512 || ps.format != TextureImporterFormat.ASTC_4x4)
+                {
+                    ps.name = "Android";
+                    ps.overridden = true;
+                    ps.maxTextureSize = 512;
+                    ps.format = TextureImporterFormat.ASTC_4x4;
+                    pipImp.SetPlatformTextureSettings(ps);
+                    dirty = true;
+                }
                 if (dirty) pipImp.SaveAndReimport();
             }
         }
@@ -293,6 +340,64 @@ namespace HamsterEscape.Editor
                 ps.overridden = true;
                 ps.maxTextureSize = androidMaxSize;
                 ps.format = androidFormat;
+                ti.SetPlatformTextureSettings(ps);
+                dirty = true;
+            }
+
+            if (dirty) ti.SaveAndReimport();
+        }
+
+        private static UiSprites ConfigureAndLoadUiSprites()
+        {
+            ConfigureSpriteImporter(UiDir + "UI_RoundedPanel.png", new Vector4(30f, 30f, 30f, 30f), 128);
+            ConfigureSpriteImporter(UiDir + "UI_RoundedBorder.png", new Vector4(30f, 30f, 30f, 30f), 128);
+            ConfigureSpriteImporter(UiDir + "UI_PillButton.png", new Vector4(28f, 24f, 28f, 24f), 128);
+            ConfigureSpriteImporter(UiDir + "UI_CircleSoft.png", Vector4.zero, 256);
+            ConfigureSpriteImporter(UiDir + "UI_CircleButton.png", Vector4.zero, 256);
+            ConfigureSpriteImporter(UiDir + "UI_RingJoystick.png", Vector4.zero, 256);
+            ConfigureSpriteImporter(UiDir + "UI_IconHeart.png", Vector4.zero, 128);
+            ConfigureSpriteImporter(UiDir + "UI_IconPause.png", Vector4.zero, 128);
+            ConfigureSpriteImporter(UiDir + "UI_IconSkull.png", Vector4.zero, 128);
+            ConfigureSpriteImporter(UiDir + "UI_WheelZones.png", Vector4.zero, 256);
+
+            return new UiSprites
+            {
+                RoundedPanel = AssetDatabase.LoadAssetAtPath<Sprite>(UiDir + "UI_RoundedPanel.png"),
+                RoundedBorder = AssetDatabase.LoadAssetAtPath<Sprite>(UiDir + "UI_RoundedBorder.png"),
+                PillButton = AssetDatabase.LoadAssetAtPath<Sprite>(UiDir + "UI_PillButton.png"),
+                CircleSoft = AssetDatabase.LoadAssetAtPath<Sprite>(UiDir + "UI_CircleSoft.png"),
+                CircleButton = AssetDatabase.LoadAssetAtPath<Sprite>(UiDir + "UI_CircleButton.png"),
+                RingJoystick = AssetDatabase.LoadAssetAtPath<Sprite>(UiDir + "UI_RingJoystick.png"),
+                IconHeart = AssetDatabase.LoadAssetAtPath<Sprite>(UiDir + "UI_IconHeart.png"),
+                IconPause = AssetDatabase.LoadAssetAtPath<Sprite>(UiDir + "UI_IconPause.png"),
+                IconSkull = AssetDatabase.LoadAssetAtPath<Sprite>(UiDir + "UI_IconSkull.png"),
+                WheelZones = AssetDatabase.LoadAssetAtPath<Sprite>(UiDir + "UI_WheelZones.png")
+            };
+        }
+
+        private static void ConfigureSpriteImporter(string path, Vector4 border, int androidMaxSize)
+        {
+            var ti = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (ti == null) return;
+
+            bool dirty = false;
+            if (ti.textureType != TextureImporterType.Sprite) { ti.textureType = TextureImporterType.Sprite; dirty = true; }
+            if (ti.spriteImportMode != SpriteImportMode.Single) { ti.spriteImportMode = SpriteImportMode.Single; dirty = true; }
+            if (!ti.sRGBTexture) { ti.sRGBTexture = true; dirty = true; }
+            if (!ti.alphaIsTransparency) { ti.alphaIsTransparency = true; dirty = true; }
+            if (ti.mipmapEnabled) { ti.mipmapEnabled = false; dirty = true; }
+            if (ti.isReadable) { ti.isReadable = false; dirty = true; }
+            if (ti.wrapMode != TextureWrapMode.Clamp) { ti.wrapMode = TextureWrapMode.Clamp; dirty = true; }
+            if (ti.filterMode != FilterMode.Bilinear) { ti.filterMode = FilterMode.Bilinear; dirty = true; }
+            if (ti.spriteBorder != border) { ti.spriteBorder = border; dirty = true; }
+
+            TextureImporterPlatformSettings ps = ti.GetPlatformTextureSettings("Android");
+            if (!ps.overridden || ps.maxTextureSize != androidMaxSize || ps.format != TextureImporterFormat.ASTC_4x4)
+            {
+                ps.name = "Android";
+                ps.overridden = true;
+                ps.maxTextureSize = androidMaxSize;
+                ps.format = TextureImporterFormat.ASTC_4x4;
                 ti.SetPlatformTextureSettings(ps);
                 dirty = true;
             }
@@ -452,13 +557,16 @@ namespace HamsterEscape.Editor
         {
             var p = new Palette
             {
-                FloorMain = MakeLit(MatShowDir + "MAT_Floor_Main.mat", new Color(0.24f, 0.25f, 0.28f), 0.18f),
-                FloorAlt = MakeLit(MatShowDir + "MAT_Floor_Alt.mat", new Color(0.18f, 0.19f, 0.22f), 0.16f),
-                FloorPuzzle = MakeLit(MatShowDir + "MAT_Floor_Puzzle.mat", new Color(0.18f, 0.30f, 0.34f), 0.22f),
-                FloorDeath = MakeLit(MatShowDir + "MAT_Floor_Death.mat", new Color(0.32f, 0.16f, 0.19f), 0.22f),
-                FloorHazard = MakeLit(MatShowDir + "MAT_Floor_Hazard.mat", new Color(0.38f, 0.26f, 0.14f), 0.22f),
-                FloorProps = MakeLit(MatShowDir + "MAT_Floor_Props.mat", new Color(0.26f, 0.24f, 0.22f), 0.18f),
-                Plinth = MakeLit(MatShowDir + "MAT_Plinth.mat", new Color(0.84f, 0.82f, 0.78f), 0.24f),
+                FloorMain = MakeTexLitTinted(MatShowDir + "MAT_Floor_Main.mat", "TEX_Showroom_Floor.png", "TEX_Showroom_Floor_Normal.png", new Color(0.56f, 0.58f, 0.62f), 0.36f, 0.0f, new Vector2(12f, 9f)),
+                FloorAlt = MakeTexLitTinted(MatShowDir + "MAT_Floor_Alt.mat", "TEX_Showroom_Floor.png", "TEX_Showroom_Floor_Normal.png", new Color(0.42f, 0.44f, 0.50f), 0.36f, 0.0f, new Vector2(4f, 3f)),
+                FloorPuzzle = MakeTexLitTinted(MatShowDir + "MAT_Floor_Puzzle.mat", "TEX_Showroom_Floor.png", "TEX_Showroom_Floor_Normal.png", new Color(0.38f, 0.56f, 0.64f), 0.38f, 0.0f, new Vector2(10f, 3f)),
+                FloorDeath = MakeTexLitTinted(MatShowDir + "MAT_Floor_Death.mat", "TEX_Showroom_Floor.png", "TEX_Showroom_Floor_Normal.png", new Color(0.62f, 0.34f, 0.38f), 0.36f, 0.0f, new Vector2(10f, 2f)),
+                FloorHazard = MakeTexLitTinted(MatShowDir + "MAT_Floor_Hazard.mat", "TEX_Showroom_Floor.png", "TEX_Showroom_Floor_Normal.png", new Color(0.68f, 0.50f, 0.30f), 0.36f, 0.0f, new Vector2(10f, 2f)),
+                FloorProps = MakeTexLitTinted(MatShowDir + "MAT_Floor_Props.mat", "TEX_Showroom_Floor.png", "TEX_Showroom_Floor_Normal.png", new Color(0.52f, 0.48f, 0.44f), 0.34f, 0.0f, new Vector2(12f, 4f)),
+                ShowroomFloorSwatch = MakeTexLitTinted(MatTexDir + "MAT_TEX_Showroom_Floor.mat", "TEX_Showroom_Floor.png", "TEX_Showroom_Floor_Normal.png", Color.white, 0.36f, 0.0f, new Vector2(2f, 2f)),
+                WoodOakSwatch = MakeTexLitTinted(MatTexDir + "MAT_TEX_Wood_Oak.mat", "TEX_Wood_Oak.png", "TEX_Wood_Oak_Normal.png", Color.white, 0.45f, 0.0f, new Vector2(2f, 2f)),
+                BrushedMetalSwatch = MakeTexLitTinted(MatTexDir + "MAT_TEX_Brushed_Metal.mat", "TEX_Brushed_Metal.png", "TEX_Brushed_Metal_Normal.png", Color.white, 0.68f, 1.0f, new Vector2(2f, 2f)),
+                Plinth = MakeTexLitTinted(MatShowDir + "MAT_Plinth.mat", "TEX_Wood_Oak.png", "TEX_Wood_Oak_Normal.png", new Color(0.96f, 0.90f, 0.82f), 0.45f, 0.0f, new Vector2(1.5f, 1.5f)),
                 WallTrim = MakeLit(MatShowDir + "MAT_Wall_Trim.mat", new Color(0.34f, 0.32f, 0.30f), 0.15f),
                 SocketIdle = MakeLit(MatShowDir + "MAT_Socket_Idle.mat", new Color(0.95f, 0.56f, 0.16f), 0.3f, new Color(0.9f, 0.45f, 0.1f), 0.8f),
                 SocketSolved = MakeLit(MatShowDir + "MAT_Socket_Solved.mat", new Color(0.22f, 0.86f, 0.36f), 0.35f, new Color(0.15f, 0.85f, 0.3f), 1.2f),
@@ -470,17 +578,17 @@ namespace HamsterEscape.Editor
                 AccentGold = MakeLit(MatShowDir + "MAT_Accent_Gold.mat", new Color(0.96f, 0.76f, 0.28f), 0.42f),
                 AccentTeal = MakeLit(MatShowDir + "MAT_Accent_Teal.mat", new Color(0.24f, 0.78f, 0.74f), 0.35f),
                 AccentCoral = MakeLit(MatShowDir + "MAT_Accent_Coral.mat", new Color(0.92f, 0.34f, 0.34f), 0.35f),
-                NeutralGray = MakeLit(MatShowDir + "MAT_Neutral_Gray.mat", new Color(0.62f, 0.63f, 0.66f), 0.22f),
+                NeutralGray = MakeTexLitTinted(MatShowDir + "MAT_Neutral_Gray.mat", "TEX_Brushed_Metal.png", "TEX_Brushed_Metal_Normal.png", new Color(0.84f, 0.86f, 0.90f), 0.68f, 1.0f, new Vector2(2f, 2f)),
                 CordOff = MakeLit(MatShowDir + "MAT_Cord_Off.mat", new Color(0.14f, 0.14f, 0.16f), 0.45f),
                 CordOn = MakeLit(MatShowDir + "MAT_Cord_On.mat", new Color(0.22f, 0.96f, 0.48f), 0.4f, new Color(0.18f, 0.95f, 0.42f), 1.8f),
                 CardboardDry = MakeTexLit(MatTexDir + "MAT_TEX_Cardboard_Dry.mat", "TEX_Cardboard_Dry.png", "TEX_Cardboard_Dry_Normal.png", 0.14f),
-                CardboardWet = MakeTexLit(MatTexDir + "MAT_TEX_Cardboard_Wet.mat", "TEX_Cardboard_Wet.png", "TEX_Cardboard_Wet_Normal.png", 0.68f),
+                CardboardWet = MakeTexLit(MatTexDir + "MAT_TEX_Cardboard_Wet.mat", "TEX_Cardboard_Wet.png", "TEX_Cardboard_Wet_Normal.png", 0.65f),
                 CardboardReinforced = MakeTexLit(MatTexDir + "MAT_TEX_Cardboard_Reinforced.mat", "TEX_Cardboard_Reinforced.png", null, 0.25f),
-                KitchenTile = MakeTexLit(MatTexDir + "MAT_TEX_Kitchen_Tile.mat", "TEX_Kitchen_Tile.png", null, 0.55f),
+                KitchenTile = MakeTexLit(MatTexDir + "MAT_TEX_Kitchen_Tile.mat", "TEX_Kitchen_Tile.png", null, 0.78f),
                 TvStatic = MakeTexLit(MatTexDir + "MAT_TEX_TV_Static.mat", "TEX_TV_Static.png", null, 0.22f, Color.white, 1.8f),
                 BloodSwatch = MakeTexLit(MatTexDir + "MAT_TEX_Blood_Splat.mat", "TEX_Blood_Splat.png", null, 0.45f),
-                GlueAmber = MakeTexLit(MatShowDir + "MAT_GlueAmber.mat", "TEX_Glue_Amber.png", "TEX_Glue_Amber_Normal.png", 0.90f),
-                WaterRippleSwatch = MakeTexLit(MatTexDir + "MAT_TEX_Water_Ripple.mat", "TEX_Water_Ripple.png", "TEX_Water_Ripple_Normal.png", 0.88f),
+                GlueAmber = MakeTexLit(MatShowDir + "MAT_GlueAmber.mat", "TEX_Glue_Amber.png", "TEX_Glue_Amber_Normal.png", 0.92f),
+                WaterRippleSwatch = MakeTexLit(MatTexDir + "MAT_TEX_Water_Ripple.mat", "TEX_Water_Ripple.png", "TEX_Water_Ripple_Normal.png", 0.90f),
                 XRayRibsSwatch = MakeTexLit(MatTexDir + "MAT_TEX_XRay_Ribs.mat", "TEX_XRay_Ribs.png", null, 0.20f, new Color(0.45f, 0.92f, 1.0f), 0.7f)
             };
 
@@ -560,14 +668,25 @@ namespace HamsterEscape.Editor
             p.VfxSpark = MakeParticleMat(MatShowDir + "MAT_VFX_Spark.mat", "TEX_VFX_Spark.png", new Color(0.68f, 0.96f, 1.0f, 1.0f), true);
             p.VfxToxicPuff = MakeParticleMat(MatShowDir + "MAT_VFX_ToxicPuff.mat", "TEX_VFX_SoftPuff.png", new Color(0.40f, 0.94f, 0.34f, 0.88f), false);
             p.VfxFireSmoke = MakeParticleMat(MatShowDir + "MAT_VFX_FireSmoke.mat", "TEX_VFX_SoftPuff.png", new Color(1.0f, 0.48f, 0.14f, 0.88f), false);
+            p.VfxDustMote = MakeParticleMat(MatShowDir + "MAT_VFX_DustMote.mat", "TEX_VFX_DustMote.png", new Color(1.0f, 0.95f, 0.82f, 0.72f), true);
+            p.VfxCrimsonMist = MakeParticleMat(MatShowDir + "MAT_VFX_CrimsonMist.mat", "TEX_VFX_SoftPuff.png", new Color(0.92f, 0.14f, 0.22f, 0.82f), false);
 
-            // Dedicated Pip hamster material (Point filter preserved for crisp texture!)
+            // Soft radial contact shadow material (uses crisp Gaussian UI_CircleSoft.png — zero harsh black squares!).
+            Texture2D softDiscTex = AssetDatabase.LoadAssetAtPath<Texture2D>(UiDir + "UI_CircleSoft.png");
+            p.ContactShadow = MakeCustomMat(MatShowDir + "MAT_ContactShadow.mat", "Universal Render Pipeline/Unlit", softDiscTex, new Color(0.04f, 0.03f, 0.05f, 0.50f), 0.0f);
+            if (p.ContactShadow != null)
+            {
+                ConfigureTransparentUnlit(p.ContactShadow, false, 2990);
+                EditorUtility.SetDirty(p.ContactShadow);
+            }
+
+            // Dedicated Pip hamster material (Bilinear filter preserved for smooth high-poly fur & eye catchlights!)
             Texture2D pipTex = AssetDatabase.LoadAssetAtPath<Texture2D>(PipTexPath);
             if (pipTex != null)
             {
-                pipTex.filterMode = FilterMode.Point;
+                pipTex.filterMode = FilterMode.Bilinear;
             }
-            p.PipHamster = MakeCustomMat(MatShowDir + "MAT_Pip_Hamster.mat", "Universal Render Pipeline/Lit", pipTex, Color.white, 0.15f);
+            p.PipHamster = MakeCustomMat(MatShowDir + "MAT_Pip_Hamster.mat", "Universal Render Pipeline/Lit", pipTex, Color.white, 0.22f);
 
             // Alpha-clipped blood decal material for GoreVfxPool
             Texture2D bloodTex = AssetDatabase.LoadAssetAtPath<Texture2D>(TexDir + "TEX_Blood_Splat.png");
@@ -645,9 +764,26 @@ namespace HamsterEscape.Editor
                     if (pushSet.Contains(name))
                     {
                         Bounds b = GetBounds(vis);
-                        BoxCollider col = root.AddComponent<BoxCollider>();
-                        col.center = b.center;
-                        col.size = new Vector3(Mathf.Max(0.25f, b.size.x), Mathf.Max(0.25f, b.size.y), Mathf.Max(0.25f, b.size.z));
+                        if (name == "SM_Pushable_Glass_Marble")
+                        {
+                            SphereCollider sc = root.AddComponent<SphereCollider>();
+                            sc.center = b.center;
+                            sc.radius = Mathf.Max(0.14f, Mathf.Max(b.extents.x, Mathf.Max(b.extents.y, b.extents.z)));
+                        }
+                        else if (name == "SM_Pushable_Cork" || name == "SM_Pushable_Jam_Jar_Lid" || name == "SM_Pushable_Soda_Cap")
+                        {
+                            CapsuleCollider cc = root.AddComponent<CapsuleCollider>();
+                            cc.direction = 1;
+                            cc.center = b.center;
+                            cc.radius = Mathf.Max(0.14f, Mathf.Max(b.extents.x, b.extents.z));
+                            cc.height = Mathf.Max(b.size.y, cc.radius * 2f);
+                        }
+                        else
+                        {
+                            BoxCollider col = root.AddComponent<BoxCollider>();
+                            col.center = b.center;
+                            col.size = new Vector3(Mathf.Max(0.25f, b.size.x), Mathf.Max(0.25f, b.size.y), Mathf.Max(0.25f, b.size.z));
+                        }
                         root.AddComponent<PushableProp>().Configure(name.Replace("SM_Pushable_", ""));
                     }
 
@@ -683,8 +819,24 @@ namespace HamsterEscape.Editor
                 pip.transform.localScale = Vector3.one * 0.95f;
             }
 
+            // Grounded soft radial contact shadow disc directly beneath Pip (never clips or floats!).
+            MakeContactShadow(root.transform, "PlayerContactShadow", new Vector3(0f, 0.015f, 0f), 0.78f, pal.ContactShadow);
+
+            // Player tactile VFX emitters (playOnAwake=false; driven by SqueakPlayer runtime hooks).
+            ParticleSystem footPs = MakeBurstParticles(root.transform, "FootstepDust", new Vector3(0f, 0.04f, -0.06f), new Color(0.84f, 0.78f, 0.70f, 0.65f), 0.85f, 0.22f, 0.42f, 0.14f, 20, pal.VfxSoftPuff, Quaternion.Euler(-90f, 0f, 0f), 0.4f).GetComponent<ParticleSystem>();
+            ParticleSystem landPs = MakeBurstParticles(root.transform, "LandingDust", new Vector3(0f, 0.04f, 0f), new Color(0.88f, 0.82f, 0.74f, 0.75f), 1.45f, 0.28f, 0.48f, 0.20f, 24, pal.VfxSoftPuff, Quaternion.Euler(-90f, 0f, 0f), 0.05f, true).GetComponent<ParticleSystem>();
+            ParticleSystem crumbPs = MakeBurstParticles(root.transform, "ChewCrumbs", new Vector3(0f, 0.26f, 0.34f), new Color(0.76f, 0.56f, 0.32f, 0.92f), 1.75f, 0.10f, 0.46f, 0.10f, 24, pal.VfxSoftPuff, Quaternion.identity, 1.3f).GetComponent<ParticleSystem>();
+            AudioSource footSrc = root.AddComponent<AudioSource>();
+            footSrc.playOnAwake = false;
+            footSrc.spatialBlend = 0.6f;
+
             SqueakPlayer sp = root.AddComponent<SqueakPlayer>();
             sp.Configure(null, visPivot.transform);
+            sp.ConfigureVfx(
+                footPs, landPs, crumbPs, footSrc,
+                Clip("sfx_footstep_patter.wav"),
+                Clip("sfx_jump_boing.wav"),
+                Clip("sfx_land_soft.wav"));
 
             string path = PrefabPlayerDir + "PF_Kittu_Player.prefab";
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
@@ -785,25 +937,22 @@ namespace HamsterEscape.Editor
         {
             var map = new Dictionary<string, GameObject>();
 
-            // 1. Giant Hand
+            // 1. Giant Hand (soft radial WarningShadow + radial slam dust shockwave!)
             {
                 var r = new GameObject("PF_Hazard_GiantHand");
                 InstantiateModel(GenDir + "SM_Giant_Hand_Hero.fbx", r.transform, null);
-                var shadow = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-                shadow.name = "WarningShadow";
-                shadow.transform.SetParent(r.transform, false);
-                shadow.transform.localPosition = new Vector3(0f, -4.5f, 0f);
-                shadow.transform.localScale = new Vector3(2.2f, 0.02f, 2.2f);
-                Object.DestroyImmediate(shadow.GetComponent<Collider>());
-                shadow.GetComponent<Renderer>().sharedMaterial = pal.WarningShadow;
+                MakeContactShadow(r.transform, "WarningShadow", new Vector3(0f, -4.5f, 0f), 2.5f, pal.ContactShadow);
+                MakeBurstParticles(r.transform, "SlamShockwaveDust", new Vector3(0f, -4.46f, 0f), new Color(0.88f, 0.82f, 0.74f, 0.80f), 3.4f, 0.48f, 0.65f, 0.55f, 28, pal.VfxSoftPuff, Quaternion.Euler(-90f, 0f, 0f), 0.1f, true);
                 r.AddComponent<HandFlattenHazardBridge>();
                 map["GiantHand"] = SavePrefab(r, PrefabHazardDir + "PF_Hazard_GiantHand.prefab");
             }
 
-            // 2. Blender
+            // 2. Blender (crimson smoothie mist swirl + soft contact shadow!)
             {
                 var r = new GameObject("PF_Hazard_Blender");
                 InstantiateModel(PolyDir + "PP_KitchenBlender.fbx", r.transform, null);
+                MakeContactShadow(r.transform, "ContactShadow", new Vector3(0f, 0.014f, 0f), 1.65f, pal.ContactShadow);
+                MakeSoftParticles(r.transform, "SmoothieMist", new Vector3(0f, 0.92f, 0f), new Color(0.95f, 0.14f, 0.24f, 0.70f), 1.15f, 10f, 0.36f, 0.75f, 0.32f, pal.VfxCrimsonMist, Quaternion.Euler(-90f, 0f, 0f), 24);
                 var bladePivot = new GameObject("BladeSpinPivot");
                 bladePivot.transform.SetParent(r.transform, false);
                 bladePivot.transform.localPosition = new Vector3(0f, 0.65f, 0f);
@@ -819,10 +968,12 @@ namespace HamsterEscape.Editor
                 ring.transform.localScale = new Vector3(1.5f, 0.02f, 1.5f);
                 Object.DestroyImmediate(ring.GetComponent<Collider>());
                 ring.GetComponent<Renderer>().sharedMaterial = pal.HeatRed;
-                var col = r.AddComponent<BoxCollider>();
+                CapsuleCollider col = r.AddComponent<CapsuleCollider>();
                 col.isTrigger = true;
-                col.center = new Vector3(0f, 0.6f, 0f);
-                col.size = new Vector3(1.2f, 1.2f, 1.2f);
+                col.direction = 1;
+                col.center = new Vector3(0f, 0.62f, 0f);
+                col.radius = 0.62f;
+                col.height = 1.24f;
                 r.AddComponent<BlenderTrap>().ConfigureVisual(bladePivot.transform, ring);
                 map["Blender"] = SavePrefab(r, PrefabHazardDir + "PF_Hazard_Blender.prefab");
             }
@@ -833,37 +984,44 @@ namespace HamsterEscape.Editor
                 var pivot = new GameObject("FanPivot");
                 pivot.transform.SetParent(r.transform, false);
                 InstantiateModel(PolyDir + "PP_CeilingFan.fbx", pivot.transform, null);
-                var col = r.AddComponent<BoxCollider>();
+                CapsuleCollider col = r.AddComponent<CapsuleCollider>();
                 col.isTrigger = true;
+                col.direction = 1;
                 col.center = new Vector3(0f, 0.25f, 0f);
-                col.size = new Vector3(2.5f, 0.9f, 2.5f);
+                col.radius = 1.28f;
+                col.height = 0.9f;
                 r.AddComponent<CeilingFanHazard>().Configure(pivot.transform, 320f, Clip("sfx_wheel_spin.wav"));
                 map["CeilingFan"] = SavePrefab(r, PrefabHazardDir + "PF_Hazard_CeilingFan.prefab");
             }
 
-            // 4. Roomba Bot
+            // 4. Roomba Bot (contact shadow + subtle rear wheel dust trail!)
             {
                 var r = new GameObject("PF_Hazard_RoombaBot");
                 var mover = new GameObject("PatrolBody");
                 mover.transform.SetParent(r.transform, false);
                 InstantiateModel(GenDir + "SM_Roomba_Bot.fbx", mover.transform, null);
-                var col = mover.AddComponent<BoxCollider>();
+                MakeContactShadow(mover.transform, "ContactShadow", new Vector3(0f, 0.014f, 0f), 1.62f, pal.ContactShadow);
+                ParticleSystem exhaustPs = MakeSoftParticles(mover.transform, "WheelDustTrail", new Vector3(0f, 0.07f, -0.58f), new Color(0.82f, 0.78f, 0.72f, 0.45f), 0.55f, 8f, 0.24f, 0.55f, 0.26f, pal.VfxSoftPuff, Quaternion.Euler(0f, 180f, 0f), 18).GetComponent<ParticleSystem>();
+                CapsuleCollider col = mover.AddComponent<CapsuleCollider>();
                 col.isTrigger = true;
+                col.direction = 1;
                 col.center = new Vector3(0f, 0.24f, 0f);
-                col.size = new Vector3(1.38f, 0.56f, 1.38f);
-                mover.AddComponent<RoombaHazard>().Configure(2.0f, 4.5f, Clip("sfx_roomba_bonk.wav"));
+                col.radius = 0.72f;
+                col.height = 0.56f;
+                mover.AddComponent<RoombaHazard>().Configure(2.0f, 4.5f, Clip("sfx_roomba_bonk.wav"), exhaustPs);
                 map["RoombaBot"] = SavePrefab(r, PrefabHazardDir + "PF_Hazard_RoombaBot.prefab");
             }
 
-            // 5. Spark Wire (soft additive spark cross-quad + particles + shadowless point light!)
+            // 5. Spark Wire (soft additive spark cross-quad + crisp arc particles + shadowless point light!)
             {
                 var r = new GameObject("PF_Hazard_SparkWire");
                 InstantiateModel(GenDir + "SM_Exposed_Wire_Spark.fbx", r.transform, null);
+                MakeContactShadow(r.transform, "ContactShadow", new Vector3(0f, 0.014f, 0f), 1.35f, pal.ContactShadow);
                 var sparkRoot = new GameObject("SparkFlash");
                 sparkRoot.transform.SetParent(r.transform, false);
                 sparkRoot.transform.localPosition = new Vector3(0f, 0.24f, 0f);
                 MakeCrossQuad(sparkRoot.transform, "Glow", 0.52f, pal.VfxSpark);
-                MakeSoftParticles(r.transform, "SparkParticles", new Vector3(0f, 0.22f, 0f), new Color(0.65f, 0.96f, 1.0f, 1.0f), 1.6f, 14f, 0.24f, 0.42f, 0.24f, pal.VfxSpark, Quaternion.Euler(-90f, 0f, 0f));
+                MakeSoftParticles(r.transform, "SparkParticles", new Vector3(0f, 0.22f, 0f), new Color(0.72f, 0.96f, 1.0f, 1.0f), 2.1f, 16f, 0.22f, 0.36f, 0.20f, pal.VfxSpark, Quaternion.Euler(-90f, 0f, 0f), 22);
 
                 Light l = MakePointLight(r.transform, "SparkLight", new Vector3(0f, 0.35f, 0f), new Color(0.35f, 0.92f, 1.0f), 4.0f, 2.0f);
                 r.AddComponent<HazardMotionDriver>().Configure(HazardMotionDriver.MotionKind.SparkPulse, 0f, 0f, 2.6f, sparkRoot, l);
@@ -875,30 +1033,34 @@ namespace HamsterEscape.Editor
                 map["SparkWire"] = SavePrefab(r, PrefabHazardDir + "PF_Hazard_SparkWire.prefab");
             }
 
-            // 6. Mouse Trap (upgraded oak + copper springs + hinged SnapBar slamming +165 deg)
+            // 6. Mouse Trap (upgraded oak + copper springs + hinged SnapBar slamming +165 deg + splinter/spark burst!)
             {
                 var r = new GameObject("PF_Hazard_MouseTrap");
                 GameObject trapMesh = InstantiateModel(GenDir + "SM_MouseTrap_Snap.fbx", r.transform, null);
+                MakeContactShadow(r.transform, "ContactShadow", new Vector3(0f, 0.014f, 0f), 2.35f, pal.ContactShadow);
+                ParticleSystem snapPs = MakeBurstParticles(r.transform, "SnapSplinterBurst", new Vector3(0f, 0.28f, 0.22f), new Color(0.95f, 0.78f, 0.42f, 0.92f), 2.8f, 0.16f, 0.42f, 0.28f, 22, pal.VfxSpark, Quaternion.Euler(-90f, 0f, 0f), 0.9f).GetComponent<ParticleSystem>();
                 Transform snapBar = trapMesh != null ? FindChildByName(trapMesh.transform, "MouseTrap_SnapBar") : null;
                 var col = r.AddComponent<BoxCollider>();
                 col.isTrigger = true;
                 col.center = new Vector3(0f, 0.35f, 0.1f);
                 col.size = new Vector3(1.75f, 0.75f, 2.35f);
-                r.AddComponent<MouseTrapHazard>().Configure(snapBar, Clip("sfx_book_slam.wav"), 165f);
+                r.AddComponent<MouseTrapHazard>().Configure(snapBar, Clip("sfx_mouse_snap.wav"), 165f, snapPs);
                 map["MouseTrap"] = SavePrefab(r, PrefabHazardDir + "PF_Hazard_MouseTrap.prefab");
             }
 
-            // 7. Hair Dryer Vent (AirVentRed translucent column + soft fire smoke + wind ribbons!)
+            // 7. Hair Dryer Vent (AirVentRed translucent column + embers + fire smoke + wind ribbons!)
             {
                 var r = new GameObject("PF_Hazard_HairDryerVent");
                 InstantiateModel(GenDir + "SM_Hair_Dryer_Vent.fbx", r.transform, null);
+                MakeContactShadow(r.transform, "ContactShadow", new Vector3(0f, 0.014f, 0f), 1.95f, pal.ContactShadow);
                 Light l = MakePointLight(r.transform, "HeatLight", new Vector3(0f, 0.55f, 0f), new Color(1.0f, 0.30f, 0.12f), 4.8f, 8.0f);
 
                 var blastGroup = new GameObject("HeatBlastVisual");
                 blastGroup.transform.SetParent(r.transform, false);
                 MakeMeshVisual(blastGroup.transform, "HeatStreamColumn", meshes.AirVentColumn, pal.AirVentRed, new Vector3(0f, 0.30f, 0f), Vector3.one);
-                MakeSoftParticles(blastGroup.transform, "HeatEmbers", new Vector3(0f, 0.32f, 0f), new Color(1f, 0.42f, 0.12f, 0.85f), 2.8f, 22f, 0.42f, 0.88f, 0.50f, pal.VfxFireSmoke, Quaternion.Euler(-90f, 0f, 0f));
-                MakeSoftParticles(blastGroup.transform, "HeatWindRibbons", new Vector3(0f, 0.38f, 0f), new Color(1f, 0.78f, 0.36f, 0.65f), 3.4f, 12f, 0.45f, 0.72f, 0.48f, pal.VfxWindRibbon, Quaternion.Euler(-90f, 0f, 0f));
+                MakeSoftParticles(blastGroup.transform, "HeatEmbers", new Vector3(0f, 0.32f, 0f), new Color(1f, 0.42f, 0.12f, 0.78f), 2.8f, 16f, 0.42f, 0.85f, 0.46f, pal.VfxFireSmoke, Quaternion.Euler(-90f, 0f, 0f), 24);
+                MakeSoftParticles(blastGroup.transform, "HeatSparkEmbers", new Vector3(0f, 0.30f, 0f), new Color(1f, 0.86f, 0.32f, 1.0f), 3.6f, 18f, 0.14f, 0.68f, 0.42f, pal.VfxSpark, Quaternion.Euler(-90f, 0f, 0f), 20);
+                MakeSoftParticles(blastGroup.transform, "HeatWindRibbons", new Vector3(0f, 0.38f, 0f), new Color(1f, 0.78f, 0.36f, 0.58f), 3.4f, 10f, 0.45f, 0.72f, 0.46f, pal.VfxWindRibbon, Quaternion.Euler(-90f, 0f, 0f), 18);
 
                 var col = r.AddComponent<BoxCollider>();
                 col.isTrigger = true;
@@ -925,9 +1087,9 @@ namespace HamsterEscape.Editor
             AudioClip staticClip = Clip("sfx_tv_scare.wav");
             AudioClip bookClip = Clip("sfx_book_slam.wav");
             AudioClip dripClip = Clip("sfx_water_drip.wav");
-            AudioClip zapClip = Clip("sfx_electric_zap.wav");
+            AudioClip plugClickClip = Clip("sfx_plug_click.wav");
 
-            // 1. Chew Wall (3-stage with transparent Fresnel MeshHighlightFX!)
+            // 1. Chew Wall (3-stage with transparent Fresnel MeshHighlightFX + crumb burst!)
             {
                 var r = new GameObject("PF_Puzzle_ChewWall");
                 GameObject s100 = InstantiateModel(GenDir + "SM_Cardboard_Wall_Dry.fbx", r.transform, pal.CardboardDry);
@@ -936,13 +1098,14 @@ namespace HamsterEscape.Editor
                 if (s50 != null) s50.SetActive(false);
                 if (s0 != null) s0.SetActive(false);
                 MeshHighlightFX hiFx = AttachMeshHighlight(s100, pal.MeshHighlight, new Color(1.0f, 0.76f, 0.18f, 1.0f));
+                ParticleSystem crumbPs = MakeBurstParticles(r.transform, "ChewCrumbBurst", new Vector3(0f, 0.65f, 0f), new Color(0.76f, 0.56f, 0.32f, 0.92f), 2.1f, 0.14f, 0.52f, 0.45f, 24, pal.VfxSoftPuff, Quaternion.Euler(-90f, 0f, 0f), 1.4f).GetComponent<ParticleSystem>();
                 BoxCollider col = r.AddComponent<BoxCollider>();
                 col.center = new Vector3(0f, 0.9f, 0f);
                 col.size = new Vector3(2.0f, 1.8f, 0.25f);
                 AudioSource aud = r.AddComponent<AudioSource>();
                 aud.spatialBlend = 1f;
                 r.AddComponent<CardboardChewSystem>().Configure(
-                    CardboardChewSystem.WallKind.DryChewable, s100, s50, s0, col, null, aud, chewClip, ripClip, thudClip, hiFx);
+                    CardboardChewSystem.WallKind.DryChewable, s100, s50, s0, col, null, aud, chewClip, ripClip, thudClip, hiFx, crumbPs);
                 map["ChewWall"] = SavePrefab(r, PrefabPuzzleDir + "PF_Puzzle_ChewWall.prefab");
             }
 
@@ -970,9 +1133,13 @@ namespace HamsterEscape.Editor
                 // Falling water droplet stream positioned over danger puddle; BottleDiversionPuzzle lerps it to basinDripTarget!
                 GameObject dripGo = MakeSoftParticles(
                     r.transform, "WaterDripStream", new Vector3(-0.95f, 1.05f, 0.3f),
-                    new Color(0.32f, 0.80f, 1.0f, 0.92f), 2.7f, 18f, 0.16f, 0.55f, 0.06f,
-                    pal.VfxDroplet, Quaternion.Euler(90f, 0f, 0f));
+                    new Color(0.32f, 0.80f, 1.0f, 0.92f), 2.7f, 16f, 0.16f, 0.52f, 0.06f,
+                    pal.VfxDroplet, Quaternion.Euler(90f, 0f, 0f), 22);
                 ParticleSystem dripPs = dripGo.GetComponent<ParticleSystem>();
+                MakeSoftParticles(
+                    dripGo.transform, "SplashRipples", new Vector3(0f, 0f, 0.96f),
+                    new Color(0.68f, 0.92f, 1.0f, 0.72f), 0.72f, 10f, 0.12f, 0.30f, 0.14f,
+                    pal.VfxDroplet, Quaternion.Euler(180f, 0f, 0f), 16);
 
                 // Translucent rippling puddle disc with tall lethal trigger collider.
                 GameObject puddle = MakeMeshVisual(r.transform, "WetDecoyPool", meshes.WaterDisc, pal.WaterRipple, new Vector3(-0.95f, 0.03f, 0.3f), new Vector3(1.05f, 1f, 1.05f));
@@ -998,8 +1165,9 @@ namespace HamsterEscape.Editor
 
                 BottleDiversionPuzzle bdp = r.AddComponent<BottleDiversionPuzzle>();
                 bdp.Configure(pivot.transform, puddle.transform, dripClip, leakyTrap, dripPs, basinDripTarget.transform, puddleRend);
+                ParticleSystem twCrumbs = MakeBurstParticles(twine.transform, "TwineCrumbBurst", new Vector3(0f, 0.45f, 0f), new Color(0.88f, 0.72f, 0.36f, 0.90f), 1.8f, 0.11f, 0.45f, 0.22f, 18, pal.VfxSoftPuff, Quaternion.Euler(-90f, 0f, 0f), 1.2f).GetComponent<ParticleSystem>();
                 ChewableProp cp = twine.AddComponent<ChewableProp>();
-                cp.Configure("CHEW TWINE -> DIVERT BOTTLE", twVis, twVis, twDone, twCol, null, false, true, false, chewClip, ripClip, thudClip, true, 1.1f, twHiFx);
+                cp.Configure("CHEW TWINE -> DIVERT BOTTLE", twVis, twVis, twDone, twCol, null, false, true, false, chewClip, ripClip, thudClip, true, 1.1f, twHiFx, twCrumbs);
                 UnityEventTools.AddVoidPersistentListener(cp.OnChewedThrough, bdp.DivertToBasin);
                 map["BottleDiversion"] = SavePrefab(r, PrefabPuzzleDir + "PF_Puzzle_BottleDiversion.prefab");
             }
@@ -1038,9 +1206,10 @@ namespace HamsterEscape.Editor
                 var landing = new GameObject("SafeLanding");
                 landing.transform.SetParent(r.transform, false);
                 landing.transform.localPosition = new Vector3(0f, 0.24f, 3.1f);
+                ParticleSystem landDustPs = MakeBurstParticles(landing.transform, "WheelLandDust", Vector3.zero, new Color(0.88f, 0.84f, 0.76f, 0.80f), 1.9f, 0.30f, 0.50f, 0.30f, 22, pal.VfxSoftPuff, Quaternion.Euler(-90f, 0f, 0f), 0.1f, true).GetComponent<ParticleSystem>();
 
                 WheelLauncherPuzzle wlp = r.AddComponent<WheelLauncherPuzzle>();
-                wlp.Configure(false, drum.transform, pivot.transform, landing.transform, null, null, null, null, null, wheelClip, 2.0f);
+                wlp.Configure(false, drum.transform, pivot.transform, landing.transform, null, null, null, null, null, wheelClip, 2.0f, landDustPs, wheelClip);
                 map["WheelLauncher"] = SavePrefab(r, PrefabPuzzleDir + "PF_Puzzle_WheelLauncher.prefab");
             }
 
@@ -1088,10 +1257,11 @@ namespace HamsterEscape.Editor
                 lr.sharedMaterial = pal.CordOff;
                 lr.useWorldSpace = true;
 
+                ParticleSystem plugSparks = MakeBurstParticles(outlet.transform, "PlugSparkBurst", new Vector3(0f, 0.62f, -0.34f), new Color(0.68f, 0.96f, 1.0f, 1.0f), 2.4f, 0.16f, 0.38f, 0.18f, 20, pal.VfxSpark, Quaternion.Euler(-90f, 0f, 0f), 0.6f).GetComponent<ParticleSystem>();
                 r.AddComponent<MouthCarryProp>().Configure(
                     plug.transform, anchor.transform, sockPt.transform, lr,
                     ledBulb.GetComponent<Renderer>(), pal.SocketSolved, pal.CordOn, gate,
-                    null, thudClip, zapClip, new Vector3(0f, 0.15f, -0.52f), Vector3.zero, 2.3f, plugHiFx);
+                    null, thudClip, plugClickClip, new Vector3(0f, 0.15f, -0.52f), Vector3.zero, 2.3f, plugHiFx, plugSparks);
                 map["PlugInCord"] = SavePrefab(r, PrefabPuzzleDir + "PF_Puzzle_PlugInCord.prefab");
             }
 
@@ -1108,14 +1278,18 @@ namespace HamsterEscape.Editor
                 // Subtle thin lane floor indicator (no thick opaque brick!).
                 MakeBox(r.transform, "SuctionLaneMat", new Vector3(0.25f, 0.012f, 0.4f), new Vector3(2.2f, 0.02f, 1.4f), pal.FloorAlt, false);
 
-                // Translucent vortex cone extending from nozzle mouth (-0.72, 0.36, 0.4) to (+1.28, 0.36, 0.4).
-                GameObject cone = MakeMeshVisual(r.transform, "SuctionVisual", meshes.VacuumCone, pal.VacuumVortex, new Vector3(-0.72f, 0.36f, 0.4f), Vector3.one);
+                // Translucent vortex cone extending from exact NozzleMouthCenter (-0.69, 0.22, 0.4) to (+1.31, 0.22, 0.4).
+                GameObject cone = MakeMeshVisual(r.transform, "SuctionVisual", meshes.VacuumCone, pal.VacuumVortex, new Vector3(-0.69f, 0.24f, 0.4f), Vector3.one);
 
-                // Inward wind-ribbon particles blowing -X straight into nozzle mouth!
+                // Inward wind-ribbon + soft lint puff particles blowing -X straight into NozzleMouthCenter (y=0.22)!
                 GameObject suctionPsGo = MakeSoftParticles(
-                    r.transform, "SuctionVortex", new Vector3(1.25f, 0.42f, 0.4f),
-                    new Color(0.92f, 0.98f, 1.0f, 0.80f), 2.5f, 20f, 0.34f, 0.78f, 0.56f,
-                    pal.VfxWindRibbon, Quaternion.Euler(0f, -90f, 0f));
+                    r.transform, "SuctionVortex", new Vector3(1.25f, 0.26f, 0.4f),
+                    new Color(0.92f, 0.98f, 1.0f, 0.78f), 2.5f, 16f, 0.34f, 0.78f, 0.54f,
+                    pal.VfxWindRibbon, Quaternion.Euler(0f, -90f, 0f), 24);
+                MakeSoftParticles(
+                    suctionPsGo.transform, "SuctionDustPuffs", Vector3.zero,
+                    new Color(0.86f, 0.88f, 0.92f, 0.56f), 2.2f, 10f, 0.24f, 0.72f, 0.52f,
+                    pal.VfxSoftPuff, Quaternion.identity, 20);
 
                 Light l = MakePointLight(r.transform, "VacStatusLight", new Vector3(-1.5f, 1.6f, 0.4f), new Color(0.24f, 0.82f, 1.0f), 5.5f, 6.0f);
                 AudioSource aud = r.AddComponent<AudioSource>();
@@ -1181,7 +1355,8 @@ namespace HamsterEscape.Editor
                 BoxCollider pCol = pad.AddComponent<BoxCollider>();
                 pCol.center = new Vector3(0f, 0.21f, 0f);
                 pCol.size = new Vector3(0.95f, 0.42f, 0.95f);
-                pad.AddComponent<SqueakPushable>().Configure(new[] { gt }, null, thudClip);
+                ParticleSystem spongeDust = MakeBurstParticles(pad.transform, "PushDustTrail", new Vector3(0f, 0.04f, 0f), new Color(0.86f, 0.80f, 0.72f, 0.62f), 0.75f, 0.20f, 0.40f, 0.35f, 16, pal.VfxSoftPuff, Quaternion.Euler(-90f, 0f, 0f), 0.2f).GetComponent<ParticleSystem>();
+                pad.AddComponent<SqueakPushable>().Configure(new[] { gt }, null, thudClip, spongeDust, null);
                 map["GlueBridge"] = SavePrefab(r, PrefabPuzzleDir + "PF_Puzzle_GlueBridge.prefab");
             }
 
@@ -1205,12 +1380,16 @@ namespace HamsterEscape.Editor
 
                 GameObject heatPsGo = MakeSoftParticles(
                     r.transform, "HeatUpdraftParticles", new Vector3(0.6f, 0.32f, 0f),
-                    new Color(1f, 0.38f, 0.10f, 0.88f), 3.0f, 24f, 0.42f, 0.95f, 0.50f,
-                    pal.VfxFireSmoke, Quaternion.Euler(-90f, 0f, 0f));
+                    new Color(1f, 0.38f, 0.10f, 0.80f), 3.0f, 18f, 0.42f, 0.90f, 0.46f,
+                    pal.VfxFireSmoke, Quaternion.Euler(-90f, 0f, 0f), 24);
+                MakeSoftParticles(
+                    heatPsGo.transform, "HeatSparkEmbers", new Vector3(0f, 0f, 0f),
+                    new Color(1f, 0.86f, 0.34f, 1.0f), 3.5f, 14f, 0.13f, 0.65f, 0.40f,
+                    pal.VfxSpark, Quaternion.identity, 18);
                 MakeSoftParticles(
                     r.transform, "HeatWindRibbons", new Vector3(0.6f, 0.36f, 0f),
-                    new Color(1f, 0.80f, 0.38f, 0.62f), 3.2f, 12f, 0.42f, 0.72f, 0.48f,
-                    pal.VfxWindRibbon, Quaternion.Euler(-90f, 0f, 0f));
+                    new Color(1f, 0.80f, 0.38f, 0.58f), 3.2f, 10f, 0.42f, 0.72f, 0.46f,
+                    pal.VfxWindRibbon, Quaternion.Euler(-90f, 0f, 0f), 18);
 
                 // Exact gap between Switch CableGland (-1.45 + 0.56 = -0.89) and Vent CableCollar (0.6 - 1.04 = -0.44).
                 GameObject cable = MakeBox(r.transform, "SwitchCable", new Vector3(-0.665f, 0.16f, 0f), new Vector3(0.56f, 0.10f, 0.14f), pal.HeatRed, false);
@@ -1239,8 +1418,9 @@ namespace HamsterEscape.Editor
                 BoxCollider pinCol = pin.AddComponent<BoxCollider>();
                 pinCol.center = new Vector3(0f, 0.75f, 0f);
                 pinCol.size = new Vector3(1.0f, 1.6f, 0.9f);
+                ParticleSystem pinCrumbs = MakeBurstParticles(pin.transform, "SwitchCrumbBurst", new Vector3(0f, 0.75f, 0f), new Color(1.0f, 0.82f, 0.36f, 0.92f), 2.1f, 0.13f, 0.44f, 0.26f, 18, pal.VfxSpark, Quaternion.Euler(-90f, 0f, 0f), 1.0f).GetComponent<ParticleSystem>();
                 ChewableProp cp = pin.AddComponent<ChewableProp>();
-                cp.Configure("CHEW SWITCH -> COOL VENT", pinVis, pinVis, pinDone, pinCol, null, false, true, false, chewClip, ripClip, thudClip, true, 1.1f, pinHiFx);
+                cp.Configure("CHEW SWITCH -> COOL VENT", pinVis, pinVis, pinDone, pinCol, null, false, true, false, chewClip, ripClip, thudClip, true, 1.1f, pinHiFx, pinCrumbs);
                 UnityEventTools.AddVoidPersistentListener(cp.OnChewedThrough, lift.SetSafeWarm);
                 map["HeatVentUpdraft"] = SavePrefab(r, PrefabPuzzleDir + "PF_Puzzle_HeatVentUpdraft.prefab");
             }
@@ -1317,8 +1497,9 @@ namespace HamsterEscape.Editor
                 BoxCollider sCol = strut.AddComponent<BoxCollider>();
                 sCol.center = new Vector3(0f, 0.56f, 0f);
                 sCol.size = new Vector3(1.15f, 1.15f, 0.65f);
+                ParticleSystem ropeCrumbs = MakeBurstParticles(strut.transform, "RopeCrumbBurst", new Vector3(0f, 0.56f, 0f), new Color(0.86f, 0.70f, 0.40f, 0.90f), 1.8f, 0.12f, 0.44f, 0.24f, 18, pal.VfxSoftPuff, Quaternion.Euler(-90f, 0f, 0f), 1.2f).GetComponent<ParticleSystem>();
                 ChewableProp cp = strut.AddComponent<ChewableProp>();
-                cp.Configure("CHEW ROPE -> DROP BOOK", s100, s50, s0, sCol, null, false, false, false, chewClip, ripClip, thudClip, true, 1.1f, sHiFx);
+                cp.Configure("CHEW ROPE -> DROP BOOK", s100, s50, s0, sCol, null, false, false, false, chewClip, ripClip, thudClip, true, 1.1f, sHiFx, ropeCrumbs);
                 UnityEventTools.AddVoidPersistentListener(cp.OnChewedThrough, htp.TriggerHinge);
                 map["BookBridge"] = SavePrefab(r, PrefabPuzzleDir + "PF_Puzzle_BookBridge.prefab");
             }
@@ -1348,6 +1529,7 @@ namespace HamsterEscape.Editor
         // ---------------------------------------------------------------------
         private static void BuildShowcaseScene(
             Palette pal,
+            UiSprites uiSprites,
             ProceduralMeshes meshes,
             GameObject playerPrefab,
             GameObject[] deathPrefabs,
@@ -1358,25 +1540,45 @@ namespace HamsterEscape.Editor
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             EditorSceneManager.SetActiveScene(scene);
 
+            // Trilight ambient + dusty atmospheric fog for grounded diorama realism (Little Nightmares / Grounded feel).
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = new Color(0.76f, 0.75f, 0.72f);
-            RenderSettings.fogDensity = 0.0045f;
-            RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.55f, 0.54f, 0.52f);
+            RenderSettings.fogColor = new Color(0.66f, 0.68f, 0.72f);
+            RenderSettings.fogDensity = 0.0042f;
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = new Color(0.60f, 0.70f, 0.86f);
+            RenderSettings.ambientEquatorColor = new Color(0.54f, 0.50f, 0.44f);
+            RenderSettings.ambientGroundColor = new Color(0.18f, 0.16f, 0.15f);
 
             var lightingRoot = new GameObject("Lighting");
             var sunGo = new GameObject("DirectionalSun");
             sunGo.transform.SetParent(lightingRoot.transform, false);
-            sunGo.transform.rotation = Quaternion.Euler(48f, -35f, 0f);
+            sunGo.transform.rotation = Quaternion.Euler(46f, -34f, 0f);
             Light sun = sunGo.AddComponent<Light>();
             sun.type = LightType.Directional;
-            sun.color = new Color(1.0f, 0.97f, 0.92f);
-            sun.intensity = 1.25f;
+            sun.color = new Color(1.0f, 0.93f, 0.80f);
+            sun.intensity = 1.35f;
             sun.shadows = LightShadows.Soft;
-            sun.shadowStrength = 0.6f;
+            sun.shadowStrength = 0.62f;
+
+            // Shadowless cool-rim secondary fill for crisp silhouette separation on curved high-poly models.
+            var rimGo = new GameObject("CoolRimFill");
+            rimGo.transform.SetParent(lightingRoot.transform, false);
+            rimGo.transform.rotation = Quaternion.Euler(28f, 146f, 0f);
+            Light rim = rimGo.AddComponent<Light>();
+            rim.type = LightType.Directional;
+            rim.color = new Color(0.62f, 0.76f, 0.98f);
+            rim.intensity = 0.28f;
+            rim.shadows = LightShadows.None;
 
             BuildPostFx(lightingRoot.transform);
+
+            // Ambient drifting sunlit dust motes across each showroom wing (capped maxParticles for mobile TBDR).
+            var atmos = new GameObject("Atmosphere_DustMotes");
+            MakeAmbientDustMotes(atmos.transform, "DustMotes_Wing1", new Vector3(4f, 2.4f, 0f), new Vector3(18f, 4.0f, 10f), pal.VfxDustMote, 36);
+            MakeAmbientDustMotes(atmos.transform, "DustMotes_Wing2", new Vector3(46f, 2.8f, 0f), new Vector3(54f, 4.4f, 16f), pal.VfxDustMote, 44);
+            MakeAmbientDustMotes(atmos.transform, "DustMotes_Wing3", new Vector3(27.5f, 3.0f, 22f), new Vector3(56f, 4.8f, 14f), pal.VfxDustMote, 44);
+            MakeAmbientDustMotes(atmos.transform, "DustMotes_Wing4", new Vector3(36f, 2.6f, -22f), new Vector3(68f, 4.2f, 18f), pal.VfxDustMote, 36);
 
             // Expanded seamless showcase floors sized cleanly for all 83 FBXs across 3 rows (28 x 3 = 84).
             var env = new GameObject("Showcase_Environment");
@@ -1394,10 +1596,18 @@ namespace HamsterEscape.Editor
             vfx.SetBonePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPropDir + "SM_Bone_Chunk.prefab"));
             vfx.SetSkullPrefab(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPropDir + "SM_Skull_Cartoon.prefab"));
             vfx.SetEffectMaterials(pal.VfxSoftPuff, pal.VfxToxicPuff, pal.VfxFireSmoke, pal.VfxSpark);
+            ParticleSystem poolBlood = MakeBurstParticles(sys.transform, "Pool_BloodMist", Vector3.zero, new Color(0.92f, 0.08f, 0.14f, 0.90f), 2.8f, 0.34f, 0.58f, 0.25f, 28, pal.VfxCrimsonMist, Quaternion.Euler(-90f, 0f, 0f), 1.2f).GetComponent<ParticleSystem>();
+            ParticleSystem poolDust = MakeBurstParticles(sys.transform, "Pool_DustShockwave", Vector3.zero, new Color(0.88f, 0.82f, 0.74f, 0.78f), 3.0f, 0.42f, 0.62f, 0.45f, 26, pal.VfxSoftPuff, Quaternion.Euler(-90f, 0f, 0f), 0.1f, true).GetComponent<ParticleSystem>();
+            ParticleSystem poolSmoke = MakeBurstParticles(sys.transform, "Pool_Smoke", Vector3.zero, new Color(0.55f, 0.52f, 0.50f, 0.72f), 1.8f, 0.44f, 0.85f, 0.28f, 24, pal.VfxSoftPuff, Quaternion.Euler(-90f, 0f, 0f), -0.15f).GetComponent<ParticleSystem>();
+            ParticleSystem poolSparks = MakeBurstParticles(sys.transform, "Pool_Sparks", Vector3.zero, new Color(0.70f, 0.96f, 1.0f, 1.0f), 3.4f, 0.18f, 0.42f, 0.18f, 26, pal.VfxSpark, Quaternion.Euler(-90f, 0f, 0f), 0.8f).GetComponent<ParticleSystem>();
+            vfx.ConfigureParticleSystems(poolBlood, poolDust, poolSmoke, poolSparks);
 
             DeathManager deathMgr = sys.AddComponent<DeathManager>();
             DeathRegistry deathReg = sys.AddComponent<DeathRegistry>();
             AudioSource sfxSrc = sys.AddComponent<AudioSource>();
+            AudioSource uiTapSrc = sys.AddComponent<AudioSource>();
+            uiTapSrc.playOnAwake = false;
+            uiTapSrc.spatialBlend = 0f;
 
             var camGo = new GameObject("MainCamera");
             camGo.tag = "MainCamera";
@@ -1406,7 +1616,7 @@ namespace HamsterEscape.Editor
             cam.nearClipPlane = 0.08f;
             cam.farClipPlane = 200f;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.76f, 0.75f, 0.72f);
+            cam.backgroundColor = new Color(0.66f, 0.68f, 0.72f);
             camGo.AddComponent<AudioListener>();
             camGo.AddComponent<UniversalAdditionalCameraData>();
             SqueakCameraRig camRig = camGo.AddComponent<SqueakCameraRig>();
@@ -1420,7 +1630,7 @@ namespace HamsterEscape.Editor
             esGo.AddComponent<EventSystem>();
             esGo.AddComponent<InputSystemUIInputModule>();
 
-            HudRefs hud = BuildHudPrefabAndInstance();
+            HudRefs hud = BuildHudPrefabAndInstance(uiSprites);
             camRig.Configure(player.transform, 90f, 3.0f);
             player.Configure(camRig, player.VisualRoot, hud.ChewUiRoot, hud.ChewFill, hud.ChewPrompt);
 
@@ -1505,6 +1715,8 @@ namespace HamsterEscape.Editor
                 DeathInfo d = DeathCatalog.All[i];
                 float x = i * 5.0f;
                 MakeBox(w3.transform, $"DeathPlinth_{d.Number:00}", new Vector3(x, 0.45f, 19.8f), new Vector3(1.5f, 0.9f, 1.5f), pal.Plinth, true);
+                MakeContactShadow(w3.transform, $"PlinthShadow_{d.Number:00}", new Vector3(x, 0.015f, 19.8f), 2.15f, pal.ContactShadow);
+                MakeContactShadow(w3.transform, $"PreviewShadow_{d.Number:00}", new Vector3(x, 0.912f, 19.8f), 0.90f, pal.ContactShadow);
 
                 // Hilarious water & void swirl surface discs on #2 and #4 plinths!
                 if (d.Id == DeathId.SoggyCollapse)
@@ -1563,7 +1775,9 @@ namespace HamsterEscape.Editor
                 if (h.key == "GiantHand" && hi.TryGetComponent(out HandFlattenHazardBridge hand))
                 {
                     Transform sh = hi.transform.Find("WarningShadow");
-                    hand.Configure(player, camRig, sh, Clip("sfx_hand_slam.wav"), 3.2f);
+                    Transform sdT = hi.transform.Find("SlamShockwaveDust");
+                    ParticleSystem slamPs = sdT != null ? sdT.GetComponent<ParticleSystem>() : null;
+                    hand.Configure(player, camRig, sh, Clip("sfx_hand_slam.wav"), 3.2f, slamPs);
                 }
                 MakeLabel(w3.transform, h.label, new Vector3(h.pos.x, 3.05f, 27.5f), 0.058f, new Color(1f, 0.9f, 0.65f), pal.SignCardBg);
             }
@@ -1578,19 +1792,22 @@ namespace HamsterEscape.Editor
                 ("TEX_Cardboard_Wet\n(+ Normal)", pal.CardboardWet),
                 ("TEX_Cardboard_Reinforced", pal.CardboardReinforced),
                 ("TEX_Kitchen_Tile", pal.KitchenTile),
+                ("TEX_Showroom_Floor\n(+ Normal)", pal.ShowroomFloorSwatch),
+                ("TEX_Wood_Oak\n(+ Normal)", pal.WoodOakSwatch),
+                ("TEX_Brushed_Metal\n(+ Normal)", pal.BrushedMetalSwatch),
                 ("TEX_TV_Static\n(Emissive)", pal.TvStatic),
                 ("TEX_Blood_Splat", pal.BloodSwatch),
                 ("TEX_Glue_Amber\n(+ Normal)", pal.GlueAmber),
                 ("TEX_Water_Ripple\n(+ Normal)", pal.WaterRippleSwatch),
                 ("TEX_XRay_Ribs", pal.XRayRibsSwatch),
-                ("TEX_Hamster_Pip\n(Point Filter)", pal.PipHamster)
+                ("TEX_Hamster_Pip\n(Bilinear Filter)", pal.PipHamster)
             };
-            float swatchStartX = 36f - ((swatches.Length - 1) * 4.4f) * 0.5f;
+            float swatchStartX = 36f - ((swatches.Length - 1) * 3.8f) * 0.5f;
             for (int i = 0; i < swatches.Length; i++)
             {
-                float sx = swatchStartX + i * 4.4f;
-                MakeBox(w4.transform, $"Swatch_{i}", new Vector3(sx, 1.15f, -15.2f), new Vector3(2.6f, 2.1f, 0.18f), swatches[i].mat, true);
-                MakeLabel(w4.transform, swatches[i].label, new Vector3(sx, 2.75f, -15.2f), 0.050f, Color.white, pal.SignCardBg);
+                float sx = swatchStartX + i * 3.8f;
+                MakeBox(w4.transform, $"Swatch_{i}", new Vector3(sx, 1.15f, -15.2f), new Vector3(2.4f, 2.0f, 0.18f), swatches[i].mat, true);
+                MakeLabel(w4.transform, swatches[i].label, new Vector3(sx, 2.75f, -15.2f), 0.044f, Color.white, pal.SignCardBg);
             }
 
             // 28 x 3 = 84 slots >= 83 kept FBXs, flush on top of each plinth (y=0.50).
@@ -1632,15 +1849,16 @@ namespace HamsterEscape.Editor
                 hud.WheelGaugeNeedle, hud.TouchControlsRoot, hud.TouchToggleBtn, hud.TouchToggleLabel,
                 player, hud.Joystick, hud.ChewBtn, hud.JumpBtn, hud.SneakBtn, hud.SprintBtn, hud.LaunchBtn,
                 hud.ModeHintLabel);
+            hud.Root.GetComponent<SqueakOutAndroidHud>().SetUiTapAudio(Clip("sfx_ui_tap.wav"), uiTapSrc);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
         }
 
         // ---------------------------------------------------------------------
-        // ANDROID + DESKTOP HUD PREFAB (SafeAreaFitter + TouchControlsView)
+        // ANDROID + ITCH.IO GLASSMORPHIC HUD PREFAB (Rounded 9-slice + Icons)
         // ---------------------------------------------------------------------
-        private static HudRefs BuildHudPrefabAndInstance()
+        private static HudRefs BuildHudPrefabAndInstance(UiSprites ui)
         {
             var r = new HudRefs();
             var canvasGo = new GameObject("PF_ShowcaseHUD");
@@ -1660,61 +1878,70 @@ namespace HamsterEscape.Editor
             GameObject safeRoot = MakeUiPanel(r.GameplayHud.transform, "SafeAreaRoot", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f));
             safeRoot.AddComponent<SafeAreaFitter>();
 
-            // Top-left minimal mode tag / dynamic touch-vs-desktop hint.
-            GameObject topLeft = MakeUiPanel(safeRoot.transform, "TopLeftTag", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -86f), new Vector2(780f, -20f), new Color(0.08f, 0.08f, 0.1f, 0.76f));
-            r.ModeHintLabel = MakeUiText(topLeft.transform, "ModeLabel", "WASD Move | Shift Sprint | Ctrl/C Sneak | Space Jump | J/E/Click Chew | P Pause | L Log", font, 16, TextAnchor.MiddleLeft, Color.white);
+            Color glassDark = new Color(0.06f, 0.08f, 0.13f, 0.72f);
+            Color glassDeep = new Color(0.05f, 0.06f, 0.10f, 0.88f);
+            Color glassBorder = new Color(0.76f, 0.88f, 1.0f, 0.24f);
+            Color glassCrimsonBorder = new Color(1.0f, 0.34f, 0.38f, 0.48f);
+
+            // Top-left minimal mode tag / dynamic touch-vs-desktop hint (rounded glass card).
+            GameObject topLeft = MakeGlassCard(safeRoot.transform, "TopLeftTag", ui, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -86f), new Vector2(780f, -20f), glassDark, glassBorder, false);
+            r.ModeHintLabel = MakeUiText(topLeft.transform, "ModeLabel", "WASD Move | Shift Sprint | Ctrl/C Sneak | Space Jump | J/E/Click Chew | P Pause | L Log", font, 16, TextAnchor.MiddleLeft, new Color(0.92f, 0.95f, 1.0f));
             r.ModeHintLabel.horizontalOverflow = HorizontalWrapMode.Wrap;
+            RectTransform mlRt = r.ModeHintLabel.rectTransform;
+            mlRt.offsetMin = new Vector2(18f, 2f);
+            mlRt.offsetMax = new Vector2(-18f, -2f);
 
-            // Top-right Heart + Death Log + Pause
-            GameObject topRight = MakeUiPanel(safeRoot.transform, "TopRightBar", new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-360f, -80f), new Vector2(-24f, -20f), new Color(0.08f, 0.08f, 0.1f, 0.76f));
-            r.HeartIcon = MakeUiPanel(topRight.transform, "FearHeart", new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(16f, -18f), new Vector2(52f, 18f), new Color(0.95f, 0.72f, 0.72f)).GetComponent<Image>();
-            r.DeathLogToggle = MakeUiButton(topRight.transform, "DeathLogBtn", "DEATHS (12)", font, 16, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(68f, -20f), new Vector2(210f, 20f), new Color(0.55f, 0.14f, 0.18f), out _);
-            r.PauseBtn = MakeUiButton(topRight.transform, "PauseBtn", "PAUSE", font, 16, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-114f, -20f), new Vector2(-12f, 20f), new Color(0.24f, 0.25f, 0.28f), out _);
+            // Top-right Heart + Death Log + Pause (rounded glass bar with crisp vector icons!).
+            GameObject topRight = MakeGlassCard(safeRoot.transform, "TopRightBar", ui, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-372f, -84f), new Vector2(-24f, -20f), glassDark, glassBorder, false);
+            GameObject heartGo = MakeUiSprite(topRight.transform, "FearHeart", ui.IconHeart, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(16f, -20f), new Vector2(56f, 20f), new Color(0.98f, 0.42f, 0.48f), false);
+            r.HeartIcon = heartGo.GetComponent<Image>();
+            r.DeathLogToggle = MakePillButton(topRight.transform, "DeathLogBtn", ui, "DEATHS (12)", font, 15, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(68f, -21f), new Vector2(226f, 21f), new Color(0.62f, 0.14f, 0.22f, 0.92f), out _);
+            r.PauseBtn = MakePillButton(topRight.transform, "PauseBtn", ui, "", font, 15, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-108f, -21f), new Vector2(-12f, 21f), new Color(0.22f, 0.27f, 0.36f, 0.92f), out _);
+            MakeUiSprite(r.PauseBtn.transform, "PauseIcon", ui.IconPause, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-12f, -12f), new Vector2(12f, 12f), new Color(0.95f, 0.97f, 1.0f), false);
 
-            // Warning / Fear Bar
-            r.WarningText = MakeUiText(MakeUiPanel(safeRoot.transform, "WarnBox", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(-260f, -76f), new Vector2(260f, -28f), new Color(0f, 0f, 0f, 0f)).transform, "WarnText", "", font, 24, TextAnchor.MiddleCenter, new Color(1f, 0.35f, 0.25f));
-            r.FearBarRoot = MakeUiPanel(safeRoot.transform, "FearBarRoot", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(-150f, -108f), new Vector2(150f, -84f), new Color(0.08f, 0.08f, 0.1f, 0.85f));
-            r.FearBarFill = MakeUiPanel(r.FearBarRoot.transform, "Fill", Vector2.zero, Vector2.one, new Vector2(4f, 4f), new Vector2(-4f, -4f), new Color(0.95f, 0.2f, 0.2f)).GetComponent<Image>();
+            // Warning / Fear Bar (rounded glass track + glowing crimson fill)
+            r.WarningText = MakeUiText(MakeUiPanel(safeRoot.transform, "WarnBox", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(-260f, -76f), new Vector2(260f, -28f), new Color(0f, 0f, 0f, 0f)).transform, "WarnText", "", font, 24, TextAnchor.MiddleCenter, new Color(1f, 0.38f, 0.30f));
+            r.FearBarRoot = MakeGlassCard(safeRoot.transform, "FearBarRoot", ui, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(-160f, -112f), new Vector2(160f, -84f), glassDeep, glassCrimsonBorder, false);
+            r.FearBarFill = MakeUiSprite(r.FearBarRoot.transform, "Fill", ui.PillButton, Vector2.zero, Vector2.one, new Vector2(5f, 5f), new Vector2(-5f, -5f), new Color(0.96f, 0.22f, 0.26f), false).GetComponent<Image>();
             r.FearBarFill.type = Image.Type.Filled;
             r.FearBarFill.fillMethod = Image.FillMethod.Horizontal;
             r.FearBarRoot.SetActive(false);
 
-            // Chew bar (bottom center)
-            r.ChewUiRoot = MakeUiPanel(safeRoot.transform, "ChewBarRoot", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-180f, 70f), new Vector2(180f, 122f), new Color(0.08f, 0.08f, 0.1f, 0.84f));
-            r.ChewFill = MakeUiPanel(r.ChewUiRoot.transform, "Fill", Vector2.zero, new Vector2(1f, 0.45f), new Vector2(6f, 6f), new Vector2(-6f, -2f), new Color(1f, 0.72f, 0.18f)).GetComponent<Image>();
+            // Chew bar (bottom center rounded glass card with glowing amber track!)
+            r.ChewUiRoot = MakeGlassCard(safeRoot.transform, "ChewBarRoot", ui, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-190f, 68f), new Vector2(190f, 126f), glassDeep, new Color(1.0f, 0.78f, 0.28f, 0.42f), false);
+            r.ChewFill = MakeUiSprite(r.ChewUiRoot.transform, "Fill", ui.PillButton, Vector2.zero, new Vector2(1f, 0.46f), new Vector2(10f, 7f), new Vector2(-10f, -2f), new Color(1f, 0.74f, 0.18f), false).GetComponent<Image>();
             r.ChewFill.type = Image.Type.Filled;
             r.ChewFill.fillMethod = Image.FillMethod.Horizontal;
-            r.ChewPrompt = MakeUiText(MakeUiPanel(r.ChewUiRoot.transform, "Lbl", new Vector2(0f, 0.45f), Vector2.one, Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f)).transform, "ChewLbl", "HOLD [J / E] TO CHEW", font, 16, TextAnchor.MiddleCenter, Color.white);
+            r.ChewPrompt = MakeUiText(MakeUiPanel(r.ChewUiRoot.transform, "Lbl", new Vector2(0f, 0.46f), Vector2.one, Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f)).transform, "ChewLbl", "HOLD [J / E] TO CHEW", font, 16, TextAnchor.MiddleCenter, new Color(1f, 0.96f, 0.85f));
             r.ChewUiRoot.SetActive(false);
 
-            // Wheel gauge
-            r.WheelGaugeRoot = MakeUiPanel(safeRoot.transform, "WheelGaugeRoot", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-210f, 134f), new Vector2(210f, 190f), new Color(0.08f, 0.08f, 0.1f, 0.86f));
-            r.WheelGaugeFill = MakeUiPanel(r.WheelGaugeRoot.transform, "Fill", Vector2.zero, new Vector2(1f, 0.48f), new Vector2(8f, 6f), new Vector2(-8f, -2f), new Color(0.3f, 0.88f, 0.36f)).GetComponent<Image>();
+            // Wheel gauge (distinct yellow / emerald green 0.45..0.78 / crimson red zone track above live fill + crisp needle!)
+            r.WheelGaugeRoot = MakeGlassCard(safeRoot.transform, "WheelGaugeRoot", ui, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-224f, 138f), new Vector2(224f, 208f), glassDeep, new Color(0.42f, 0.92f, 0.56f, 0.36f), false);
+            MakeUiSprite(r.WheelGaugeRoot.transform, "ZoneTrack", ui.WheelZones, new Vector2(0f, 0.34f), new Vector2(1f, 0.54f), new Vector2(12f, 0f), new Vector2(-12f, 0f), Color.white, false);
+            r.WheelGaugeFill = MakeUiSprite(r.WheelGaugeRoot.transform, "Fill", ui.PillButton, new Vector2(0f, 0.10f), new Vector2(1f, 0.31f), new Vector2(12f, 0f), new Vector2(-12f, 0f), new Color(0.3f, 0.88f, 0.36f, 0.95f), false).GetComponent<Image>();
             r.WheelGaugeFill.type = Image.Type.Filled;
             r.WheelGaugeFill.fillMethod = Image.FillMethod.Horizontal;
-            r.WheelGaugeNeedle = MakeUiPanel(r.WheelGaugeRoot.transform, "Needle", new Vector2(0.5f, 0f), new Vector2(0.5f, 0.55f), new Vector2(-3f, 2f), new Vector2(3f, 2f), Color.white).GetComponent<RectTransform>();
-            r.WheelPrompt = MakeUiText(MakeUiPanel(r.WheelGaugeRoot.transform, "Lbl", new Vector2(0f, 0.48f), Vector2.one, Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f)).transform, "WheelLbl", "WHEEL CHARGE", font, 16, TextAnchor.MiddleCenter, Color.white);
+            r.WheelGaugeNeedle = MakeUiSprite(r.WheelGaugeRoot.transform, "Needle", ui.PillButton, new Vector2(0.5f, 0.04f), new Vector2(0.5f, 0.60f), new Vector2(-4f, 0f), new Vector2(4f, 0f), Color.white, false).GetComponent<RectTransform>();
+            r.WheelPrompt = MakeUiText(MakeUiPanel(r.WheelGaugeRoot.transform, "Lbl", new Vector2(0f, 0.56f), Vector2.one, Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f)).transform, "WheelLbl", "WHEEL CHARGE  (GREEN = SAFE)", font, 15, TextAnchor.MiddleCenter, Color.white);
             r.WheelGaugeRoot.SetActive(false);
 
             // Android Touch Controls overlay (visibility owned by SqueakOutAndroidHud; preview-safe in Editor!)
             r.TouchControlsRoot = MakeUiPanel(safeRoot.transform, "TouchControlsRoot", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f));
             GameObject touchGroup = MakeUiPanel(r.TouchControlsRoot.transform, "TouchControlsGroup", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f));
 
-            // Bottom-left Virtual Joystick (230x230 ring + 96x96 handle).
-            GameObject joyBase = MakeUiPanel(touchGroup.transform, "VirtualJoystick", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(56f, 48f), new Vector2(286f, 278f), new Color(0.08f, 0.10f, 0.14f, 0.46f));
-            GameObject joyInner = MakeUiPanel(joyBase.transform, "Ring", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-92f, -92f), new Vector2(92f, 92f), new Color(1f, 1f, 1f, 0.14f));
-            joyInner.GetComponent<Image>().raycastTarget = false;
-            GameObject joyHandle = MakeUiPanel(joyBase.transform, "Handle", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-48f, -48f), new Vector2(48f, 48f), new Color(0.95f, 0.96f, 1.0f, 0.72f));
-            joyHandle.GetComponent<Image>().raycastTarget = false;
+            // Bottom-left Virtual Joystick (236x236 crisp double-ring + soft outer glow + 96x96 tactile knob).
+            GameObject joyBase = MakeUiSprite(touchGroup.transform, "VirtualJoystick", ui.RingJoystick, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(56f, 52f), new Vector2(292f, 288f), new Color(0.88f, 0.94f, 1.0f, 0.68f), true);
+            MakeUiSprite(joyBase.transform, "GlowHalo", ui.CircleSoft, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-132f, -132f), new Vector2(132f, 132f), new Color(0.45f, 0.72f, 1.0f, 0.14f), false);
+            GameObject joyHandle = MakeUiSprite(joyBase.transform, "Handle", ui.CircleButton, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-48f, -48f), new Vector2(48f, 48f), new Color(0.92f, 0.96f, 1.0f, 0.88f), false);
             r.Joystick = joyBase.AddComponent<VirtualJoystick>();
-            r.Joystick.Configure(joyHandle.GetComponent<RectTransform>(), 82f, 0.12f);
+            r.Joystick.Configure(joyHandle.GetComponent<RectTransform>(), 82f, 0.12f, joyBase.GetComponent<Image>());
 
-            // Bottom-right Touch Action Cluster (comfortable 104-128px hit targets!).
-            r.ChewBtn = MakeTouchButton(touchGroup.transform, "TouchBtn_CHEW", "CHEW", font, 20, new Vector2(1f, 0f), new Vector2(-178f, 52f), new Vector2(-50f, 180f), TouchActionButton.ActionKind.Chew, new Color(0.96f, 0.72f, 0.18f, 0.80f), new Color(0.76f, 0.52f, 0.08f, 0.96f));
-            r.JumpBtn = MakeTouchButton(touchGroup.transform, "TouchBtn_JUMP", "JUMP", font, 19, new Vector2(1f, 0f), new Vector2(-322f, 56f), new Vector2(-206f, 172f), TouchActionButton.ActionKind.Jump, new Color(0.20f, 0.72f, 0.76f, 0.80f), new Color(0.12f, 0.52f, 0.58f, 0.96f));
-            r.SprintBtn = MakeTouchButton(touchGroup.transform, "TouchBtn_SPRINT", "SPRINT", font, 16, new Vector2(1f, 0f), new Vector2(-170f, 200f), new Vector2(-66f, 304f), TouchActionButton.ActionKind.Sprint, new Color(0.90f, 0.36f, 0.24f, 0.78f), new Color(0.72f, 0.22f, 0.12f, 0.96f));
-            r.SneakBtn = MakeTouchButton(touchGroup.transform, "TouchBtn_SNEAK", "SNEAK", font, 16, new Vector2(1f, 0f), new Vector2(-304f, 196f), new Vector2(-200f, 300f), TouchActionButton.ActionKind.Sneak, new Color(0.28f, 0.36f, 0.52f, 0.78f), new Color(0.20f, 0.26f, 0.40f, 0.95f), true, new Color(0.26f, 0.82f, 0.42f, 0.92f));
-            r.LaunchBtn = MakeTouchButton(touchGroup.transform, "TouchBtn_LAUNCH", "LAUNCH!", font, 18, new Vector2(1f, 0f), new Vector2(-454f, 134f), new Vector2(-326f, 242f), TouchActionButton.ActionKind.Launch, new Color(0.24f, 0.82f, 0.38f, 0.88f), new Color(0.14f, 0.62f, 0.26f, 0.98f));
+            // Bottom-right Circular Tactile Touch Action Cluster (106-132px hitboxes, >=16px spacing, >=52px bottom safe margin!).
+            r.ChewBtn = MakeCircleTouchButton(touchGroup.transform, "TouchBtn_CHEW", ui, "CHEW", font, 20, new Vector2(1f, 0f), new Vector2(-184f, 54f), new Vector2(-52f, 186f), TouchActionButton.ActionKind.Chew, new Color(0.98f, 0.72f, 0.16f, 0.86f), new Color(0.82f, 0.54f, 0.08f, 0.98f));
+            r.JumpBtn = MakeCircleTouchButton(touchGroup.transform, "TouchBtn_JUMP", ui, "JUMP", font, 19, new Vector2(1f, 0f), new Vector2(-328f, 58f), new Vector2(-208f, 178f), TouchActionButton.ActionKind.Jump, new Color(0.18f, 0.76f, 0.80f, 0.86f), new Color(0.10f, 0.54f, 0.62f, 0.98f));
+            r.SprintBtn = MakeCircleTouchButton(touchGroup.transform, "TouchBtn_SPRINT", ui, "SPRINT", font, 15, new Vector2(1f, 0f), new Vector2(-174f, 204f), new Vector2(-66f, 312f), TouchActionButton.ActionKind.Sprint, new Color(0.94f, 0.36f, 0.24f, 0.84f), new Color(0.76f, 0.22f, 0.12f, 0.98f));
+            r.SneakBtn = MakeCircleTouchButton(touchGroup.transform, "TouchBtn_SNEAK", ui, "SNEAK", font, 15, new Vector2(1f, 0f), new Vector2(-312f, 202f), new Vector2(-204f, 310f), TouchActionButton.ActionKind.Sneak, new Color(0.32f, 0.42f, 0.60f, 0.84f), new Color(0.20f, 0.28f, 0.44f, 0.96f), true, new Color(0.26f, 0.86f, 0.44f, 0.94f));
+            r.LaunchBtn = MakeCircleTouchButton(touchGroup.transform, "TouchBtn_LAUNCH", ui, "LAUNCH!", font, 18, new Vector2(1f, 0f), new Vector2(-468f, 134f), new Vector2(-338f, 264f), TouchActionButton.ActionKind.Launch, new Color(0.22f, 0.86f, 0.40f, 0.92f), new Color(0.12f, 0.64f, 0.26f, 0.99f));
             r.LaunchBtn.gameObject.SetActive(false);
 
             TouchControlsView tcv = r.TouchControlsRoot.AddComponent<TouchControlsView>();
@@ -1728,34 +1955,42 @@ namespace HamsterEscape.Editor
             }
             r.TouchControlsRoot.SetActive(false);
 
-            // Compact bottom-anchored Death Card
-            r.DeathOverlay = MakeUiPanel(canvasGo.transform, "DeathOverlay", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-340f, 28f), new Vector2(340f, 210f), new Color(0.10f, 0.05f, 0.07f, 0.94f));
-            r.DeathTitle = MakeUiText(MakeUiPanel(r.DeathOverlay.transform, "T", new Vector2(0f, 0.65f), Vector2.one, Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f)).transform, "DeathTitle", "DEATH #1", font, 30, TextAnchor.MiddleCenter, new Color(1f, 0.35f, 0.35f));
-            r.DeathSubtitle = MakeUiText(MakeUiPanel(r.DeathOverlay.transform, "S", new Vector2(0f, 0.42f), new Vector2(1f, 0.65f), Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f)).transform, "DeathSub", "", font, 18, TextAnchor.MiddleCenter, Color.white);
-            r.DeathProgress = MakeUiText(MakeUiPanel(r.DeathOverlay.transform, "P", new Vector2(0f, 0.28f), new Vector2(1f, 0.42f), Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f)).transform, "DeathProg", "0 / 12", font, 16, TextAnchor.MiddleCenter, new Color(0.95f, 0.85f, 0.55f));
-            r.RetryBtn = MakeUiButton(r.DeathOverlay.transform, "RetryBtn", "RETRY", font, 20, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-95f, 12f), new Vector2(95f, 50f), new Color(0.75f, 0.14f, 0.18f), out _);
+            // Dramatic rounded Death Card with skull badge!
+            r.DeathOverlay = MakeGlassCard(canvasGo.transform, "DeathOverlay", ui, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-360f, 28f), new Vector2(360f, 236f), new Color(0.11f, 0.04f, 0.07f, 0.92f), glassCrimsonBorder, true);
+            GameObject badge = MakeUiSprite(r.DeathOverlay.transform, "SkullBadge", ui.CircleButton, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(-34f, -34f), new Vector2(34f, 34f), new Color(0.76f, 0.14f, 0.20f, 0.96f), false);
+            MakeUiSprite(badge.transform, "SkullIcon", ui.IconSkull, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-22f, -22f), new Vector2(22f, 22f), new Color(1f, 0.95f, 0.92f), false);
+            r.DeathTitle = MakeUiText(MakeUiPanel(r.DeathOverlay.transform, "T", new Vector2(0f, 0.58f), new Vector2(1f, 0.86f), Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f)).transform, "DeathTitle", "DEATH #1", font, 30, TextAnchor.MiddleCenter, new Color(1f, 0.38f, 0.38f));
+            r.DeathSubtitle = MakeUiText(MakeUiPanel(r.DeathOverlay.transform, "S", new Vector2(0f, 0.40f), new Vector2(1f, 0.60f), Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f)).transform, "DeathSub", "", font, 18, TextAnchor.MiddleCenter, new Color(0.95f, 0.94f, 0.96f));
+            r.DeathProgress = MakeUiText(MakeUiPanel(r.DeathOverlay.transform, "P", new Vector2(0f, 0.26f), new Vector2(1f, 0.42f), Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f)).transform, "DeathProg", "0 / 12", font, 16, TextAnchor.MiddleCenter, new Color(0.98f, 0.86f, 0.52f));
+            r.RetryBtn = MakePillButton(r.DeathOverlay.transform, "RetryBtn", ui, "RETRY", font, 20, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-108f, 14f), new Vector2(108f, 56f), new Color(0.82f, 0.16f, 0.22f, 0.96f), out _);
             r.DeathOverlay.SetActive(false);
 
-            // Pause Panel (includes Touch HUD toggle for Editor testing!)
-            r.PausePanel = MakeUiPanel(canvasGo.transform, "PausePanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-220f, -215f), new Vector2(220f, 215f), new Color(0.08f, 0.09f, 0.12f, 0.94f));
+            // Sleek rounded Pause Panel (includes Touch HUD & Audio toggles + rounded slider!)
+            r.PausePanel = MakeGlassCard(canvasGo.transform, "PausePanel", ui, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-232f, -228f), new Vector2(232f, 228f), glassDeep, glassBorder, true);
             MakeUiText(MakeUiPanel(r.PausePanel.transform, "Title", new Vector2(0f, 0.84f), Vector2.one, Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f)).transform, "PauseTitle", "PAUSED", font, 28, TextAnchor.MiddleCenter, Color.white);
-            r.ResumeBtn = MakeUiButton(r.PausePanel.transform, "ResumeBtn", "RESUME", font, 18, new Vector2(0.5f, 0.70f), new Vector2(0.5f, 0.70f), new Vector2(-140f, -22f), new Vector2(140f, 22f), new Color(0.22f, 0.62f, 0.34f), out _);
-            r.RestartBtn = MakeUiButton(r.PausePanel.transform, "RespawnBtn", "RESPAWN", font, 18, new Vector2(0.5f, 0.55f), new Vector2(0.5f, 0.55f), new Vector2(-140f, -22f), new Vector2(140f, 22f), new Color(0.32f, 0.34f, 0.40f), out _);
-            r.MuteBtn = MakeUiButton(r.PausePanel.transform, "MuteBtn", "Audio: ON", font, 18, new Vector2(0.5f, 0.40f), new Vector2(0.5f, 0.40f), new Vector2(-140f, -22f), new Vector2(140f, 22f), new Color(0.28f, 0.30f, 0.35f), out r.MuteLabel);
-            r.TouchToggleBtn = MakeUiButton(r.PausePanel.transform, "TouchToggleBtn", "Touch HUD: OFF", font, 18, new Vector2(0.5f, 0.25f), new Vector2(0.5f, 0.25f), new Vector2(-140f, -22f), new Vector2(140f, 22f), new Color(0.22f, 0.42f, 0.54f), out r.TouchToggleLabel);
-            var slGo = MakeUiPanel(r.PausePanel.transform, "SensSlider", new Vector2(0.5f, 0.10f), new Vector2(0.5f, 0.10f), new Vector2(-140f, -12f), new Vector2(140f, 12f), new Color(0.2f, 0.2f, 0.22f));
+            r.ResumeBtn = MakePillButton(r.PausePanel.transform, "ResumeBtn", ui, "RESUME", font, 18, new Vector2(0.5f, 0.70f), new Vector2(0.5f, 0.70f), new Vector2(-148f, -24f), new Vector2(148f, 24f), new Color(0.20f, 0.68f, 0.36f, 0.94f), out _);
+            r.RestartBtn = MakePillButton(r.PausePanel.transform, "RespawnBtn", ui, "RESPAWN", font, 18, new Vector2(0.5f, 0.55f), new Vector2(0.5f, 0.55f), new Vector2(-148f, -24f), new Vector2(148f, 24f), new Color(0.30f, 0.35f, 0.44f, 0.94f), out _);
+            r.MuteBtn = MakePillButton(r.PausePanel.transform, "MuteBtn", ui, "Audio: ON", font, 18, new Vector2(0.5f, 0.40f), new Vector2(0.5f, 0.40f), new Vector2(-148f, -24f), new Vector2(148f, 24f), new Color(0.26f, 0.32f, 0.40f, 0.94f), out r.MuteLabel);
+            r.TouchToggleBtn = MakePillButton(r.PausePanel.transform, "TouchToggleBtn", ui, "Touch HUD: OFF", font, 18, new Vector2(0.5f, 0.25f), new Vector2(0.5f, 0.25f), new Vector2(-148f, -24f), new Vector2(148f, 24f), new Color(0.18f, 0.46f, 0.60f, 0.94f), out r.TouchToggleLabel);
+
+            GameObject slGo = MakeUiSprite(r.PausePanel.transform, "SensSlider", ui.PillButton, new Vector2(0.5f, 0.10f), new Vector2(0.5f, 0.10f), new Vector2(-148f, -13f), new Vector2(148f, 13f), new Color(0.18f, 0.22f, 0.28f, 0.92f), true);
+            Image slTrackImg = slGo.GetComponent<Image>();
+            slTrackImg.type = Image.Type.Sliced;
+            slTrackImg.pixelsPerUnitMultiplier = 2.0f;
             GameObject fillArea = new GameObject("Fill Area", typeof(RectTransform));
             fillArea.transform.SetParent(slGo.transform, false);
             RectTransform faRt = fillArea.GetComponent<RectTransform>();
             faRt.anchorMin = Vector2.zero; faRt.anchorMax = Vector2.one;
             faRt.offsetMin = new Vector2(6f, 4f); faRt.offsetMax = new Vector2(-6f, -4f);
-            GameObject fillGo = MakeUiPanel(fillArea.transform, "Fill", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0.35f, 0.78f, 0.92f));
+            GameObject fillGo = MakeUiSprite(fillArea.transform, "Fill", ui.PillButton, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, new Color(0.32f, 0.80f, 0.96f), false);
+            fillGo.GetComponent<Image>().type = Image.Type.Sliced;
+            fillGo.GetComponent<Image>().pixelsPerUnitMultiplier = 2.4f;
             GameObject handleArea = new GameObject("Handle Slide Area", typeof(RectTransform));
             handleArea.transform.SetParent(slGo.transform, false);
             RectTransform haRt = handleArea.GetComponent<RectTransform>();
             haRt.anchorMin = Vector2.zero; haRt.anchorMax = Vector2.one;
-            haRt.offsetMin = new Vector2(8f, 0f); haRt.offsetMax = new Vector2(-8f, 0f);
-            GameObject handleGo = MakeUiPanel(handleArea.transform, "Handle", new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(-10f, -14f), new Vector2(10f, 14f), Color.white);
+            haRt.offsetMin = new Vector2(14f, 0f); haRt.offsetMax = new Vector2(-14f, 0f);
+            GameObject handleGo = MakeUiSprite(handleArea.transform, "Handle", ui.CircleButton, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(-16f, -16f), new Vector2(16f, 16f), Color.white, true);
             r.SensSlider = slGo.AddComponent<Slider>();
             r.SensSlider.fillRect = fillGo.GetComponent<RectTransform>();
             r.SensSlider.handleRect = handleGo.GetComponent<RectTransform>();
@@ -1766,19 +2001,20 @@ namespace HamsterEscape.Editor
             r.SensSlider.value = PlayerPrefs.GetFloat("SqueakOut_Sens", 0.16f);
             r.PausePanel.SetActive(false);
 
-            // 12-Slot Death Log Panel (3 rows x 4 cols)
-            r.DeathLogPanel = MakeUiPanel(canvasGo.transform, "DeathLogPanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-420f, -230f), new Vector2(420f, 230f), new Color(0.08f, 0.07f, 0.09f, 0.95f));
+            // 12-Slot Rounded Death Log Panel (3 rows x 4 cols)
+            r.DeathLogPanel = MakeGlassCard(canvasGo.transform, "DeathLogPanel", ui, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-436f, -242f), new Vector2(436f, 242f), glassDeep, glassBorder, true);
+            MakeUiSprite(r.DeathLogPanel.transform, "HdrSkull", ui.IconSkull, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(26f, -52f), new Vector2(58f, -20f), new Color(0.95f, 0.48f, 0.50f, 0.88f), false);
             MakeUiText(MakeUiPanel(r.DeathLogPanel.transform, "Hdr", new Vector2(0f, 0.86f), Vector2.one, Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f)).transform, "LogHdr", "DEATH ANIMATIONS LOG (12)", font, 24, TextAnchor.MiddleCenter, Color.white);
-            r.DeathLogClose = MakeUiButton(r.DeathLogPanel.transform, "CloseLogBtn", "X", font, 20, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-54f, -50f), new Vector2(-12f, -10f), new Color(0.65f, 0.16f, 0.20f), out _);
+            r.DeathLogClose = MakePillButton(r.DeathLogPanel.transform, "CloseLogBtn", ui, "X", font, 20, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-60f, -52f), new Vector2(-16f, -12f), new Color(0.72f, 0.16f, 0.22f, 0.94f), out _);
             r.DeathLogSlots = new Image[DeathCatalog.TotalDeaths];
             r.DeathLogLabels = new Text[DeathCatalog.TotalDeaths];
             for (int i = 0; i < DeathCatalog.TotalDeaths; i++)
             {
                 int row = i / 4;
                 int col = i % 4;
-                float x0 = 26f + col * 200f;
-                float yTop = -78f - row * 124f;
-                GameObject slot = MakeUiPanel(r.DeathLogPanel.transform, $"Slot_{i + 1:00}", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(x0, yTop - 104f), new Vector2(x0 + 186f, yTop), new Color(0.18f, 0.16f, 0.18f, 0.92f));
+                float x0 = 28f + col * 206f;
+                float yTop = -84f - row * 126f;
+                GameObject slot = MakeGlassCard(r.DeathLogPanel.transform, $"Slot_{i + 1:00}", ui, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(x0, yTop - 108f), new Vector2(x0 + 190f, yTop), new Color(0.16f, 0.16f, 0.22f, 0.86f), new Color(1f, 1f, 1f, 0.14f), false);
                 r.DeathLogSlots[i] = slot.GetComponent<Image>();
                 r.DeathLogLabels[i] = MakeUiText(slot.transform, "Lbl", $"#{i + 1}\n???", font, 16, TextAnchor.MiddleCenter, Color.white);
             }
@@ -1889,6 +2125,26 @@ namespace HamsterEscape.Editor
             return l;
         }
 
+        private static GameObject MakeContactShadow(Transform parent, string name, Vector3 localPos, float diameter, Material mat)
+        {
+            GameObject q = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            q.name = name;
+            q.transform.SetParent(parent, false);
+            q.transform.localPosition = localPos;
+            q.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            q.transform.localScale = new Vector3(diameter, diameter, 1f);
+            Object.DestroyImmediate(q.GetComponent<Collider>());
+            if (q.TryGetComponent(out MeshRenderer mr))
+            {
+                if (mat != null) mr.sharedMaterial = mat;
+                mr.shadowCastingMode = ShadowCastingMode.Off;
+                mr.receiveShadows = false;
+                mr.lightProbeUsage = LightProbeUsage.Off;
+                mr.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            }
+            return q;
+        }
+
         private static GameObject MakeSoftParticles(
             Transform parent,
             string name,
@@ -1900,7 +2156,8 @@ namespace HamsterEscape.Editor
             float lifetime,
             float radius,
             Material mat,
-            Quaternion localRot)
+            Quaternion localRot,
+            int maxParticles = 32)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
@@ -1912,13 +2169,15 @@ namespace HamsterEscape.Editor
             main.startSpeed = speed;
             main.startSize = startSize;
             main.startColor = col;
-            main.maxParticles = 64;
+            main.maxParticles = maxParticles;
             main.loop = true;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
             ParticleSystem.EmissionModule em = ps.emission;
             em.rateOverTime = rate;
             ParticleSystem.ShapeModule sh = ps.shape;
             sh.shapeType = ParticleSystemShapeType.Circle;
             sh.radius = radius;
+            ApplySmoothParticleCurves(ps);
             if (go.TryGetComponent(out ParticleSystemRenderer psr))
             {
                 if (mat != null) psr.sharedMaterial = mat;
@@ -1926,6 +2185,128 @@ namespace HamsterEscape.Editor
                 psr.receiveShadows = false;
             }
             return go;
+        }
+
+        private static GameObject MakeBurstParticles(
+            Transform parent,
+            string name,
+            Vector3 localPos,
+            Color col,
+            float speed,
+            float startSize,
+            float lifetime,
+            float radius,
+            int maxParticles,
+            Material mat,
+            Quaternion localRot,
+            float gravityModifier = 0f,
+            bool flatRing = false)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = localPos;
+            go.transform.localRotation = localRot;
+            ParticleSystem ps = go.AddComponent<ParticleSystem>();
+            ParticleSystem.MainModule main = ps.main;
+            main.playOnAwake = false;
+            main.loop = false;
+            main.duration = 0.35f;
+            main.startLifetime = lifetime;
+            main.startSpeed = speed;
+            main.startSize = startSize;
+            main.startColor = col;
+            main.maxParticles = maxParticles;
+            main.gravityModifier = gravityModifier;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            ParticleSystem.EmissionModule em = ps.emission;
+            em.rateOverTime = 0f;
+            ParticleSystem.ShapeModule sh = ps.shape;
+            sh.shapeType = flatRing ? ParticleSystemShapeType.Circle : ParticleSystemShapeType.Cone;
+            sh.radius = radius;
+            if (flatRing)
+            {
+                sh.radiusThickness = 0.15f;
+            }
+            else
+            {
+                sh.angle = 32f;
+            }
+            ApplySmoothParticleCurves(ps);
+            if (go.TryGetComponent(out ParticleSystemRenderer psr))
+            {
+                if (mat != null) psr.sharedMaterial = mat;
+                psr.shadowCastingMode = ShadowCastingMode.Off;
+                psr.receiveShadows = false;
+            }
+            return go;
+        }
+
+        private static GameObject MakeAmbientDustMotes(
+            Transform parent,
+            string name,
+            Vector3 worldPos,
+            Vector3 boxSize,
+            Material mat,
+            int maxParticles)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = worldPos;
+            ParticleSystem ps = go.AddComponent<ParticleSystem>();
+            ParticleSystem.MainModule main = ps.main;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(4.5f, 7.5f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.08f, 0.22f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.06f, 0.14f);
+            main.startColor = new ParticleSystem.MinMaxGradient(
+                new Color(1.0f, 0.94f, 0.80f, 0.35f),
+                new Color(0.86f, 0.92f, 1.0f, 0.28f));
+            main.maxParticles = maxParticles;
+            main.loop = true;
+            main.prewarm = true;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            ParticleSystem.EmissionModule em = ps.emission;
+            em.rateOverTime = maxParticles / 6f;
+            ParticleSystem.ShapeModule sh = ps.shape;
+            sh.shapeType = ParticleSystemShapeType.Box;
+            sh.scale = boxSize;
+            ParticleSystem.VelocityOverLifetimeModule vol = ps.velocityOverLifetime;
+            vol.enabled = true;
+            vol.x = new ParticleSystem.MinMaxCurve(-0.12f, 0.12f);
+            vol.y = new ParticleSystem.MinMaxCurve(0.04f, 0.14f);
+            vol.z = new ParticleSystem.MinMaxCurve(-0.10f, 0.10f);
+            ApplySmoothParticleCurves(ps);
+            if (go.TryGetComponent(out ParticleSystemRenderer psr))
+            {
+                if (mat != null) psr.sharedMaterial = mat;
+                psr.shadowCastingMode = ShadowCastingMode.Off;
+                psr.receiveShadows = false;
+            }
+            return go;
+        }
+
+        private static void ApplySmoothParticleCurves(ParticleSystem ps)
+        {
+            ParticleSystem.ColorOverLifetimeModule col = ps.colorOverLifetime;
+            col.enabled = true;
+            var grad = new Gradient();
+            grad.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[]
+                {
+                    new GradientAlphaKey(0f, 0f),
+                    new GradientAlphaKey(1f, 0.16f),
+                    new GradientAlphaKey(0.85f, 0.65f),
+                    new GradientAlphaKey(0f, 1f)
+                });
+            col.color = grad;
+
+            ParticleSystem.SizeOverLifetimeModule sz = ps.sizeOverLifetime;
+            sz.enabled = true;
+            var curve = new AnimationCurve(
+                new Keyframe(0f, 0.45f),
+                new Keyframe(0.28f, 1.0f),
+                new Keyframe(1f, 0.25f));
+            sz.size = new ParticleSystem.MinMaxCurve(1f, curve);
         }
 
         private static Transform FindChildByName(Transform root, string targetName)
@@ -1960,9 +2341,9 @@ namespace HamsterEscape.Editor
             VolumeProfile prof = ScriptableObject.CreateInstance<VolumeProfile>();
             AssetDatabase.CreateAsset(prof, PostFxPath);
             AddVolumeComp<Tonemapping>(prof, tm => tm.mode.Override(TonemappingMode.ACES));
-            AddVolumeComp<Bloom>(prof, bl => { bl.threshold.Override(1.1f); bl.intensity.Override(0.16f); });
-            AddVolumeComp<Vignette>(prof, vig => { vig.intensity.Override(0.14f); vig.smoothness.Override(0.28f); });
-            AddVolumeComp<ColorAdjustments>(prof, ca => { ca.postExposure.Override(0.05f); ca.contrast.Override(8f); });
+            AddVolumeComp<Bloom>(prof, bl => { bl.threshold.Override(1.05f); bl.intensity.Override(0.22f); });
+            AddVolumeComp<Vignette>(prof, vig => { vig.intensity.Override(0.18f); vig.smoothness.Override(0.34f); });
+            AddVolumeComp<ColorAdjustments>(prof, ca => { ca.postExposure.Override(0.06f); ca.contrast.Override(10f); ca.saturation.Override(8f); });
             EditorUtility.SetDirty(prof);
             vol.sharedProfile = prof;
         }
@@ -2092,23 +2473,35 @@ namespace HamsterEscape.Editor
 
         private static Material MakeTexLit(string path, string texFile, string normalFile, float smoothness, Color? emission = null, float emPower = 1f)
         {
+            return MakeTexLitTinted(path, texFile, normalFile, Color.white, smoothness, 0.0f, Vector2.one, emission, emPower);
+        }
+
+        private static Material MakeTexLitTinted(string path, string texFile, string normalFile, Color tint, float smoothness, float metallic, Vector2 tiling, Color? emission = null, float emPower = 1f)
+        {
             Texture2D tex = AssetDatabase.LoadAssetAtPath<Texture2D>(TexDir + texFile);
-            Material m = MakeCustomMat(path, "Universal Render Pipeline/Lit", tex, Color.white, smoothness);
-            if (m != null && !string.IsNullOrEmpty(normalFile))
+            Material m = MakeCustomMat(path, "Universal Render Pipeline/Lit", tex, tint, smoothness);
+            if (m != null)
             {
-                Texture2D nrm = AssetDatabase.LoadAssetAtPath<Texture2D>(TexDir + normalFile);
-                if (nrm != null)
+                SetMatFloat(m, "_Metallic", metallic);
+                if (m.HasProperty("_BaseMap")) m.SetTextureScale("_BaseMap", tiling);
+                if (m.HasProperty("_MainTex")) m.SetTextureScale("_MainTex", tiling);
+                if (!string.IsNullOrEmpty(normalFile))
                 {
-                    m.EnableKeyword("_NORMALMAP");
-                    m.SetTexture("_BumpMap", nrm);
+                    Texture2D nrm = AssetDatabase.LoadAssetAtPath<Texture2D>(TexDir + normalFile);
+                    if (nrm != null)
+                    {
+                        m.EnableKeyword("_NORMALMAP");
+                        m.SetTexture("_BumpMap", nrm);
+                        m.SetTextureScale("_BumpMap", tiling);
+                    }
                 }
+                if (emission.HasValue)
+                {
+                    m.EnableKeyword("_EMISSION");
+                    m.SetColor("_EmissionColor", emission.Value * emPower);
+                }
+                EditorUtility.SetDirty(m);
             }
-            if (m != null && emission.HasValue)
-            {
-                m.EnableKeyword("_EMISSION");
-                m.SetColor("_EmissionColor", emission.Value * emPower);
-            }
-            if (m != null) EditorUtility.SetDirty(m);
             return m;
         }
 
@@ -2176,6 +2569,81 @@ namespace HamsterEscape.Editor
         private static void SetMatColor(Material m, string prop, Color val)
         {
             if (m != null && m.HasProperty(prop)) m.SetColor(prop, val);
+        }
+
+        private static GameObject MakeUiSprite(Transform parent, string name, Sprite sprite, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax, Color col, bool raycastTarget)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            RectTransform rt = go.AddComponent<RectTransform>();
+            rt.anchorMin = anchorMin;
+            rt.anchorMax = anchorMax;
+            rt.offsetMin = offsetMin;
+            rt.offsetMax = offsetMax;
+            Image img = go.AddComponent<Image>();
+            img.sprite = sprite;
+            img.color = col;
+            img.raycastTarget = raycastTarget;
+            return go;
+        }
+
+        private static GameObject MakeGlassCard(Transform parent, string name, UiSprites ui, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax, Color fillCol, Color borderCol, bool raycastTarget)
+        {
+            GameObject card = MakeUiSprite(parent, name, ui.RoundedPanel, anchorMin, anchorMax, offsetMin, offsetMax, fillCol, raycastTarget);
+            Image cardImg = card.GetComponent<Image>();
+            cardImg.type = Image.Type.Sliced;
+            cardImg.pixelsPerUnitMultiplier = 1.6f;
+
+            GameObject border = MakeUiSprite(card.transform, "RimBorder", ui.RoundedBorder, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, borderCol, false);
+            Image bImg = border.GetComponent<Image>();
+            bImg.type = Image.Type.Sliced;
+            bImg.pixelsPerUnitMultiplier = 1.6f;
+            return card;
+        }
+
+        private static Button MakePillButton(Transform parent, string name, UiSprites ui, string label, Font font, int size, Vector2 aMin, Vector2 aMax, Vector2 oMin, Vector2 oMax, Color bg, out Text labelOut)
+        {
+            GameObject go = MakeUiSprite(parent, name, ui.PillButton, aMin, aMax, oMin, oMax, bg, true);
+            Image img = go.GetComponent<Image>();
+            img.type = Image.Type.Sliced;
+            img.pixelsPerUnitMultiplier = 1.6f;
+            Button btn = go.AddComponent<Button>();
+            ColorBlock cb = btn.colors;
+            cb.highlightedColor = new Color(1.08f, 1.08f, 1.08f, 1f);
+            cb.pressedColor = new Color(0.84f, 0.84f, 0.84f, 1f);
+            btn.colors = cb;
+            labelOut = MakeUiText(go.transform, "Lbl", label, font, size, TextAnchor.MiddleCenter, Color.white);
+            return btn;
+        }
+
+        private static TouchActionButton MakeCircleTouchButton(
+            Transform parent,
+            string name,
+            UiSprites ui,
+            string label,
+            Font font,
+            int fontSize,
+            Vector2 anchor,
+            Vector2 offsetMin,
+            Vector2 offsetMax,
+            TouchActionButton.ActionKind kind,
+            Color normalColor,
+            Color pressedColor,
+            bool toggleMode = false,
+            Color? toggledColor = null)
+        {
+            GameObject go = MakeUiSprite(parent, name, ui.CircleButton, anchor, anchor, offsetMin, offsetMax, normalColor, true);
+            // Soft outer halo stays behind via transparent white tint at tight inset so text remains crisp & hides with SetActive(false).
+            MakeUiSprite(go.transform, "InnerSheen", ui.CircleSoft, new Vector2(0.10f, 0.28f), new Vector2(0.90f, 0.94f), Vector2.zero, Vector2.zero, new Color(1f, 1f, 1f, 0.14f), false);
+            Text txt = MakeUiText(go.transform, "Lbl", label, font, fontSize, TextAnchor.MiddleCenter, Color.white);
+            txt.fontStyle = FontStyle.Bold;
+            txt.raycastTarget = false;
+            Shadow sh = txt.gameObject.AddComponent<Shadow>();
+            sh.effectColor = new Color(0f, 0f, 0f, 0.55f);
+            sh.effectDistance = new Vector2(1.5f, -1.5f);
+            TouchActionButton tab = go.AddComponent<TouchActionButton>();
+            tab.Configure(kind, go.GetComponent<Image>(), normalColor, pressedColor, toggleMode, toggledColor);
+            return tab;
         }
 
         private static TouchActionButton MakeTouchButton(

@@ -53,8 +53,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.5635084, y: 0.3200002, z: 0.91800004}
-  m_Center: {x: 0, y: 0.16000004, z: -0.000000019073493}
+  m_Size: {x: 0.556, y: 0.35597917, z: 0.92}
+  m_Center: {x: 0, y: 0.17798953, z: -0.000000021218007}
 --- !u!114 &1764575993775556740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,8 +69,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: HamsterEscape.Project.Runtime::HamsterEscape.Puzzles.PushableProp
   _propTag: Sunflower_Seed
   _pushSpeed: 2.65
+  _frictionDamping: 6.8
   _lockWhenSocketed: 1
   _glowIndicator: {fileID: 0}
+  _pushDust: {fileID: 0}
+  _slideClip: {fileID: 0}
 --- !u!1001 &3729976553478743021
 PrefabInstance:
   m_ObjectHideFlags: 0

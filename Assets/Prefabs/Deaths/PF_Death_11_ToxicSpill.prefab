@@ -81,6 +81,7 @@ MonoBehaviour:
   _animRoot: {fileID: 878338579748297203}
   _impactDecal: {fileID: 0}
   _boneBurstPieces: []
+  _skullPiece: {fileID: 0}
   _totalDuration: 2.3
   _loopPreview: 0
   _playOnEnable: 0

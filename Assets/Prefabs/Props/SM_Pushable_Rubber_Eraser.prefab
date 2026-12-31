@@ -53,8 +53,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.88, y: 0.34000033, z: 1.25}
-  m_Center: {x: 0, y: 0.17000009, z: -0.000000020265592}
+  m_Size: {x: 0.88, y: 0.34000012, z: 1.2499999}
+  m_Center: {x: 0, y: 0.16999999, z: -0.00000002026558}
 --- !u!114 &6104715859456918479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,8 +69,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: HamsterEscape.Project.Runtime::HamsterEscape.Puzzles.PushableProp
   _propTag: Rubber_Eraser
   _pushSpeed: 2.65
+  _frictionDamping: 6.8
   _lockWhenSocketed: 1
   _glowIndicator: {fileID: 0}
+  _pushDust: {fileID: 0}
+  _slideClip: {fileID: 0}
 --- !u!1001 &3288031539198671535
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4275075661312775921}
-  - component: {fileID: 2429429211681145063}
+  - component: {fileID: 5394033088569788201}
   - component: {fileID: 204899415570169422}
   m_Layer: 0
   m_Name: SM_Pushable_Soda_Cap
@@ -34,8 +34,8 @@ Transform:
   - {fileID: 7573961294771176429}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &2429429211681145063
-BoxCollider:
+--- !u!136 &5394033088569788201
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -52,9 +52,11 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.96, y: 0.25, z: 0.9315553}
-  m_Center: {x: 0, y: 0.120000064, z: -0.000000014305123}
+  serializedVersion: 2
+  m_Radius: 0.512463
+  m_Height: 1.024926
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.12099999, z: -0.000000014424324}
 --- !u!114 &204899415570169422
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,8 +71,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: HamsterEscape.Project.Runtime::HamsterEscape.Puzzles.PushableProp
   _propTag: Soda_Cap
   _pushSpeed: 2.65
+  _frictionDamping: 6.8
   _lockWhenSocketed: 1
   _glowIndicator: {fileID: 0}
+  _pushDust: {fileID: 0}
+  _slideClip: {fileID: 0}
 --- !u!1001 &7968737830712747014
 PrefabInstance:
   m_ObjectHideFlags: 0

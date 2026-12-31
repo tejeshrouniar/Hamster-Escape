@@ -20,6 +20,7 @@ namespace HamsterEscape.GameSystems
         [SerializeField] private float _slamSeconds = 0.16f;
         [SerializeField] private float _holdSeconds = 0.65f;
         [SerializeField] private float _retractSeconds = 1.0f;
+        [SerializeField] private ParticleSystem _slamDust;
 
         private State _state = State.Patrol;
         private float _timer;
@@ -28,13 +29,16 @@ namespace HamsterEscape.GameSystems
         private Vector3 _slamStart;
         private Vector3 _shadowScale = new Vector3(2.4f, 0.02f, 2.4f);
 
-        public void Configure(SqueakPlayer player, SqueakCameraRig cam, Transform warningShadow, AudioClip slamClip = null, float detectRadius = 7.2f)
+        public void Configure(
+            SqueakPlayer player, SqueakCameraRig cam, Transform warningShadow,
+            AudioClip slamClip = null, float detectRadius = 7.2f, ParticleSystem slamDust = null)
         {
             _player = player;
             _camera = cam;
             _warningShadow = warningShadow;
             _deathSfx = slamClip;
             _detectRadius = detectRadius;
+            if (slamDust != null) _slamDust = slamDust;
             if (_warningShadow != null)
             {
                 _shadowScale = _warningShadow.localScale;
@@ -128,7 +132,15 @@ namespace HamsterEscape.GameSystems
                     transform.position = Vector3.Lerp(_slamStart, new Vector3(_targetXZ.x, 0.15f, _targetXZ.z), s * s * s);
                     if (_timer >= _slamSeconds)
                     {
-                        _camera?.AddShake(0.3f, 0.35f);
+                        _camera?.AddShake(0.32f, 0.35f);
+                        if (_slamDust != null)
+                        {
+                            _slamDust.transform.position = new Vector3(_targetXZ.x, 0.08f, _targetXZ.z);
+                            _slamDust.Emit(20);
+                        }
+
+                        _vfxPool?.SpawnDustPuffBurst(new Vector3(_targetXZ.x, 0.10f, _targetXZ.z), 16);
+                        Core.MobilePerformanceBootstrap.TriggerHaptic(true);
                         float d = Vector2.Distance(
                             new Vector2(_player.transform.position.x, _player.transform.position.z),
                             new Vector2(_targetXZ.x, _targetXZ.z));

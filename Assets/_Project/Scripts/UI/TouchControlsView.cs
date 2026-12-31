@@ -105,8 +105,7 @@ namespace HamsterEscape.UI
             }
 
             bool isPlaying = _gameManager == null || _gameManager.State == GameState.Playing;
-            bool isTouchPlatform = Application.isMobilePlatform ||
-                                   Touchscreen.current != null ||
+            bool isTouchPlatform = Core.MobilePerformanceBootstrap.IsTouchCapablePlatform ||
                                    (_gameManager != null && _gameManager.Input != null && _gameManager.Input.ActiveDevice == InputDeviceKind.Touch) ||
                                    _alwaysShowInEditorForPreview;
 

@@ -17,7 +17,8 @@ namespace HamsterEscape.GameSystems
         private void Awake()
         {
             _cam = Camera.main;
-            _frameStagger = Mathf.Abs(GetInstanceID()) % 3;
+            Vector3 p = transform.position;
+            _frameStagger = Mathf.Abs(Mathf.RoundToInt(p.x * 7f + p.z * 13f)) % 3;
         }
 
         private void LateUpdate()

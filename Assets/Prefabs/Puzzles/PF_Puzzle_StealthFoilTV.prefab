@@ -556,6 +556,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HamsterEscape.Project.Runtime::HamsterEscape.Puzzles.FearMeter
   _tvTransform: {fileID: 7615816899251093534}
+  _tvForwardLocal: {x: 0, y: 0, z: 0}
   _staticScreen: {fileID: 5515201159333856956}
   _tvGlow: {fileID: 4065363395853980292}
   _redLed: {fileID: 4402510047695304255}

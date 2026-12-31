@@ -1,0 +1,2081 @@
+{
+  "SM_Hamster_Pip_Forward.fbx": {
+    "path": "Assets/Models/Generated/SM_Hamster_Pip_Forward.fbx",
+    "tris": 6824,
+    "objs": [
+      {
+        "name": "SM_Hamster_Pip",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Hamster_Pip"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.268,
+      -0.5042,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.268,
+      0.5042,
+      0.5882
+    ],
+    "size_blender": [
+      0.536,
+      1.0084,
+      0.5882
+    ],
+    "size_unity": [
+      0.536,
+      0.5882,
+      1.0084
+    ],
+    "features": {
+      "NoseTip": {
+        "blender": [
+          0.0,
+          -0.5023,
+          0.2726
+        ],
+        "unity": [
+          -0.0,
+          0.2726,
+          0.5023
+        ]
+      }
+    },
+    "notes": "High-poly smooth adorable Pip (~5.8k tris) keeping exact 2x2 UV quadrants for TEX_Hamster_Pip.png, nose faces -Y_B (= +Z_U)."
+  },
+  "SM_Kittu_Splashed.fbx": {
+    "path": "Assets/Models/Generated/SM_Kittu_Splashed.fbx",
+    "tris": 4332,
+    "objs": [
+      {
+        "name": "SM_Kittu_Splashed",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Kittu_Fur",
+          "MAT_Kittu_Cream",
+          "MAT_Kittu_Pink",
+          "MAT_Kittu_Eye"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.5848,
+      -0.6828,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.5848,
+      0.6828,
+      0.146
+    ],
+    "size_blender": [
+      1.1696,
+      1.3656,
+      0.146
+    ],
+    "size_unity": [
+      1.1696,
+      0.146,
+      1.3656
+    ],
+    "features": {},
+    "notes": "Smooth flattened Kittu pancake matching new Pip silhouette & colors."
+  },
+  "SM_Wall_Outlet_Socket.fbx": {
+    "path": "Assets/Models/Generated/SM_Wall_Outlet_Socket.fbx",
+    "tris": 5900,
+    "objs": [
+      {
+        "name": "SM_Wall_Outlet_Socket",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Outlet_Foot",
+          "MAT_Outlet_Box",
+          "MAT_Outlet_Conduit",
+          "MAT_Outlet_Brass",
+          "MAT_Outlet_Trim",
+          "MAT_Outlet_Cream",
+          "MAT_Outlet_Slot",
+          "MAT_Outlet_Led"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.62,
+      -0.408,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.62,
+      0.51,
+      1.4532
+    ],
+    "size_blender": [
+      1.24,
+      0.918,
+      1.4532
+    ],
+    "size_unity": [
+      1.24,
+      1.4532,
+      0.918
+    ],
+    "features": {
+      "OutletFrontFace": {
+        "blender": [
+          0.0,
+          -0.375,
+          0.62
+        ],
+        "unity": [
+          -0.0,
+          0.62,
+          0.375
+        ]
+      },
+      "SlotCenter": {
+        "blender": [
+          0.0,
+          -0.34,
+          0.62
+        ],
+        "unity": [
+          -0.0,
+          0.62,
+          0.34
+        ]
+      },
+      "SlotLeft": {
+        "blender": [
+          -0.16,
+          -0.34,
+          0.62
+        ],
+        "unity": [
+          0.16,
+          0.62,
+          0.34
+        ]
+      },
+      "SlotRight": {
+        "blender": [
+          0.16,
+          -0.34,
+          0.62
+        ],
+        "unity": [
+          -0.16,
+          0.62,
+          0.34
+        ]
+      },
+      "GroundHole": {
+        "blender": [
+          0.0,
+          -0.34,
+          0.39
+        ],
+        "unity": [
+          -0.0,
+          0.39,
+          0.34
+        ]
+      },
+      "LedBezelCenter": {
+        "blender": [
+          0.0,
+          -0.18,
+          1.39
+        ],
+        "unity": [
+          -0.0,
+          1.39,
+          0.18
+        ]
+      }
+    },
+    "notes": "High-poly beveled industrial outlet; exact Slot/Ground/LED coordinates preserved."
+  },
+  "SM_Power_Plug.fbx": {
+    "path": "Assets/Models/Generated/SM_Power_Plug.fbx",
+    "tris": 2044,
+    "objs": [
+      {
+        "name": "SM_Power_Plug",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Plug_Rubber",
+          "MAT_Plug_Boot",
+          "MAT_Plug_Prong",
+          "MAT_Plug_Hole"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.29,
+      -0.52,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.29,
+      0.52,
+      0.3
+    ],
+    "size_blender": [
+      0.58,
+      1.04,
+      0.3
+    ],
+    "size_unity": [
+      0.58,
+      0.3,
+      1.04
+    ],
+    "features": {
+      "ProngTip": {
+        "blender": [
+          0.0,
+          -0.52,
+          0.15
+        ],
+        "unity": [
+          -0.0,
+          0.15,
+          0.52
+        ]
+      },
+      "FaceCollarFront": {
+        "blender": [
+          0.0,
+          -0.25,
+          0.15
+        ],
+        "unity": [
+          -0.0,
+          0.15,
+          0.25
+        ]
+      },
+      "BootTip": {
+        "blender": [
+          0.0,
+          0.52,
+          0.15
+        ],
+        "unity": [
+          -0.0,
+          0.15,
+          -0.52
+        ]
+      },
+      "CenterGrip": {
+        "blender": [
+          0.0,
+          0.0,
+          0.15
+        ],
+        "unity": [
+          -0.0,
+          0.15,
+          -0.0
+        ]
+      }
+    },
+    "notes": "Ergonomic molded plug with finger ribs & brass prongs; exact ProngTip/BootTip coords preserved."
+  },
+  "SM_Book_Rope_Retainer.fbx": {
+    "path": "Assets/Models/Generated/SM_Book_Rope_Retainer.fbx",
+    "tris": 11334,
+    "objs": [
+      {
+        "name": "State_100",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Ret_Oak",
+          "MAT_Ret_Iron",
+          "MAT_Ret_Brass",
+          "MAT_Ret_Rope",
+          "MAT_Ret_ChewBand"
+        ]
+      },
+      {
+        "name": "State_50",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Ret_Oak.001",
+          "MAT_Ret_Iron.001",
+          "MAT_Ret_Brass.001",
+          "MAT_Ret_Rope.001",
+          "MAT_Ret_ChewBand.001"
+        ]
+      },
+      {
+        "name": "State_0",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Ret_Oak.002",
+          "MAT_Ret_Iron.002",
+          "MAT_Ret_Brass.002",
+          "MAT_Ret_Rope.002"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.29,
+      -0.5575,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.29,
+      0.5575,
+      1.16
+    ],
+    "size_blender": [
+      0.58,
+      1.115,
+      1.16
+    ],
+    "size_unity": [
+      0.58,
+      1.16,
+      1.115
+    ],
+    "features": {
+      "PegCenter": {
+        "blender": [
+          0.0,
+          -0.3375,
+          0.06
+        ],
+        "unity": [
+          -0.0,
+          0.06,
+          0.3375
+        ]
+      },
+      "BookRingAnchor": {
+        "blender": [
+          0.0,
+          0.4225,
+          0.98
+        ],
+        "unity": [
+          -0.0,
+          0.98,
+          -0.4225
+        ]
+      },
+      "ChewMiddle": {
+        "blender": [
+          0.0,
+          0.0825,
+          0.64
+        ],
+        "unity": [
+          -0.0,
+          0.64,
+          -0.0825
+        ]
+      }
+    },
+    "notes": "3 chew states with true 3-strand helical braided rope, routed oak cleat & brass eye-bolt."
+  },
+  "SM_Bottle_Stand.fbx": {
+    "path": "Assets/Models/Generated/SM_Bottle_Stand.fbx",
+    "tris": 6344,
+    "objs": [
+      {
+        "name": "SM_Bottle_Stand",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Stand_Oak",
+          "MAT_Stand_DarkOak",
+          "MAT_Stand_Steel",
+          "MAT_Stand_Brass"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -1.08,
+      -1.1,
+      0.0
+    ],
+    "bounds_blender_max": [
+      1.08,
+      0.046,
+      2.52
+    ],
+    "size_blender": [
+      2.16,
+      1.146,
+      2.52
+    ],
+    "size_unity": [
+      2.16,
+      2.52,
+      1.146
+    ],
+    "features": {
+      "BottleSwingPivot": {
+        "blender": [
+          0.0,
+          0.0,
+          1.95
+        ],
+        "unity": [
+          -0.0,
+          1.95,
+          -0.0
+        ]
+      },
+      "SwingEyeletCenter": {
+        "blender": [
+          0.0,
+          0.0,
+          2.05
+        ],
+        "unity": [
+          -0.0,
+          2.05,
+          -0.0
+        ]
+      },
+      "BaseCenter": {
+        "blender": [
+          0.0,
+          -0.82,
+          0.0
+        ],
+        "unity": [
+          -0.0,
+          0.0,
+          0.82
+        ]
+      }
+    },
+    "notes": "Turned oak base, curved continuous tubular steel gantry arch & brass eyelet at y_U=2.05."
+  },
+  "SM_Ceramic_Water_Basin.fbx": {
+    "path": "Assets/Models/Generated/SM_Ceramic_Water_Basin.fbx",
+    "tris": 4080,
+    "objs": [
+      {
+        "name": "SM_Ceramic_Water_Basin",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_CeramicWhite",
+          "MAT_CeramicRim",
+          "MAT_BasinWater"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.75,
+      -0.75,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.75,
+      0.75,
+      0.4153
+    ],
+    "size_blender": [
+      1.5,
+      1.5,
+      0.4153
+    ],
+    "size_unity": [
+      1.5,
+      0.4153,
+      1.5
+    ],
+    "features": {
+      "WaterSurfaceCenter": {
+        "blender": [
+          0.0,
+          0.0,
+          0.27
+        ],
+        "unity": [
+          -0.0,
+          0.27,
+          -0.0
+        ]
+      }
+    },
+    "notes": "48-seg smooth lathe porcelain bowl with rolled cobalt rim & wavy planar-UV water disc."
+  },
+  "SM_Glue_Trap_Board.fbx": {
+    "path": "Assets/Models/Generated/SM_Glue_Trap_Board.fbx",
+    "tris": 4276,
+    "objs": [
+      {
+        "name": "SM_Glue_Trap_Board",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Glue_Kraft",
+          "MAT_Glue_Tray",
+          "MAT_Glue_RimRed",
+          "MAT_Glue_Amber",
+          "MAT_Glue_Crumb",
+          "MAT_Glue_Seed"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -1.07,
+      -0.97,
+      0.0
+    ],
+    "bounds_blender_max": [
+      1.07,
+      0.97,
+      0.121
+    ],
+    "size_blender": [
+      2.14,
+      1.94,
+      0.121
+    ],
+    "size_unity": [
+      2.14,
+      0.121,
+      1.94
+    ],
+    "features": {
+      "GlueCenter": {
+        "blender": [
+          0.0,
+          0.0,
+          0.082
+        ],
+        "unity": [
+          -0.0,
+          0.082,
+          -0.0
+        ]
+      }
+    },
+    "notes": "Beveled cardboard glue tray + organic wavy honey-amber pool (planar 0..1 UVs on MAT_Glue_Amber)."
+  },
+  "SM_Vacuum_Hose.fbx": {
+    "path": "Assets/Models/Generated/SM_Vacuum_Hose.fbx",
+    "tris": 6500,
+    "objs": [
+      {
+        "name": "SM_Vacuum_Hose",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Vac_HoodRed",
+          "MAT_Vac_Nozzle",
+          "MAT_Vac_DarkCavity",
+          "MAT_Vac_Chrome",
+          "MAT_Vac_Brush",
+          "MAT_Vac_Rib",
+          "MAT_Vac_Hose"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.7375,
+      -1.1993,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.7375,
+      1.1993,
+      1.0889
+    ],
+    "size_blender": [
+      1.475,
+      2.3986,
+      1.0889
+    ],
+    "size_unity": [
+      1.475,
+      1.0889,
+      2.3986
+    ],
+    "features": {
+      "NozzleMouthCenter": {
+        "blender": [
+          0.0,
+          -1.1093,
+          0.22
+        ],
+        "unity": [
+          -0.0,
+          0.22,
+          1.1093
+        ]
+      },
+      "CanisterEnd": {
+        "blender": [
+          0.0,
+          1.1107,
+          0.34
+        ],
+        "unity": [
+          -0.0,
+          0.34,
+          -1.1107
+        ]
+      }
+    },
+    "notes": "Continuous pleated bellows hose + curved red hood + helical roller brush + 36-seg wheels."
+  },
+  "SM_Hair_Dryer_Vent.fbx": {
+    "path": "Assets/Models/Generated/SM_Hair_Dryer_Vent.fbx",
+    "tris": 5226,
+    "objs": [
+      {
+        "name": "SM_Hair_Dryer_Vent",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Vent_CastIron",
+          "MAT_Vent_Cavity",
+          "MAT_Vent_Steel",
+          "MAT_Vent_Coil",
+          "MAT_Vent_Ceramic",
+          "MAT_Vent_Collar"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.84,
+      -0.84,
+      0.0
+    ],
+    "bounds_blender_max": [
+      1.06,
+      0.84,
+      0.448
+    ],
+    "size_blender": [
+      1.9,
+      1.68,
+      0.448
+    ],
+    "size_unity": [
+      1.9,
+      0.448,
+      1.68
+    ],
+    "features": {
+      "GrateCenter": {
+        "blender": [
+          0.0,
+          0.0,
+          0.315
+        ],
+        "unity": [
+          -0.0,
+          0.315,
+          -0.0
+        ]
+      },
+      "CableCollar": {
+        "blender": [
+          1.04,
+          0.0,
+          0.215
+        ],
+        "unity": [
+          -1.04,
+          0.215,
+          -0.0
+        ]
+      }
+    },
+    "notes": "Stamped steel vent frame + beveled louvers + 3 true helical glowing nichrome coils."
+  },
+  "SM_Roomba_Bot.fbx": {
+    "path": "Assets/Models/Generated/SM_Roomba_Bot.fbx",
+    "tris": 5588,
+    "objs": [
+      {
+        "name": "SM_Roomba_Bot",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Roomba_Body",
+          "MAT_Roomba_Top",
+          "MAT_Roomba_Ring",
+          "MAT_Roomba_Rubber",
+          "MAT_Roomba_Danger",
+          "MAT_Roomba_Brush",
+          "MAT_Roomba_Contact"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.7613,
+      -0.7369,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.6913,
+      0.648,
+      0.404
+    ],
+    "size_blender": [
+      1.4526,
+      1.3849,
+      0.404
+    ],
+    "size_unity": [
+      1.4526,
+      0.404,
+      1.3849
+    ],
+    "features": {
+      "RoombaFrontVisor": {
+        "blender": [
+          0.0,
+          -0.698,
+          0.1308
+        ],
+        "unity": [
+          -0.0,
+          0.1308,
+          0.698
+        ]
+      },
+      "SweeperHub": {
+        "blender": [
+          -0.44,
+          -0.36,
+          0.0408
+        ],
+        "unity": [
+          0.44,
+          0.0408,
+          0.36
+        ]
+      }
+    },
+    "notes": "48-seg silky domed Roomba chassis centered strictly on (0,0) so patrol never wobbles."
+  },
+  "SM_MouseTrap_Snap.fbx": {
+    "path": "Assets/Models/Generated/SM_MouseTrap_Snap.fbx",
+    "tris": 6668,
+    "objs": [
+      {
+        "name": "MouseTrap_Base",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Trap_Oak",
+          "MAT_Trap_OakDark",
+          "MAT_Trap_Brass",
+          "MAT_Trap_Iron",
+          "MAT_Trap_Copper",
+          "MAT_Trap_Cheese",
+          "MAT_Trap_CheeseHole"
+        ]
+      },
+      {
+        "name": "MouseTrap_SnapBar",
+        "loc": [
+          0.0,
+          0.0,
+          0.31
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Trap_Iron"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.83,
+      -1.18,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.83,
+      1.18,
+      0.5786
+    ],
+    "size_blender": [
+      1.66,
+      2.36,
+      0.5786
+    ],
+    "size_unity": [
+      1.66,
+      0.5786,
+      2.36
+    ],
+    "features": {
+      "SnapBarAxlePivot": {
+        "blender": [
+          0.0,
+          0.0,
+          0.31
+        ],
+        "unity": [
+          -0.0,
+          0.31,
+          -0.0
+        ]
+      },
+      "SnapBarCrossCenterArmed": {
+        "blender": [
+          0.0,
+          0.96,
+          0.31
+        ],
+        "unity": [
+          -0.0,
+          0.31,
+          -0.96
+        ]
+      },
+      "CheeseBaitCenter": {
+        "blender": [
+          0.0,
+          -0.7,
+          0.41
+        ],
+        "unity": [
+          -0.0,
+          0.41,
+          0.7
+        ]
+      }
+    },
+    "notes": "Beveled oak plank, real 6.5-turn copper coils, curved Swiss cheese & smooth tubular SnapBar pivoted at (0,0,0.31)."
+  },
+  "SM_Cardboard_Switch_Pin.fbx": {
+    "path": "Assets/Models/Generated/SM_Cardboard_Switch_Pin.fbx",
+    "tris": 4920,
+    "objs": [
+      {
+        "name": "SM_Cardboard_Switch_Pin",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Switch_Dark",
+          "MAT_Switch_Warn",
+          "MAT_Switch_Box",
+          "MAT_Switch_Metal",
+          "MAT_Switch_Amber",
+          "MAT_Switch_Brass"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.5752,
+      -0.444,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.41,
+      0.34,
+      1.484
+    ],
+    "size_blender": [
+      0.9852,
+      0.784,
+      1.484
+    ],
+    "size_unity": [
+      0.9852,
+      1.484,
+      0.784
+    ],
+    "features": {
+      "LeverGrip": {
+        "blender": [
+          0.0,
+          -0.34,
+          1.38
+        ],
+        "unity": [
+          -0.0,
+          1.38,
+          0.34
+        ]
+      },
+      "CableGland": {
+        "blender": [
+          -0.56,
+          0.0,
+          0.16
+        ],
+        "unity": [
+          0.56,
+          0.16,
+          -0.0
+        ]
+      }
+    },
+    "notes": "Beveled industrial breaker switch with ribbed amber T-handle & brass cable gland at exact z_U=0."
+  },
+  "SM_Fluffy_Pastel_Pillow.fbx": {
+    "path": "Assets/Models/Generated/SM_Fluffy_Pastel_Pillow.fbx",
+    "tris": 5112,
+    "objs": [
+      {
+        "name": "SM_Fluffy_Pastel_Pillow",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_PastelPink",
+          "MAT_PastelCream"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -1.0464,
+      -0.8435,
+      0.0
+    ],
+    "bounds_blender_max": [
+      1.0464,
+      0.8435,
+      0.5408
+    ],
+    "size_blender": [
+      2.0928,
+      1.687,
+      0.5408
+    ],
+    "size_unity": [
+      2.0928,
+      0.5408,
+      1.687
+    ],
+    "features": {},
+    "notes": "Ultra-smooth tufted plush cushion with continuous rope piping & 4 flared tassels."
+  },
+  "SM_Giant_Hand_Hero.fbx": {
+    "path": "Assets/Models/Generated/SM_Giant_Hand_Hero.fbx",
+    "tris": 6492,
+    "objs": [
+      {
+        "name": "SM_Giant_Hand_Hero",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Hand_Sleeve",
+          "MAT_Hand_Cuff",
+          "MAT_Hand_Skin",
+          "MAT_Hand_Nail"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.5478,
+      -0.479,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.5478,
+      0.479,
+      2.7032
+    ],
+    "size_blender": [
+      1.0956,
+      0.958,
+      2.7032
+    ],
+    "size_unity": [
+      1.0956,
+      2.7032,
+      0.958
+    ],
+    "features": {},
+    "notes": "Organic sculpted giant hand with curved tapering fingers, knuckles, fingernails & cloth sleeve folds."
+  },
+  "SM_Heavy_Mug_Cover.fbx": {
+    "path": "Assets/Models/Generated/SM_Heavy_Mug_Cover.fbx",
+    "tris": 2892,
+    "objs": [
+      {
+        "name": "SM_Heavy_Mug_Cover",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Mug_Ceramic",
+          "MAT_Mug_Cream"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.8519,
+      -0.8555,
+      0.0
+    ],
+    "bounds_blender_max": [
+      1.148,
+      0.8555,
+      0.9473
+    ],
+    "size_blender": [
+      1.9999,
+      1.711,
+      0.9473
+    ],
+    "size_unity": [
+      1.9999,
+      0.9473,
+      1.711
+    ],
+    "features": {},
+    "notes": "40-seg smooth thick-walled hollow ceramic mug arch with closed back, cream rolled lip & swept D-handle."
+  },
+  "SM_Bone_Chunk.fbx": {
+    "path": "Assets/Models/Generated/SM_Bone_Chunk.fbx",
+    "tris": 2736,
+    "objs": [
+      {
+        "name": "SM_Bone_Chunk",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Bone_Ivory"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.2477,
+      -0.1173,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.2477,
+      0.1173,
+      0.1387
+    ],
+    "size_blender": [
+      0.4954,
+      0.2346,
+      0.1387
+    ],
+    "size_unity": [
+      0.4954,
+      0.1387,
+      0.2346
+    ],
+    "features": {},
+    "notes": "Smooth organic continuous cartoon femur bone."
+  },
+  "SM_Skull_Cartoon.fbx": {
+    "path": "Assets/Models/Generated/SM_Skull_Cartoon.fbx",
+    "tris": 2584,
+    "objs": [
+      {
+        "name": "SM_Skull_Cartoon",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Skull_Ivory",
+          "MAT_Skull_Socket"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.195,
+      -0.1761,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.195,
+      0.1761,
+      0.3404
+    ],
+    "size_blender": [
+      0.39,
+      0.3522,
+      0.3404
+    ],
+    "size_unity": [
+      0.39,
+      0.3404,
+      0.3522
+    ],
+    "features": {},
+    "notes": "Smooth sculpted stylized cartoon skull facing -Y_B (= +Z_U)."
+  },
+  "SM_Pushable_Cork.fbx": {
+    "path": "Assets/Models/Generated/SM_Pushable_Cork.fbx",
+    "tris": 1116,
+    "objs": [
+      {
+        "name": "SM_Pushable_Cork",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Cork"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.415,
+      -0.415,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.415,
+      0.415,
+      0.56
+    ],
+    "size_blender": [
+      0.83,
+      0.83,
+      0.56
+    ],
+    "size_unity": [
+      0.83,
+      0.56,
+      0.83
+    ],
+    "features": {},
+    "notes": "36-seg tapered beveled wine cork."
+  },
+  "SM_Pushable_Foam_Sponge.fbx": {
+    "path": "Assets/Models/Generated/SM_Pushable_Foam_Sponge.fbx",
+    "tris": 908,
+    "objs": [
+      {
+        "name": "SM_Pushable_Foam_Sponge",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_FoamTeal"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.55,
+      -0.425,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.55,
+      0.425,
+      0.3664
+    ],
+    "size_blender": [
+      1.1,
+      0.85,
+      0.3664
+    ],
+    "size_unity": [
+      1.1,
+      0.3664,
+      0.85
+    ],
+    "features": {},
+    "notes": "Plump beveled foam bath sponge."
+  },
+  "SM_Pushable_Glass_Marble.fbx": {
+    "path": "Assets/Models/Generated/SM_Pushable_Glass_Marble.fbx",
+    "tris": 1472,
+    "objs": [
+      {
+        "name": "SM_Pushable_Glass_Marble",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_MarbleGlass"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.32,
+      -0.32,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.32,
+      0.32,
+      0.64
+    ],
+    "size_blender": [
+      0.64,
+      0.64,
+      0.64
+    ],
+    "size_unity": [
+      0.64,
+      0.64,
+      0.64
+    ],
+    "features": {},
+    "notes": "True 32x24 silky glass marble sphere."
+  },
+  "SM_Pushable_Jam_Jar_Lid.fbx": {
+    "path": "Assets/Models/Generated/SM_Pushable_Jam_Jar_Lid.fbx",
+    "tris": 1296,
+    "objs": [
+      {
+        "name": "SM_Pushable_Jam_Jar_Lid",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_LidMetal",
+          "MAT_LidRed"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.965,
+      -0.965,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.965,
+      0.965,
+      0.24
+    ],
+    "size_blender": [
+      1.93,
+      1.93,
+      0.24
+    ],
+    "size_unity": [
+      1.93,
+      0.24,
+      1.93
+    ],
+    "features": {},
+    "notes": "48-seg knurled metal jam jar lid with recessed safety button."
+  },
+  "SM_Pushable_Rubber_Eraser.fbx": {
+    "path": "Assets/Models/Generated/SM_Pushable_Rubber_Eraser.fbx",
+    "tris": 600,
+    "objs": [
+      {
+        "name": "SM_Pushable_Rubber_Eraser",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_EraserPink",
+          "MAT_EraserBlue"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.44,
+      -0.625,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.44,
+      0.625,
+      0.34
+    ],
+    "size_blender": [
+      0.88,
+      1.25,
+      0.34
+    ],
+    "size_unity": [
+      0.88,
+      0.34,
+      1.25
+    ],
+    "features": {},
+    "notes": "Smoothly beveled classic two-tone rubber eraser."
+  },
+  "SM_Pushable_Soda_Cap.fbx": {
+    "path": "Assets/Models/Generated/SM_Pushable_Soda_Cap.fbx",
+    "tris": 882,
+    "objs": [
+      {
+        "name": "SM_Pushable_Soda_Cap",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_SodaRed"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.511,
+      -0.5125,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.511,
+      0.5125,
+      0.242
+    ],
+    "size_blender": [
+      1.022,
+      1.025,
+      0.242
+    ],
+    "size_unity": [
+      1.022,
+      0.242,
+      1.025
+    ],
+    "features": {},
+    "notes": "Authentic 21-flute crimped bottle cap with domed glossy top."
+  },
+  "SM_Pushable_Sugar_Cube.fbx": {
+    "path": "Assets/Models/Generated/SM_Pushable_Sugar_Cube.fbx",
+    "tris": 300,
+    "objs": [
+      {
+        "name": "SM_Pushable_Sugar_Cube",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Sugar"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.29,
+      -0.29,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.29,
+      0.29,
+      0.58
+    ],
+    "size_blender": [
+      0.58,
+      0.58,
+      0.58
+    ],
+    "size_unity": [
+      0.58,
+      0.58,
+      0.58
+    ],
+    "features": {},
+    "notes": "Softly beveled sugar cube catching sparkling edge highlights."
+  },
+  "SM_Pushable_Sunflower_Seed.fbx": {
+    "path": "Assets/Models/Generated/SM_Pushable_Sunflower_Seed.fbx",
+    "tris": 904,
+    "objs": [
+      {
+        "name": "SM_Pushable_Sunflower_Seed",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_SeedShell",
+          "MAT_SeedStripe"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.278,
+      -0.46,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.278,
+      0.46,
+      0.356
+    ],
+    "size_blender": [
+      0.556,
+      0.92,
+      0.356
+    ],
+    "size_unity": [
+      0.556,
+      0.356,
+      0.92
+    ],
+    "features": {},
+    "notes": "Organic teardrop sunflower seed with conforming curved hull stripes."
+  },
+  "SM_Cardboard_Wall_Dry.fbx": {
+    "path": "Assets/Models/Generated/SM_Cardboard_Wall_Dry.fbx",
+    "tris": 628,
+    "objs": [
+      {
+        "name": "SM_Cardboard_Wall_Dry",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_CB_Dry",
+          "MAT_CB_Flute"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -1.2,
+      -0.12,
+      0.0
+    ],
+    "bounds_blender_max": [
+      1.2,
+      0.12,
+      1.827
+    ],
+    "size_blender": [
+      2.4,
+      0.24,
+      1.827
+    ],
+    "size_unity": [
+      2.4,
+      1.827,
+      0.24
+    ],
+    "features": {},
+    "notes": "Seamless beveled kraft slab with sculpted curved bite-hole/archway & wavy flute top."
+  },
+  "SM_Cardboard_Wall_Dry_50.fbx": {
+    "path": "Assets/Models/Generated/SM_Cardboard_Wall_Dry_50.fbx",
+    "tris": 1352,
+    "objs": [
+      {
+        "name": "SM_Cardboard_Wall_Dry_50",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_CB_Dry",
+          "MAT_CB_Flute"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -1.2,
+      -0.12,
+      0.0
+    ],
+    "bounds_blender_max": [
+      1.2,
+      0.12,
+      1.827
+    ],
+    "size_blender": [
+      2.4,
+      0.24,
+      1.827
+    ],
+    "size_unity": [
+      2.4,
+      1.827,
+      0.24
+    ],
+    "features": {},
+    "notes": "Seamless beveled kraft slab with sculpted curved bite-hole/archway & wavy flute top."
+  },
+  "SM_Cardboard_Wall_Dry_Hole.fbx": {
+    "path": "Assets/Models/Generated/SM_Cardboard_Wall_Dry_Hole.fbx",
+    "tris": 1196,
+    "objs": [
+      {
+        "name": "SM_Cardboard_Wall_Dry_Hole",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_CB_Dry",
+          "MAT_CB_Flute"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -1.2,
+      -0.12,
+      0.0
+    ],
+    "bounds_blender_max": [
+      1.2,
+      0.12,
+      1.827
+    ],
+    "size_blender": [
+      2.4,
+      0.24,
+      1.827
+    ],
+    "size_unity": [
+      2.4,
+      1.827,
+      0.24
+    ],
+    "features": {},
+    "notes": "Seamless beveled kraft slab with sculpted curved bite-hole/archway & wavy flute top."
+  },
+  "SM_Exposed_Wire_Spark.fbx": {
+    "path": "Assets/Models/Generated/SM_Exposed_Wire_Spark.fbx",
+    "tris": 2032,
+    "objs": [
+      {
+        "name": "SM_Exposed_Wire_Spark",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Wire_Rubber",
+          "MAT_Wire_Copper",
+          "MAT_Wire_Spark"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.9725,
+      -0.123,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.9725,
+      0.123,
+      0.1792
+    ],
+    "size_blender": [
+      1.945,
+      0.246,
+      0.1792
+    ],
+    "size_unity": [
+      1.945,
+      0.1792,
+      0.246
+    ],
+    "features": {},
+    "notes": "Curved insulated cables + 10 splayed copper filaments + spark core."
+  },
+  "SM_Twine_Tie.fbx": {
+    "path": "Assets/Models/Generated/SM_Twine_Tie.fbx",
+    "tris": 2714,
+    "objs": [
+      {
+        "name": "State_100",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Twine"
+        ]
+      },
+      {
+        "name": "State_50",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Twine"
+        ]
+      },
+      {
+        "name": "State_0",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Twine"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.053,
+      -0.0436,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.0556,
+      0.0436,
+      1.1181
+    ],
+    "size_blender": [
+      0.1086,
+      0.0872,
+      1.1181
+    ],
+    "size_unity": [
+      0.1086,
+      1.1181,
+      0.0872
+    ],
+    "features": {},
+    "notes": "3-stage true helical twisted natural twine cord (z=0..1.1)."
+  },
+  "SM_ExerciseWheel.fbx": {
+    "path": "Assets/_Project/Art/Environment/Props/Models/SM_ExerciseWheel.fbx",
+    "tris": 5788,
+    "objs": [
+      {
+        "name": "SM_ExerciseWheel",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Wheel_Track",
+          "MAT_Wheel_Rim",
+          "MAT_Wheel_Rib",
+          "MAT_Wheel_Hub",
+          "MAT_Metal_Bearing"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.662,
+      -0.305,
+      -0.662
+    ],
+    "bounds_blender_max": [
+      0.662,
+      0.305,
+      0.662
+    ],
+    "size_blender": [
+      1.324,
+      0.61,
+      1.324
+    ],
+    "size_unity": [
+      1.324,
+      1.324,
+      0.61
+    ],
+    "features": {},
+    "notes": "48-seg smooth exercise wheel with rolled rims, grip treads, curved spokes & centered Y axle."
+  },
+  "SM_ExerciseWheel_Stand.fbx": {
+    "path": "Assets/_Project/Art/Environment/Props/Models/SM_ExerciseWheel_Stand.fbx",
+    "tris": 860,
+    "objs": [
+      {
+        "name": "SM_ExerciseWheel_Stand",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Stand_Base",
+          "MAT_Stand_Wood"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.43,
+      -0.26,
+      -0.79
+    ],
+    "bounds_blender_max": [
+      0.43,
+      0.26,
+      0.07
+    ],
+    "size_blender": [
+      0.86,
+      0.52,
+      0.86
+    ],
+    "size_unity": [
+      0.86,
+      0.86,
+      0.52
+    ],
+    "features": {},
+    "notes": "Beveled weighted oak base & curved A-frame uprights preserving exact z=[-0.79,0.07] pivot."
+  },
+  "SM_WaterBottle.fbx": {
+    "path": "Assets/_Project/Art/Environment/Props/Models/SM_WaterBottle.fbx",
+    "tris": 1904,
+    "objs": [
+      {
+        "name": "SM_WaterBottle",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Water_Body",
+          "MAT_Water_Fill",
+          "MAT_Bottle_Label",
+          "MAT_Bottle_Cap",
+          "MAT_Metal_Nozzle"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.226,
+      -0.226,
+      -0.524
+    ],
+    "bounds_blender_max": [
+      0.226,
+      0.226,
+      0.52
+    ],
+    "size_blender": [
+      0.452,
+      0.452,
+      1.044
+    ],
+    "size_unity": [
+      0.452,
+      1.044,
+      0.452
+    ],
+    "features": {},
+    "notes": "40-seg contoured plastic bottle with grip rings, knurled cap & stainless sipper tube centered at (0,0,0)."
+  },
+  "SM_CardboardTunnel.fbx": {
+    "path": "Assets/_Project/Art/Environment/Props/Models/SM_CardboardTunnel.fbx",
+    "tris": 3028,
+    "objs": [
+      {
+        "name": "SM_CardboardTunnel",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mats": [
+          "MAT_Tunnel_Kraft",
+          "MAT_Tunnel_Rib",
+          "MAT_Tunnel_Tape"
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -1.038,
+      -1.338,
+      0.0
+    ],
+    "bounds_blender_max": [
+      1.038,
+      1.338,
+      1.238
+    ],
+    "size_blender": [
+      2.076,
+      2.676,
+      1.238
+    ],
+    "size_unity": [
+      2.076,
+      1.238,
+      2.676
+    ],
+    "features": {},
+    "notes": "36-seg continuous smooth corrugated arch tunnel with flute rims & contoured tape."
+  }
+}

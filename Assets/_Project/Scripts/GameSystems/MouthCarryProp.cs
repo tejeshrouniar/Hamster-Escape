@@ -25,6 +25,7 @@ namespace HamsterEscape.GameSystems
         [SerializeField] private MeshHighlightFX _highlightFx;
         [SerializeField] private AudioClip _grabClip;
         [SerializeField] private AudioClip _plugInClip;
+        [SerializeField] private ParticleSystem _sparkBurst;
 
         [Header("Plug Geometry (Unity Y-up local)")]
         [SerializeField] private Vector3 _bootLocalOffset = new Vector3(0f, 0.15f, -0.52f);
@@ -41,14 +42,17 @@ namespace HamsterEscape.GameSystems
         public UnityEvent OnPluggedIn = new UnityEvent();
 
         private SqueakPlayer _player;
+        private SqueakCameraRig _cam;
         private GoreVfxPool _vfxPool;
         private bool _carrying;
+        private bool _snapping;
         private bool _pluggedIn;
         private bool _isNearPickup;
         private bool _isNearSocket;
         private bool _prevTouchChewHeld;
         private bool _touchInteractQueued;
         private Vector3 _plugHomePos;
+        private Vector3 _carryVel;
         private Quaternion _plugHomeRot = Quaternion.identity;
         private Quaternion _plugVisualToObjectOffset = Quaternion.identity;
         private float _bobPhase;
@@ -64,7 +68,8 @@ namespace HamsterEscape.GameSystems
             Material poweredCordMat, GameObject poweredGate, GameObject pickupHighlight = null,
             AudioClip grabClip = null, AudioClip plugInClip = null,
             Vector3? bootLocalOffset = null, Vector3? plugInsertRotationOffset = null,
-            float gateSlideHeight = 2.3f, MeshHighlightFX highlightFx = null)
+            float gateSlideHeight = 2.3f, MeshHighlightFX highlightFx = null,
+            ParticleSystem sparkBurst = null)
         {
             _plugObject = plugObject;
             _cordAnchor = cordAnchor;
@@ -88,6 +93,7 @@ namespace HamsterEscape.GameSystems
 
             _grabClip = grabClip;
             _plugInClip = plugInClip;
+            if (sparkBurst != null) _sparkBurst = sparkBurst;
             if (bootLocalOffset.HasValue) _bootLocalOffset = bootLocalOffset.Value;
             if (plugInsertRotationOffset.HasValue) _plugInsertRotationOffset = plugInsertRotationOffset.Value;
             _gateSlideHeight = gateSlideHeight;
@@ -98,13 +104,14 @@ namespace HamsterEscape.GameSystems
 
         public void TriggerTouchInteract()
         {
-            if (_pluggedIn) return;
+            if (_pluggedIn || _snapping) return;
             _touchInteractQueued = true;
         }
 
         private void Awake()
         {
             _player = FindAnyObjectByType<SqueakPlayer>();
+            _cam = FindAnyObjectByType<SqueakCameraRig>();
             _vfxPool = FindAnyObjectByType<GoreVfxPool>();
             if (_highlightFx == null && _pickupHighlight != null)
             {
@@ -153,6 +160,12 @@ namespace HamsterEscape.GameSystems
                 return;
             }
 
+            if (_snapping)
+            {
+                UpdateCordCurve();
+                return;
+            }
+
             if (_player == null || Time.timeScale <= 0f) return;
 
             Keyboard kb = Keyboard.current;
@@ -175,22 +188,27 @@ namespace HamsterEscape.GameSystems
                 if (_isNearPickup && interactPressed)
                 {
                     _carrying = true;
+                    _carryVel = Vector3.zero;
                     _isNearPickup = false;
                     SetHighlightVisible(false);
                     if (_grabClip != null) AudioSource.PlayClipAtPoint(_grabClip, _plugObject.position, 0.85f);
+                    Core.MobilePerformanceBootstrap.TriggerHaptic(false);
                 }
             }
             else
             {
                 _isNearPickup = false;
-                _bobPhase += Time.deltaTime * 10f;
+                float speedNorm = Mathf.Clamp01(_player.HorizontalSpeed / 3.2f);
+                _bobPhase += Time.deltaTime * Mathf.Lerp(4f, 12f, speedNorm);
+                float bobAmp = Mathf.Lerp(0.012f, 0.042f, speedNorm);
                 Vector3 targetPos = _player.transform.position
                     + _player.transform.forward * _mouthForwardOffset
-                    + Vector3.up * (_mouthHeightOffset + Mathf.Sin(_bobPhase) * 0.03f);
+                    + Vector3.up * (_mouthHeightOffset + Mathf.Sin(_bobPhase) * bobAmp);
                 Quaternion desiredRot = _player.transform.rotation * _plugVisualToObjectOffset;
 
-                _plugObject.position = Vector3.Lerp(_plugObject.position, targetPos, Time.deltaTime * 22f);
-                _plugObject.rotation = Quaternion.Slerp(_plugObject.rotation, desiredRot, Time.deltaTime * 22f);
+                // Critically damped spring follow for tactile weight in Pip's jaws!
+                _plugObject.position = Vector3.SmoothDamp(_plugObject.position, targetPos, ref _carryVel, 0.055f, 16f, Time.deltaTime);
+                _plugObject.rotation = Quaternion.Slerp(_plugObject.rotation, desiredRot, 1f - Mathf.Exp(-18f * Time.deltaTime));
 
                 if (_socketTarget != null)
                 {
@@ -198,7 +216,7 @@ namespace HamsterEscape.GameSystems
                     _isNearSocket = sockDist <= _plugRadius + 0.6f;
                     if (sockDist <= _plugRadius || (_isNearSocket && interactPressed))
                     {
-                        CompletePlugIn();
+                        StartCoroutine(MagneticSnapRoutine());
                     }
                 }
                 else
@@ -210,9 +228,40 @@ namespace HamsterEscape.GameSystems
             UpdateCordCurve();
         }
 
+        private IEnumerator MagneticSnapRoutine()
+        {
+            _carrying = false;
+            _snapping = true;
+            _isNearPickup = false;
+            _isNearSocket = false;
+            SetHighlightVisible(false);
+
+            Vector3 startPos = _plugObject.position;
+            Quaternion startRot = _plugObject.rotation;
+            Vector3 endPos = _socketTarget != null ? _socketTarget.position : startPos;
+            Quaternion endRot = _socketTarget != null
+                ? _socketTarget.rotation * Quaternion.Euler(_plugInsertRotationOffset) * _plugVisualToObjectOffset
+                : _plugHomeRot;
+
+            float t = 0f;
+            while (t < 1f)
+            {
+                t += Time.deltaTime / 0.14f;
+                float u = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t));
+                _plugObject.position = Vector3.Lerp(startPos, endPos, u);
+                _plugObject.rotation = Quaternion.Slerp(startRot, endRot, u);
+                UpdateCordCurve();
+                yield return null;
+            }
+
+            _snapping = false;
+            CompletePlugIn();
+        }
+
         private void CompletePlugIn()
         {
             _carrying = false;
+            _snapping = false;
             _pluggedIn = true;
             _isNearPickup = false;
             _isNearSocket = false;
@@ -239,8 +288,15 @@ namespace HamsterEscape.GameSystems
             }
 
             if (_plugInClip != null) AudioSource.PlayClipAtPoint(_plugInClip, _plugObject.position, 0.95f);
-            if (_vfxPool == null) _vfxPool = FindAnyObjectByType<GoreVfxPool>();
+            if (_sparkBurst != null)
+            {
+                _sparkBurst.transform.position = _plugObject.position;
+                _sparkBurst.Emit(16);
+            }
+
             _vfxPool?.SpawnSparks(_plugObject.position, 14);
+            _cam?.AddShake(0.16f, 0.18f);
+            Core.MobilePerformanceBootstrap.TriggerHaptic(true);
 
             if (_poweredGate != null) StartCoroutine(OpenGateRoutine(_poweredGate.transform, _gateSlideHeight));
             OnPluggedIn?.Invoke();

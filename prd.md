@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Active v3.1 — Prefab-First Showcase + Android 60 FPS Overhaul (No Story / No Cutscenes Yet) |
+| Status | Active v3.2 — Wave 5 High-Poly, Realistic PBR, Audio, Physics & Android/itch.io Polish |
 | Last updated | 2026-12-31 |
 | Game | Kittu the Hamster (3D Third-Person Horror, Android-First) |
 | Engine | Unity 6000.7.1f1, Universal Render Pipeline (3D), C# |
@@ -122,3 +122,4 @@ Aligned to showcase hazards with selective bone/skull/blast bursts on **`#3/#8/#
 | 2026-12-24–28 | 1.0–2.1 | Earlier 2.5D and `Level_3D_Horror_Box` PRDs. | Agent |
 | 2026-12-31 | 3.0 | Pivoted to Prefab-First Showcase Phase in `Level_Main.unity`: removed story/cutscenes/act music/ending props; documented 10 puzzle prefabs, 12 DeathFX animation prefabs, 7 animated hazards, kept props/textures, and minimal HUD. | Agent |
 | 2026-12-31 | 3.1 | Aligned 12 DeathFX hazard cards (`#4` Vacuum/Void, `#6` Sticky Glue Board, `#9` Heart Attack shock→BOOM blood & bones, `#10` Snap Mouse Trap, selective bones/skull/blasts on `#3/#8/#9/#10`), transparent mesh-shaped Fresnel highlighting, upgraded `#2/#3/#4/#5/#6/#7/#8/#9` puzzles, dark-backed world signs, 83 kept prop prefabs, and Android-first requirements (Landscape-only, 60 FPS, multi-touch right-side look, `Sneak`/`Sprint`/`Chew`/`Jump`/`Launch`, safe area, ASTC, `Android_URP.asset`). | Agent |
+| 2026-12-31 | 3.2 | Wave 5 polish: rounded glassmorphic HUD (10 UI sprites + `UI_WheelZones` yellow/green/red track), tactile controller/push/knockback/bounce physics + haptics, 35 upgraded smooth FBXs, 25 PBR/VFX textures, 25 layered SFX (`1.09 MB`), Trilight lighting + contact shadows + particles, and itch.io WebGL (`1280×720`, Brotli + Decompression Fallback) + Android `Android_URP` budgets. | Agent |

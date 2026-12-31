@@ -15,6 +15,7 @@ namespace HamsterEscape.GameSystems
             public Transform transform;
             public Renderer renderer;
             public Vector3 velocity;
+            public Vector3 angularVel;
             public Quaternion baseLocalRot;
             public float groundY;
             public float life;
@@ -35,6 +36,12 @@ namespace HamsterEscape.GameSystems
         [SerializeField] private Material _softPuffMat;
         [SerializeField] private Material _toxicPuffMat;
         [SerializeField] private Material _fireSmokeMat;
+
+        [Header("Pooled Reusable ParticleSystems (Optional)")]
+        [SerializeField] private ParticleSystem _bloodMistPs;
+        [SerializeField] private ParticleSystem _dustShockwavePs;
+        [SerializeField] private ParticleSystem _smokePs;
+        [SerializeField] private ParticleSystem _sparksPs;
 
         [Header("Mesh Prefabs & Sizing")]
         [SerializeField] private GameObject _bonePrefab;
@@ -89,6 +96,25 @@ namespace HamsterEscape.GameSystems
             if (sparkMat != null) _sparkMat = sparkMat;
         }
 
+        public void ConfigureParticleSystems(
+            ParticleSystem bloodMist = null,
+            ParticleSystem dustShockwave = null,
+            ParticleSystem smoke = null,
+            ParticleSystem sparks = null)
+        {
+            if (bloodMist != null) _bloodMistPs = bloodMist;
+            if (dustShockwave != null) _dustShockwavePs = dustShockwave;
+            if (smoke != null) _smokePs = smoke;
+            if (sparks != null) _sparksPs = sparks;
+        }
+
+        private static void EmitPs(ParticleSystem ps, Vector3 worldPos, int count)
+        {
+            if (ps == null || count <= 0) return;
+            ps.transform.position = worldPos;
+            ps.Emit(count);
+        }
+
         private void Awake()
         {
             EnsurePools();
@@ -99,6 +125,8 @@ namespace HamsterEscape.GameSystems
             EnsurePools();
             float gy = ResolveGroundY(pos, groundY);
             SpawnBloodDecal(pos, Random.Range(1.4f, 2.1f), gy);
+            EmitPs(_bloodMistPs, pos + Vector3.up * 0.22f, 18);
+            if (includeSoot) EmitPs(_smokePs, pos + Vector3.up * 0.26f, 12);
             EmitChunks(pos + Vector3.up * 0.2f, 22, _bloodChunkMat, BloodFallbackCol, 5.2f, 12f, 1.35f, 0.095f, gy);
             EmitChunks(pos + Vector3.up * 0.2f, 8, _fluffMat, FluffFallbackCol, 3.6f, 9f, 1.2f, 0.08f, gy);
             if (includeSoot) EmitChunks(pos + Vector3.up * 0.25f, 14, _sootMat, SootFallbackCol, 4.0f, 8f, 1.4f, 0.09f, gy);
@@ -109,6 +137,7 @@ namespace HamsterEscape.GameSystems
             EnsurePools();
             float gy = ResolveGroundY(pos, groundY);
             SpawnBloodDecal(pos, 2.35f, gy);
+            EmitPs(_bloodMistPs, pos + Vector3.up * 0.26f, 26);
             EmitChunks(pos + Vector3.up * 0.25f, 34, _bloodChunkMat, BloodFallbackCol, 6.4f, 12f, 1.55f, 0.11f, gy);
         }
 
@@ -125,6 +154,7 @@ namespace HamsterEscape.GameSystems
             if (spawnBlood)
             {
                 SpawnBloodDecal(pos, 2.25f, groundY);
+                EmitPs(_bloodMistPs, pos + Vector3.up * 0.24f, 22);
                 EmitChunks(pos + Vector3.up * 0.25f, 28, _bloodChunkMat, BloodFallbackCol, 6.0f, 12f, 1.5f, 0.105f, groundY);
             }
 
@@ -140,6 +170,7 @@ namespace HamsterEscape.GameSystems
                     b.transform.localScale = Vector3.one * Random.Range(0.75f, 1.25f);
                     Vector3 dir = new Vector3(Random.Range(-1f, 1f), Random.Range(0.65f, 1.5f), Random.Range(-1f, 1f)).normalized;
                     b.velocity = dir * Random.Range(3.2f, 6.2f);
+                    b.angularVel = new Vector3(Random.Range(-420f, 420f), Random.Range(-360f, 360f), Random.Range(-320f, 320f));
                     b.groundY = groundY + 0.06f;
                     b.life = 2.0f;
                     b.maxLife = 2.0f;
@@ -159,6 +190,7 @@ namespace HamsterEscape.GameSystems
                 sk.transform.rotation = Quaternion.Euler(Random.Range(-25f, 25f), Random.Range(0f, 360f), Random.Range(-15f, 15f)) * sk.baseLocalRot;
                 sk.transform.localScale = Vector3.one * 1.15f;
                 sk.velocity = new Vector3(Random.Range(-1.1f, 1.1f), 5.6f, Random.Range(-1.1f, 1.1f));
+                sk.angularVel = new Vector3(Random.Range(-240f, 240f), Random.Range(-380f, 380f), Random.Range(-180f, 180f));
                 sk.groundY = groundY + 0.12f;
                 sk.life = 2.4f;
                 sk.maxLife = 2.4f;
@@ -196,6 +228,7 @@ namespace HamsterEscape.GameSystems
         public void SpawnSparks(Vector3 pos, int count = 8, float? groundY = null)
         {
             EnsurePools();
+            EmitPs(_sparksPs, pos, count);
             EmitChunks(pos, count, _sparkMat, SparkFallbackCol, 4.6f, 7f, 0.38f, 0.065f, ResolveGroundY(pos, groundY));
         }
 
@@ -209,6 +242,8 @@ namespace HamsterEscape.GameSystems
         {
             EnsurePools();
             float gy = ResolveGroundY(pos, groundY);
+            EmitPs(_sparksPs, pos + Vector3.up * 0.25f, 20);
+            EmitPs(_smokePs, pos + Vector3.up * 0.30f, 14);
             EmitChunks(pos + Vector3.up * 0.25f, 20, _sparkMat, SparkFallbackCol, 5.2f, 6.5f, 0.45f, 0.07f, gy);
             EmitChunks(pos + Vector3.up * 0.28f, 16, _sootMat ?? _softPuffMat, SootFallbackCol, 3.0f, 2.8f, 1.2f, 0.14f, gy);
         }
@@ -217,6 +252,7 @@ namespace HamsterEscape.GameSystems
         {
             EnsurePools();
             float gy = ResolveGroundY(pos, groundY);
+            EmitPs(_smokePs, pos + Vector3.up * 0.26f, 18);
             EmitChunks(pos + Vector3.up * 0.25f, 16, _fireSmokeMat ?? _softPuffMat, FireSmokeFallbackCol, 3.8f, -1.4f, 1.0f, 0.15f, gy);
             EmitChunks(pos + Vector3.up * 0.22f, 12, _sootMat ?? _softPuffMat, SootFallbackCol, 3.2f, -0.8f, 1.2f, 0.16f, gy);
         }
@@ -225,6 +261,7 @@ namespace HamsterEscape.GameSystems
         {
             EnsurePools();
             float gy = ResolveGroundY(pos, groundY);
+            EmitPs(_smokePs, pos + Vector3.up * 0.24f, 14);
             EmitChunks(pos + Vector3.up * 0.22f, 18, _toxicPuffMat ?? _softPuffMat, ToxicFallbackCol, 2.8f, -1.2f, 1.15f, 0.15f, gy);
         }
 
@@ -232,6 +269,7 @@ namespace HamsterEscape.GameSystems
         {
             EnsurePools();
             float gy = ResolveGroundY(pos, groundY);
+            EmitPs(_dustShockwavePs, pos + Vector3.up * 0.08f, Mathf.Max(8, count));
             EmitChunks(pos + Vector3.up * 0.18f, count, _softPuffMat ?? _fluffMat, DustFallbackCol, 3.2f, 0.8f, 0.9f, 0.14f, gy);
         }
 
@@ -326,14 +364,31 @@ namespace HamsterEscape.GameSystems
                 if (nextPos.y < c.groundY)
                 {
                     nextPos.y = c.groundY;
-                    c.velocity.x *= 0.48f;
-                    c.velocity.z *= 0.48f;
-                    c.velocity.y = Mathf.Abs(c.velocity.y) * 0.28f;
+                    c.velocity.x *= 0.56f;
+                    c.velocity.z *= 0.56f;
+                    float bounceY = Mathf.Abs(c.velocity.y) * (keepSize ? 0.42f : 0.28f);
+                    c.velocity.y = bounceY > 0.35f ? bounceY : 0f;
+                    c.angularVel *= 0.52f;
                 }
 
                 c.transform.position = nextPos;
-                c.transform.Rotate(240f * dt, 180f * dt, 0f, Space.Self);
-                if (!keepSize && c.life < c.maxLife * 0.35f) c.transform.localScale *= 0.92f;
+                if (keepSize)
+                {
+                    c.transform.Rotate(c.angularVel.x * dt, c.angularVel.y * dt, c.angularVel.z * dt, Space.Self);
+                    if (nextPos.y <= c.groundY + 0.004f && c.velocity.y <= 0.05f)
+                    {
+                        float rollDamp = Mathf.Exp(-5.0f * dt);
+                        c.velocity.x *= rollDamp;
+                        c.velocity.z *= rollDamp;
+                        c.angularVel *= rollDamp;
+                    }
+                }
+                else
+                {
+                    c.transform.Rotate(240f * dt, 180f * dt, 0f, Space.Self);
+                    if (c.life < c.maxLife * 0.35f) c.transform.localScale *= 0.92f;
+                }
+
                 list[i] = c;
             }
         }

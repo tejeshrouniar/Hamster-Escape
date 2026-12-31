@@ -53,8 +53,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.58, y: 0.58000004, z: 0.58000004}
-  m_Center: {x: 0, y: 0.29, z: -0.000000034570697}
+  m_Size: {x: 0.58, y: 0.58, z: 0.58}
+  m_Center: {x: 0, y: 0.28999996, z: -0.000000034570693}
 --- !u!114 &6281711322906981568
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,8 +69,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: HamsterEscape.Project.Runtime::HamsterEscape.Puzzles.PushableProp
   _propTag: Sugar_Cube
   _pushSpeed: 2.65
+  _frictionDamping: 6.8
   _lockWhenSocketed: 1
   _glowIndicator: {fileID: 0}
+  _pushDust: {fileID: 0}
+  _slideClip: {fileID: 0}
 --- !u!1001 &7741989610900840625
 PrefabInstance:
   m_ObjectHideFlags: 0
