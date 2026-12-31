@@ -32,6 +32,7 @@ Material:
     - _AngularVel: 960
     - _GoreBlend: 1
     - _SwirlAmount: 0.85
+    - _UseZAsUp: 1
     m_Colors:
     - _BaseColor: {r: 0.92, g: 0.06, b: 0.12, a: 1}
   m_BuildTextureStacks: []

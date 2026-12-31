@@ -27,10 +27,15 @@ Material:
         m_Texture: {fileID: 2800000, guid: 50b59282272cc3642be5e3d7fddff943, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _XRayTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _FlickerHz: 14
     - _SootTint: 0.55
+    - _UseZAsUp: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []

@@ -162,7 +162,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7407930757912488474}
+  - {fileID: 7009000406377106930}
   - {fileID: 97292001845824851}
   - {fileID: 5816605950853166168}
   m_Father: {fileID: 248783960859228289}
@@ -205,8 +205,8 @@ MonoBehaviour:
   _oneBiteBrittle: 1
   _isLethalWire: 0
   _chewSeconds: 0.28
-  _state100: {fileID: 1387870420997099929}
-  _state50: {fileID: 1387870420997099929}
+  _state100: {fileID: 7642371173633578824}
+  _state50: {fileID: 7642371173633578824}
   _state0: {fileID: 5684929829049671662}
   _highlightOutline: {fileID: 4227447428308651304}
   _blockingCollider: {fileID: 3553605060055957567}
@@ -3010,13 +3010,13 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5afb9058d67debe8daa51ba60cc85964, type: 3}
---- !u!1 &1387870420997099929 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 5afb9058d67debe8daa51ba60cc85964, type: 3}
-  m_PrefabInstance: {fileID: 7407930757912488473}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &7407930757912488474 stripped
+--- !u!4 &7009000406377106930 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5afb9058d67debe8daa51ba60cc85964, type: 3}
+  m_PrefabInstance: {fileID: 7407930757912488473}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7642371173633578824 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 5afb9058d67debe8daa51ba60cc85964, type: 3}
   m_PrefabInstance: {fileID: 7407930757912488473}
   m_PrefabAsset: {fileID: 0}

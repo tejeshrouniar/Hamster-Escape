@@ -30,6 +30,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _CheekScale: 2.1
+    - _UseZAsUp: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _BlushColor: {r: 0.784, g: 0.24299997, b: 0.21599996, a: 1}
