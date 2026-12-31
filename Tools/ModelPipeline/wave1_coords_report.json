@@ -1,0 +1,960 @@
+{
+  "SM_Wall_Outlet_Socket.fbx": {
+    "tris": 1296,
+    "objs": [
+      {
+        "name": "SM_Wall_Outlet_Socket",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.61,
+      -0.399,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.61,
+      0.51,
+      1.4534
+    ],
+    "size_blender": [
+      1.22,
+      0.909,
+      1.4534
+    ],
+    "size_unity": [
+      1.22,
+      1.4534,
+      0.909
+    ],
+    "features": {
+      "OutletFrontFace": {
+        "blender": [
+          0.0,
+          -0.375,
+          0.62
+        ],
+        "unity": [
+          -0.0,
+          0.62,
+          0.375
+        ]
+      },
+      "SlotCenter": {
+        "blender": [
+          0.0,
+          -0.34,
+          0.62
+        ],
+        "unity": [
+          -0.0,
+          0.62,
+          0.34
+        ]
+      },
+      "SlotLeft": {
+        "blender": [
+          -0.16,
+          -0.34,
+          0.62
+        ],
+        "unity": [
+          0.16,
+          0.62,
+          0.34
+        ]
+      },
+      "SlotRight": {
+        "blender": [
+          0.16,
+          -0.34,
+          0.62
+        ],
+        "unity": [
+          -0.16,
+          0.62,
+          0.34
+        ]
+      },
+      "GroundHole": {
+        "blender": [
+          0.0,
+          -0.34,
+          0.39
+        ],
+        "unity": [
+          -0.0,
+          0.39,
+          0.34
+        ]
+      },
+      "LedBezelCenter": {
+        "blender": [
+          0.0,
+          -0.18,
+          1.39
+        ],
+        "unity": [
+          -0.0,
+          1.39,
+          0.18
+        ]
+      }
+    },
+    "notes": "Centered on main steel housing (0,0). Cream faceplate & recessed prong slots face Blender -Y (= Unity +Z). Rotate 180 deg Y in Unity to face -Z toward player."
+  },
+  "SM_Power_Plug.fbx": {
+    "tris": 508,
+    "objs": [
+      {
+        "name": "SM_Power_Plug",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.29,
+      -0.52,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.29,
+      0.52,
+      0.3
+    ],
+    "size_blender": [
+      0.58,
+      1.04,
+      0.3
+    ],
+    "size_unity": [
+      0.58,
+      0.3,
+      1.04
+    ],
+    "features": {
+      "ProngTip": {
+        "blender": [
+          0.0,
+          -0.52,
+          0.15
+        ],
+        "unity": [
+          -0.0,
+          0.15,
+          0.52
+        ]
+      },
+      "FaceCollarFront": {
+        "blender": [
+          0.0,
+          -0.25,
+          0.15
+        ],
+        "unity": [
+          -0.0,
+          0.15,
+          0.25
+        ]
+      },
+      "BootTip": {
+        "blender": [
+          0.0,
+          0.52,
+          0.15
+        ],
+        "unity": [
+          -0.0,
+          0.15,
+          -0.52
+        ]
+      },
+      "CenterGrip": {
+        "blender": [
+          0.0,
+          -0.0,
+          0.15
+        ],
+        "unity": [
+          -0.0,
+          0.15,
+          0.0
+        ]
+      }
+    },
+    "notes": "Prongs face Blender -Y (= Unity +Z) matching Pip forward; boot faces Blender +Y (= Unity -Z) for trailing cord. Spacing \u00b10.16m matches SM_Wall_Outlet_Socket."
+  },
+  "SM_Book_Rope_Retainer.fbx": {
+    "tris": 2564,
+    "objs": [
+      {
+        "name": "State_100",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "State_50",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "State_0",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.31,
+      -0.5575,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.31,
+      0.5575,
+      1.12
+    ],
+    "size_blender": [
+      0.62,
+      1.115,
+      1.12
+    ],
+    "size_unity": [
+      0.62,
+      1.12,
+      1.115
+    ],
+    "features": {
+      "PegCenter": {
+        "blender": [
+          0.0,
+          -0.3375,
+          0.06
+        ],
+        "unity": [
+          -0.0,
+          0.06,
+          0.3375
+        ]
+      },
+      "BookRingAnchor": {
+        "blender": [
+          0.0,
+          0.4225,
+          0.98
+        ],
+        "unity": [
+          -0.0,
+          0.98,
+          -0.4225
+        ]
+      },
+      "ChewMiddle": {
+        "blender": [
+          0.0,
+          0.0825,
+          0.64
+        ],
+        "unity": [
+          -0.0,
+          0.64,
+          -0.0825
+        ]
+      }
+    },
+    "notes": "3 chew states (State_100/50/0) sharing exact chunky oak floor cleat & bolted book ring. Upper ring faces Blender +Y (= Unity -Z) toward standing book."
+  },
+  "SM_Bottle_Stand.fbx": {
+    "tris": 904,
+    "objs": [
+      {
+        "name": "SM_Bottle_Stand",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -1.08,
+      -1.14,
+      0.0
+    ],
+    "bounds_blender_max": [
+      1.08,
+      0.11,
+      2.588
+    ],
+    "size_blender": [
+      2.16,
+      1.25,
+      2.588
+    ],
+    "size_unity": [
+      2.16,
+      2.588,
+      1.25
+    ],
+    "features": {
+      "BottleSwingPivot": {
+        "blender": [
+          0.0,
+          0.0,
+          1.95
+        ],
+        "unity": [
+          -0.0,
+          1.95,
+          -0.0
+        ]
+      },
+      "SwingEyeletCenter": {
+        "blender": [
+          0.0,
+          0.0,
+          2.05
+        ],
+        "unity": [
+          -0.0,
+          2.05,
+          -0.0
+        ]
+      },
+      "BaseCenter": {
+        "blender": [
+          0.0,
+          -0.82,
+          0.0
+        ],
+        "unity": [
+          -0.0,
+          0.0,
+          0.82
+        ]
+      }
+    },
+    "notes": "Origin sits directly below BottleSwingPivot (0,0,0 -> pivot at (0,1.95,0), brass eyelet ring at (0,2.05,0) clearing SM_WaterBottle top at y=2.02!). Rear gantry sits at Blender -Y (= Unity +Z = +0.82m)."
+  },
+  "SM_Glue_Trap_Board.fbx": {
+    "tris": 1240,
+    "objs": [
+      {
+        "name": "SM_Glue_Trap_Board",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -1.07,
+      -0.97,
+      0.0
+    ],
+    "bounds_blender_max": [
+      1.07,
+      0.97,
+      0.1211
+    ],
+    "size_blender": [
+      2.14,
+      1.94,
+      0.1211
+    ],
+    "size_unity": [
+      2.14,
+      0.1211,
+      1.94
+    ],
+    "features": {
+      "GlueCenter": {
+        "blender": [
+          0.0,
+          0.0,
+          0.082
+        ],
+        "unity": [
+          -0.0,
+          0.082,
+          -0.0
+        ]
+      }
+    },
+    "notes": "Classic cream/red cardboard glue tray with bold wavy amber adhesive pad (MAT_Glue_Amber has planar 0..1 UVs for TEX_Glue_Amber + normal map)."
+  },
+  "SM_Vacuum_Hose.fbx": {
+    "tris": 2036,
+    "objs": [
+      {
+        "name": "SM_Vacuum_Hose",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.7325,
+      -1.1463,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.7325,
+      1.1463,
+      1.1092
+    ],
+    "size_blender": [
+      1.465,
+      2.2926,
+      1.1092
+    ],
+    "size_unity": [
+      1.465,
+      1.1092,
+      2.2926
+    ],
+    "features": {
+      "NozzleMouthCenter": {
+        "blender": [
+          0.0,
+          -1.0838,
+          0.22
+        ],
+        "unity": [
+          -0.0,
+          0.22,
+          1.0838
+        ]
+      },
+      "CanisterEnd": {
+        "blender": [
+          0.0,
+          1.1463,
+          0.34
+        ],
+        "unity": [
+          -0.0,
+          0.34,
+          -1.1463
+        ]
+      }
+    },
+    "notes": "Flared nozzle hood & intake mouth face Blender -Y (= Unity +Z). Rotate -90 deg Y in Unity to aim intake straight along +X suction lane."
+  },
+  "SM_Hair_Dryer_Vent.fbx": {
+    "tris": 980,
+    "objs": [
+      {
+        "name": "SM_Hair_Dryer_Vent",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.84,
+      -0.84,
+      0.0
+    ],
+    "bounds_blender_max": [
+      1.0617,
+      0.84,
+      0.43
+    ],
+    "size_blender": [
+      1.9017,
+      1.68,
+      0.43
+    ],
+    "size_unity": [
+      1.9017,
+      0.43,
+      1.68
+    ],
+    "features": {
+      "GrateCenter": {
+        "blender": [
+          0.0,
+          0.0,
+          0.315
+        ],
+        "unity": [
+          -0.0,
+          0.315,
+          -0.0
+        ]
+      },
+      "CableCollar": {
+        "blender": [
+          1.04,
+          0.0,
+          0.215
+        ],
+        "unity": [
+          -1.04,
+          0.215,
+          -0.0
+        ]
+      }
+    },
+    "notes": "Centered strictly on grate frame (0,0) so updraft particles align dead-center! Open side collar points Blender +X (= Unity -X) toward switch cable."
+  },
+  "SM_Roomba_Bot.fbx": {
+    "tris": 1172,
+    "objs": [
+      {
+        "name": "SM_Roomba_Bot",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.7608,
+      -0.6977,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.6335,
+      0.645,
+      0.4012
+    ],
+    "size_blender": [
+      1.3943,
+      1.3427,
+      0.4012
+    ],
+    "size_unity": [
+      1.3943,
+      0.4012,
+      1.3427
+    ],
+    "features": {
+      "RoombaFrontVisor": {
+        "blender": [
+          0.0,
+          -0.698,
+          0.1308
+        ],
+        "unity": [
+          -0.0,
+          0.1308,
+          0.698
+        ]
+      },
+      "SweeperHub": {
+        "blender": [
+          -0.44,
+          -0.36,
+          0.0408
+        ],
+        "unity": [
+          0.44,
+          0.0408,
+          0.36
+        ]
+      }
+    },
+    "notes": "Centered strictly on circular chassis (0,0) so patrol rotation never wobbles! Front crimson visor & angry eyes face Blender -Y (= Unity +Z) matching RoombaHazard.cs."
+  },
+  "SM_MouseTrap_Snap.fbx": {
+    "tris": 2208,
+    "objs": [
+      {
+        "name": "MouseTrap_Base",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "MouseTrap_SnapBar",
+        "loc": [
+          0.0,
+          0.0,
+          0.31
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.83,
+      -1.18,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.83,
+      1.18,
+      0.5298
+    ],
+    "size_blender": [
+      1.66,
+      2.36,
+      0.5298
+    ],
+    "size_unity": [
+      1.66,
+      0.5298,
+      2.36
+    ],
+    "features": {
+      "SnapBarAxlePivot": {
+        "blender": [
+          0.0,
+          0.0,
+          0.31
+        ],
+        "unity": [
+          -0.0,
+          0.31,
+          -0.0
+        ]
+      },
+      "SnapBarCrossCenterArmed": {
+        "blender": [
+          0.0,
+          0.96,
+          0.31
+        ],
+        "unity": [
+          -0.0,
+          0.31,
+          -0.96
+        ]
+      },
+      "CheeseBaitCenter": {
+        "blender": [
+          0.0,
+          -0.7,
+          0.41
+        ],
+        "unity": [
+          -0.0,
+          0.41,
+          0.7
+        ]
+      }
+    },
+    "notes": "Cheese bait faces Blender -Y (= Unity +Z); SnapBar cocked toward Blender +Y (= Unity -Z) with axle pivot at Unity (0,0.31,0). In Unity, R_x(+165 deg)*(0,0,-1) = (0,+0.26,+0.97) slams bar UP OVER the springs onto cheese!"
+  },
+  "SM_Cardboard_Switch_Pin.fbx": {
+    "tris": 804,
+    "objs": [
+      {
+        "name": "SM_Cardboard_Switch_Pin",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.56,
+      -0.445,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.43,
+      0.33,
+      1.485
+    ],
+    "size_blender": [
+      0.99,
+      0.775,
+      1.485
+    ],
+    "size_unity": [
+      0.99,
+      1.485,
+      0.775
+    ],
+    "features": {
+      "LeverGrip": {
+        "blender": [
+          0.0,
+          -0.34,
+          1.38
+        ],
+        "unity": [
+          -0.0,
+          1.38,
+          0.34
+        ]
+      },
+      "CableGland": {
+        "blender": [
+          -0.56,
+          0.0,
+          0.16
+        ],
+        "unity": [
+          0.56,
+          0.16,
+          -0.0
+        ]
+      }
+    },
+    "notes": "Centered strictly on pedestal (0,0) so CableGland lies exactly on z_U=0 pointing Blender -X (= Unity +X) straight toward SM_Hair_Dryer_Vent!"
+  },
+  "SM_Bone_Chunk.fbx": {
+    "tris": 508,
+    "objs": [
+      {
+        "name": "SM_Bone_Chunk",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.252,
+      -0.12,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.252,
+      0.12,
+      0.144
+    ],
+    "size_blender": [
+      0.504,
+      0.24,
+      0.144
+    ],
+    "size_unity": [
+      0.504,
+      0.144,
+      0.24
+    ],
+    "features": {},
+    "notes": "Lightweight stylized cartoon femur bone for fast Android death VFX pooling."
+  },
+  "SM_Skull_Cartoon.fbx": {
+    "tris": 616,
+    "objs": [
+      {
+        "name": "SM_Skull_Cartoon",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.188,
+      -0.1767,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.188,
+      0.1767,
+      0.3401
+    ],
+    "size_blender": [
+      0.376,
+      0.3534,
+      0.3401
+    ],
+    "size_unity": [
+      0.376,
+      0.3401,
+      0.3534
+    ],
+    "features": {},
+    "notes": "Lightweight funny cartoon skull facing Blender -Y (= Unity +Z) for electrocution/heart-attack/boom VFX."
+  },
+  "SM_Ceramic_Water_Basin.fbx": {
+    "tris": 1148,
+    "objs": [
+      {
+        "name": "SM_Ceramic_Water_Basin",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -0.75,
+      -0.75,
+      0.0
+    ],
+    "bounds_blender_max": [
+      0.75,
+      0.75,
+      0.4168
+    ],
+    "size_blender": [
+      1.5,
+      1.5,
+      0.4168
+    ],
+    "size_unity": [
+      1.5,
+      0.4168,
+      1.5
+    ],
+    "features": {
+      "WaterSurfaceCenter": {
+        "blender": [
+          0.0,
+          0.0,
+          0.27
+        ],
+        "unity": [
+          -0.0,
+          0.27,
+          -0.0
+        ]
+      }
+    },
+    "notes": "Smooth lathe-revolved ~1.50m x 1.50m x 0.42m porcelain basin with rolled cobalt-blue rim and planar-UV water disc."
+  },
+  "SM_Fluffy_Pastel_Pillow.fbx": {
+    "tris": 1932,
+    "objs": [
+      {
+        "name": "SM_Fluffy_Pastel_Pillow",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "bounds_blender_min": [
+      -1.0674,
+      -0.8734,
+      0.0
+    ],
+    "bounds_blender_max": [
+      1.0674,
+      0.8734,
+      0.5319
+    ],
+    "size_blender": [
+      2.1348,
+      1.7468,
+      0.5319
+    ],
+    "size_unity": [
+      2.1348,
+      0.5319,
+      1.7468
+    ],
+    "features": {},
+    "notes": "True puffy rounded-rectangle plush cushion (~2.1m x 1.7m x 0.56m) with pinched seam piping, center dimple tuft, and 4 corner tassels."
+  }
+}

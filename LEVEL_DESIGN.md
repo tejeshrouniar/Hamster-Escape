@@ -1,55 +1,74 @@
-# Kittu the Hamster — Master Level & Blueprint Specification
+# Kittu the Hamster — Showcase Map & Prefab Layout (`Level_Main.unity`)
 
 | Field | Value |
 | --- | --- |
-| Official Game Title | **Kittu the Hamster** (older working names *Squeak Out* / *Nugget* superseded) |
-| Protagonist | **Kittu** (`SM_Hamster_Pip_Forward.fbx`, `0.36m × 0.42m × 0.66m`) |
-| Death Model | **Splashed Kittu** (`SM_Kittu_Splashed.fbx`) + crimson berry-red decal (`TEX_Blood_Splat.png`) |
-| Birthday Sign | **`"HAPPY 1ST BIRTHDAY, KITTU!"`** |
-| Target Playtime | 20–25 minutes across 4 Acts, 10 Zones, 10 Unique Deaths |
-| Scale Rule | `1 grid square = 1m × 1m` · `1 corridor width ≈ 5× hamster width` · West → East (`+X`) |
-| Occlusion Strategy | Unity 6.7 LTS uses **GPU Occlusion Culling** (legacy CPU Occlusion Bake is deprecated). Static architecture uses `StaticEditorFlags.BatchingStatic`. |
+| Official Game Title | **Kittu the Hamster** (3D Third-Person Horror) |
+| Active Scene | **`Assets/_Project/Scenes/Level_Main.unity`** (SOLE scene in Build Settings) |
+| Phase | **Prefab-First Showcase + Android 60 FPS Overhaul** — Story & cutscenes removed until prefabs feel great |
+| Builder Menu | **`Hamster Escape → Build All Prefabs & Showcase Map (Level_Main)`** (`ShowcaseGymBuilder.cs`) |
+| Scale Rule | `1 Unity unit = 1 meter` · Seamless flat showroom floor (`96m × 74m`) · Landscape-only Android target (60 FPS) |
+| Last updated | 2026-12-31 |
+
+> All previous story/act zones, intro/ending cutscenes, birthday props, and owner reveal scripts were intentionally removed. Once every prefab, puzzle, animation, death FX, and prop feels great in this showcase map, a new story and cutscenes will be built cleanly on top of these prefabs inside `Level_Main.unity`.
 
 ---
 
-## Connected Elevation & Zone Table (`Level_Main.unity`)
+## 4-Wing Showcase Layout (`Assets/_Project/Scenes/Level_Main.unity`)
 
-| Zone | Act | Size (`X × Z`) | World Origin (`X, Y, Z`) | Checkpoint | Deaths | Blueprint Source |
-| --- | --- | --- | --- | --- | --- | --- |
-| **1A** Cardboard Castle Nursery | 1 | `8m × 6m` | `(0, 0.0, 0)` | `CP-1A` | `#1` Flattened | `01_Act1_Zone1A_Cardboard_Castle_Nursery.png` |
-| **1B** Sunroom Box Maze | 1 | `10m × 6m` | `(8, 0.0, 0)` | `CP-1B` | `#3` Orbital Splat | `02_Act1_Zone1B_Sunroom_Box_Maze.png` |
-| **2A** Leaky Water-Bottle Tunnel | 2 | `12m × 4m` | `(18, -2.0, 1)` | `CP-2A` | `#2` Soggy Soup | `03_Act2_Zone2A_Water_Bottle_Tunnel.png` |
-| **2B** Utility Duct & Vacuum Hall | 2 | `14m × 5m` | `(30, -2.0, 0.5)` | `CP-2B` | `#4` Void, `#5` Crispy | `04_Act2_Zone2B_Utility_Duct_Vacuum_Hall.png` |
-| **2C** Pantry Shelf & Heat Vent | 2 | `10m × 5m` | `(44, -2.0, 0.5)` → `+3.5m` | `CP-2C` | `#6` Snack, `#7` Popcorn | `05_Act2_Zone2C_Pantry_Shelf_Heat_Vent.png` |
-| **3A** Countertop Blender Maze | 3 | `12m × 6m` | `(54, 3.5, 0)` | `CP-3A` | `#8` Smoothie | `06_Act3_Zone3A_Countertop_Blender_Maze.png` |
-| **3B** Silent TV Shelf | 3 | `10m × 5m` | `(66, 3.5, 0.5)` | `CP-3B` | `#9` Heart Attack | `07_Act3_Zone3B_Silent_TV_Shelf.png` |
-| **3C** Book-Bridge & Mouse Trap | 3 | `9m × 6m` | `(76, 3.5, 0)` | `CP-3C` | `#10` Bookmarked | `08_Act3_Zone3C_Book_Bridge_Mouse_Trap.png` |
-| **4A** Window Sprint Ramp | 4 | `12m × 3m` | `(85, 3.5→4.5, 1.5)` | `CP-4A` | `#1`, `#3` | `09_Act4_Zone4A_Window_Sprint_Ramp.png` |
-| **4B** Exterior Birthday Set | 4 | `8m × 6m` | `(110, 4.5, 0)` | None | None (Win!) | `10_Act4_Zone4B_Exterior_Birthday_Set.png` |
+| Wing | World Bounds | Contents |
+| --- | --- | --- |
+| **Wing 1 — Hub & Movement Gym** | `X = -6..14, Z = -6..6` | Player spawn `(0, 0.06, 0)`, Controls signboard, Demo Reinforced Wall (cannot chew — wobble reject), Jump Steps (`Space`). |
+| **Wing 2 — 10 Playable Puzzles** | `X = 18..76, Z = -10..10` | Wide central aisle with 5 bays North (`Z = +5.5`) and 5 bays South (`Z = -5.5`), each holding a reusable `PF_Puzzle_*.prefab` and a **dark-backed readable world-space sign card** (`ShowcaseBillboard`, culled at distance). |
+| **Wing 3 — 12 Deaths & 7 Hazards** | `X = -6..58, Z = 14..32` | Row 1 (`Z = 19.8`): **12 live looping DeathFX pedestals** + interactive `DeathShowcasePad` circles (`Z = 16.9`, surface rings on `#2/#4`). Row 2 (`Z = 27.5`): **7 live animated Hazard prefabs**. |
+| **Wing 4 — Textures & Props Museum** | `X = -6..74, Z = -15..-30` | **Texture, Normal & VFX Swatch boards** (`Z = -15.2`, incl. `TEX_Glue_Amber`, `TEX_Water_Ripple`, VFX sprites, `TEX_XRay_Ribs`, upgraded `TEX_Hamster_Pip.png`) + **`28×3` museum plinth grid** displaying all **83 kept prop FBXs**. |
 
 ---
 
-## 10 Unique Death Cards
+## Wing 2 — All 10 Puzzle Prefabs & How to Solve
 
-| # | Card Title | Subtitle | Zone | Handler |
-| --- | --- | --- | --- | --- |
-| 1 | `DEATH #1: FLATTENED` | Should have stayed under the arch. | 1A, 4A | Existing Hand slam |
-| 2 | `DEATH #2: SOGGY SOUP` | Divert the bottle next time. | 2A | Existing `DrownRoutine()` |
-| 3 | `DEATH #3: ORBITAL SPLAT` | Aimed for the window. Hit the blades. | 1B, 4A | `WheelLauncherPuzzle` |
-| 4 | `DEATH #4: INTO THE VOID` | Hide in the mug. | 2B | `VacuumCycleZone` (`3s` Pull / `4.5s` Pause) |
-| 5 | `DEATH #5: CRISPY KITTU` | Spicy black vine. | 2B | `ChewableProp` / `UniqueDeathTrigger` |
-| 6 | `DEATH #6: FORBIDDEN SNACK` | Never trust floor chocolate. | 2C | `UniqueDeathTrigger` |
-| 7 | `DEATH #7: POPCORN MODE` | Cool it to amber first. | 2C | `UpdraftLiftZone` |
-| 8 | `DEATH #8: STRAWBERRY SMOOTHIE` | Now I match the owner's breakfast. | 3A | `UniqueDeathTrigger` |
-| 9 | `DEATH #9: HEART ATTACK` | Too loud. Too spooky. | 3B | `FearMeter` (`+35%/flash` + foil) |
-| 10 | `DEATH #10: BOOKMARKED` | Saved your spot on Page 412. | 3C | `UniqueDeathTrigger` |
+| # | Prefab (`Assets/Prefabs/Puzzles/`) | Pos | How to Solve & Key Visuals |
+| --- | --- | --- | --- |
+| 1 | `PF_Puzzle_ChewWall` | `(22, 0, +5.5)` | Hold `J / E / Click` (or Touch `Chew`) to chew through 3 stages (`100% → 50% → Hole`); transparent `MeshHighlightFX` Fresnel glow. |
+| 2 | `PF_Puzzle_BottleDiversion` | `(34, 0, +5.5)` | Chew visible twine on the real `SM_Bottle_Stand` or take the Yellow Bypass; avoid the `1.50m` porcelain basin (`WaterRippleURP`). No ghost wall. |
+| 3 | `PF_Puzzle_WheelLauncher` | `(46, 0, +5.5)` | Approach wheel, spin, and release (`Launch`) inside the **GREEN** gauge zone; grounded forward arc dots lead to target pad. |
+| 4 | `PF_Puzzle_PlugInCord` | `(58, 0, +5.5)` | Press `E / J / Chew` to grab Power Plug in Kittu's mouth, drag live cord to the front-faceplate Wall Outlet (rotated `180° Y`) → opens gate. |
+| 5 | `PF_Puzzle_VacuumAndCover` | `(70, 0, +5.5)` | Time the vacuum pause window (transparent `VacuumVortexURP` cone + dust ribbons) OR duck inside the ceramic mug `SafeCoverZone`. |
+| 6 | `PF_Puzzle_GlueBridge` | `(22, 0, -5.5)` | Push `Foam_Sponge` pad over the high-smoothness glossy amber glue board (`SM_Glue_Trap_Board` + `TEX_Glue_Amber`) to neutralize & cross it. |
+| 7 | `PF_Puzzle_HeatVentUpdraft` | `(34, 0, -5.5)` | Chew `SwitchPin` (aligned switch cable) to cool glowing red louver air vent to amber, then ride the `AirVentStreamURP` updraft stream up. |
+| 8 | `PF_Puzzle_StealthFoilTV` | `(46, 0, -5.5)` | Hold `Ctrl / C / Sneak` past the centered noisy foil strip and hide behind the un-sunk Spice Box shield from TV static flashes (horizontal LOS check). |
+| 9 | `PF_Puzzle_BookBridge` | `(58, 0, -5.5)` | Chew `SM_Book_Rope_Retainer` bracing `PP_Book` to hinge the heavy book down into a walkable bridge. |
+| 10 | `PF_Puzzle_SafeHideArch` | `(70, 0, -5.5)` | Duck under the reinforced cardboard tunnel (`SafeCoverZone`) for overhead protection. |
 
 ---
 
-## 5 Story Cutscenes (`CutsceneManager.cs`)
+## Wing 3 — All 12 Death Animation Prefabs (`Assets/Prefabs/Deaths/`)
 
-1. **Opening Cutscene (12s, Zone 1A)** — Sleeping Kittu → giant shadow & Hand → *"Okay. No more morning pets..."* → **`KITTU THE HAMSTER`** title card.
-2. **Act 2 Intro (8s, Zone 2A)** — Flickering yellow bulb, distorted lullaby, dripping bottle → *"Great. I fell behind the boxes..."*
-3. **Act 3 Kitchen Reveal (10s, Zone 3A)** — Blender + red smoothie streaks + Hand slam → *"Wait... is that red juice inside a glass tornado machine?!"*
-4. **Act 4 Pre-Launch Chase (8s, Zone 4A)** — Frantic ramp toward sunlit window → *"One brittle flap. One thick tunnel. One last wheel."*
-5. **Zone 4B Goofy Ending (18s)** — Pillow bounce → Seed Bowl → Party Hat boop → **`CAM_1_WideReveal`** (`Owner` + `"HAPPY 1ST BIRTHDAY, KITTU!"` + strawberry smoothie cup) → **`CAM_2_CrashZoom`** + flat kazoo → 8s Credits → 3s `Roomba_Bot` bonk stinger!
+Every death prefab uses `DeathAnimationPlayer` (`Anticipation → Impact → Hero Gag → Settle`) paired with its dedicated URP shader from [Assets/Shaders/DeathFX/README.md](Assets/Shaders/DeathFX/README.md).
+
+| # | Prefab | Shader | Pad Trigger Effect |
+| --- | --- | --- | --- |
+| 1 | `PF_Death_01_Flattened` | `Kittu/ComicSquashFlat` | Vertical squash + flat `SM_Kittu_Splashed` + crimson splash & dust crumbs |
+| 2 | `PF_Death_02_SoggySoup` | `Kittu/WetFurDarken` | Flail spin + darken + sink + water splashes + **`WaterRippleURP` surface ring** |
+| 3 | `PF_Death_03_OrbitalSplat` | `Kittu/SmearStretchTrail` | Spin launch arc + stretch + flat splat + **bones/skull/blast burst** |
+| 4 | `PF_Death_04_IntoTheVoid` | `Kittu/FadeToDepthFog` | Vacuum/Void suction tumble + fog clip fade + **`VacuumVortexURP` surface ring** |
+| 5 | `PF_Death_05_CrispyKittu` | `Kittu/XRaySkeletonBlink` | Electric jitter + cyan `TEX_XRay_Ribs` blink + sparks |
+| 6 | `PF_Death_06_ForbiddenSnack` | `Kittu/CheekPuffThermal` | Sticky Glue Board trap + cheek puff pulse + belly flop + crumbs |
+| 7 | `PF_Death_07_PopcornMode` | `Kittu/CaramelToastRamp` | Triple popcorn hops + caramel toast + soot |
+| 8 | `PF_Death_08_StrawberrySmoothie` | `Kittu/SwirlSilhouetteMask` | Escalating crimson vortex spin + berry splash + **bones/skull/blast burst** |
+| 9 | `PF_Death_09_HeartAttack` | `Kittu/FreezeOutlineHighContrast` | Startled freeze shock → **BOOM blood & bones/skull burst** |
+| 10 | `PF_Death_10_Bookmarked` | `Kittu/RibbonBookmarkProp` | Snap Mouse Trap / Z-axis snap flat + paper flutter + **bones/skull/blast burst** |
+| 11 | `PF_Death_11_ToxicSpill` | `Kittu/ToxicGreenRim` | Green pulsing rim + dizzy sway + faint |
+| 12 | `PF_Death_12_WindBlasted` | `Kittu/WindStretchSoot` | Gust blowback + pinwheel tumble + ear flap |
+
+## Wing 3 (Row 2) — All 7 Live Animated Hazard Prefabs (`Assets/Prefabs/Hazards/`)
+
+`PF_Hazard_GiantHand` · `PF_Hazard_Blender` (`t ∈ [0.55, 0.88]` pulse spin) · `PF_Hazard_CeilingFan` · `PF_Hazard_RoombaBot` · `PF_Hazard_SparkWire` · `PF_Hazard_MouseTrap` · `PF_Hazard_HairDryerVent`.
+
+---
+
+## Change Log
+
+| Date | Version | Change | By |
+| --- | --- | --- | --- |
+| 2026-12-31 | 3.1 | Initial 4-wing Prefab-First Showcase layout (`Level_Main.unity`). | Agent |
+| 2026-12-31 | 3.2 | Updated Wing 2 (`#2` real `SM_Bottle_Stand` + `1.50m` porcelain basin + visible twine + no ghost wall, `#4` front-faceplate outlet `180° Y`, `#5` transparent vortex cone + dust ribbons, `#6` glossy amber glue board, `#7` red→amber louver air vent + aligned switch cable, `#8` un-sunk spice box + centered foil + horizontal LOS, `#9` `SM_Book_Rope_Retainer` bracing `PP_Book`), Wing 3 (12 DeathFX aligned to showcase hazards, selective bone/skull/blast bursts on `#3/#8/#9/#10`, surface rings on `#2/#4`, 7 live hazards), Wing 4 (`83` FBXs across `28×3` grid + new texture swatches), and dark-backed world sign cards. | Agent |

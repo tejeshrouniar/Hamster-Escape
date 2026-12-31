@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 290547762380052135}
   - component: {fileID: 337370460482584583}
+  - component: {fileID: 3961211037559310391}
   m_Layer: 0
   m_Name: SM_Pushable_Glass_Marble
   m_TagString: Untagged
@@ -40,7 +41,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8124014409865299705}
-  m_Material: {fileID: 13400000, guid: f996cf010ba6c9753a9c23952e798a7e, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -52,8 +53,24 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.75, y: 0.45, z: 0.75}
-  m_Center: {x: 0, y: 0.225, z: 0}
+  m_Size: {x: 0.63027686, y: 0.64, z: 0.6399998}
+  m_Center: {x: -0.000000029802322, y: 0.32, z: 0.00000002980232}
+--- !u!114 &3961211037559310391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8124014409865299705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81c1cef3dcf8a5aa7928feb15e0ad5c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HamsterEscape.Project.Runtime::HamsterEscape.Puzzles.PushableProp
+  _propTag: Glass_Marble
+  _pushSpeed: 2.65
+  _lockWhenSocketed: 1
+  _glowIndicator: {fileID: 0}
 --- !u!1001 &3322101827555434310
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -64,11 +81,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 3c34c30655d962fb6b29fd940c436d04, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3c34c30655d962fb6b29fd940c436d04, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.32
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3c34c30655d962fb6b29fd940c436d04, type: 3}
       propertyPath: m_LocalPosition.z

@@ -4,9 +4,8 @@ using UnityEngine.Events;
 namespace HamsterEscape.Puzzles
 {
     /// <summary>
-    /// 3-state chewable prop (State_100 -> State_50 -> State_0) with pulsing accessible highlight,
-    /// one-bite brittle option, reinforced/taped rejection wobble + dull crunch, and UnityEvent chaining.
-    /// Hooks directly into SqueakPlayer's existing chew ray without rewriting movement!
+    /// 3-state chewable prop (State_100 -> State_50 -> State_0) with transparent mesh-shaped highlight
+    /// (MeshHighlightFX), shared-object stage guards, one-bite brittle option, and rejection wobble.
     /// </summary>
     public sealed class ChewableProp : MonoBehaviour
     {
@@ -22,6 +21,7 @@ namespace HamsterEscape.Puzzles
         [SerializeField] private GameObject _state50;
         [SerializeField] private GameObject _state0;
         [SerializeField] private GameObject _highlightOutline;
+        [SerializeField] private GameSystems.MeshHighlightFX _highlightFx;
         [SerializeField] private Collider _blockingCollider;
         [SerializeField] private bool _disableColliderWhenOpen = true;
 
@@ -40,6 +40,7 @@ namespace HamsterEscape.Puzzles
         private float _crumbTimer;
         private float _wobbleTimer;
         private Vector3 _baseLocalPos;
+        private bool _basePosCached;
         private bool _targeted;
 
         public string Label => _label;
@@ -52,7 +53,8 @@ namespace HamsterEscape.Puzzles
             Collider blockingCol, GameObject highlight = null,
             bool reinforced = false, bool oneBite = false, bool lethalWire = false,
             AudioClip chewClip = null, AudioClip breakClip = null, AudioClip rejectClip = null,
-            bool disableColliderWhenOpen = true, float chewSeconds = 1.1f)
+            bool disableColliderWhenOpen = true, float chewSeconds = 1.1f,
+            GameSystems.MeshHighlightFX highlightFx = null)
         {
             _label = label;
             _state100 = s100;
@@ -60,6 +62,17 @@ namespace HamsterEscape.Puzzles
             _state0 = s0;
             _blockingCollider = blockingCol;
             _highlightOutline = highlight;
+            _highlightFx = highlightFx;
+            if (_highlightFx == null && _highlightOutline != null)
+            {
+                _highlightOutline.TryGetComponent(out _highlightFx);
+            }
+
+            if (_highlightFx == null)
+            {
+                TryGetComponent(out _highlightFx);
+            }
+
             _isReinforcedOrTaped = reinforced;
             _oneBiteBrittle = oneBite;
             _isLethalWire = lethalWire;
@@ -68,14 +81,30 @@ namespace HamsterEscape.Puzzles
             _rejectClip = rejectClip;
             _disableColliderWhenOpen = disableColliderWhenOpen;
             _chewSeconds = oneBite ? 0.28f : chewSeconds;
+            _baseLocalPos = transform.localPosition;
+            _basePosCached = true;
+            _progress = 0f;
+            _stage = 0;
             ApplyStage(0);
             SetTargeted(false);
+        }
+
+        public void SetHighlightFX(GameSystems.MeshHighlightFX fx)
+        {
+            _highlightFx = fx;
+            if (_highlightFx != null)
+            {
+                _highlightFx.SetHighlighted(_targeted);
+            }
         }
 
         public void ResetProp()
         {
             _progress = 0f;
             _stage = 0;
+            _crumbTimer = 0f;
+            _wobbleTimer = 0f;
+            if (_basePosCached) transform.localPosition = _baseLocalPos;
             ApplyStage(0);
             if (_blockingCollider != null) _blockingCollider.enabled = true;
             SetTargeted(false);
@@ -84,7 +113,11 @@ namespace HamsterEscape.Puzzles
         public void SetTargeted(bool targeted)
         {
             _targeted = targeted && !IsChewedOpen;
-            if (_highlightOutline != null && _highlightOutline.activeSelf != _targeted)
+            if (_highlightFx != null)
+            {
+                _highlightFx.SetHighlighted(_targeted);
+            }
+            else if (_highlightOutline != null && _highlightOutline.activeSelf != _targeted)
             {
                 _highlightOutline.SetActive(_targeted);
             }
@@ -92,21 +125,30 @@ namespace HamsterEscape.Puzzles
 
         private void Awake()
         {
-            _baseLocalPos = transform.localPosition;
+            if (!_basePosCached)
+            {
+                _baseLocalPos = transform.localPosition;
+                _basePosCached = true;
+            }
+
             if (_vfxPool == null) _vfxPool = FindAnyObjectByType<GameSystems.GoreVfxPool>();
             if (_blockingCollider == null) TryGetComponent(out _blockingCollider);
+            if (_highlightFx == null && _highlightOutline != null)
+            {
+                _highlightOutline.TryGetComponent(out _highlightFx);
+            }
+
+            if (_highlightFx == null)
+            {
+                TryGetComponent(out _highlightFx);
+            }
+
             ApplyStage(0);
             SetTargeted(false);
         }
 
         private void Update()
         {
-            if (_targeted && _highlightOutline != null)
-            {
-                float s = 1f + Mathf.Sin(Time.time * 9f) * 0.045f;
-                _highlightOutline.transform.localScale = Vector3.one * s;
-            }
-
             if (_wobbleTimer > 0f)
             {
                 _wobbleTimer -= Time.deltaTime;
@@ -118,7 +160,7 @@ namespace HamsterEscape.Puzzles
 
         public void ApplyChew(float dt, Vector3 bitePoint, GameSystems.SqueakPlayer player)
         {
-            if (IsChewedOpen) return;
+            if (IsChewedOpen || dt <= 0f) return;
 
             if (_isLethalWire)
             {
@@ -169,9 +211,26 @@ namespace HamsterEscape.Puzzles
 
         private void ApplyStage(int st)
         {
-            if (_state100 != null) _state100.SetActive(st == 0);
-            if (_state50 != null) _state50.SetActive(st == 1);
-            if (_state0 != null) _state0.SetActive(st == 2);
+            GameObject activeGo = st == 0 ? _state100 : (st == 1 ? _state50 : _state0);
+            if (_state50 != null && _state50 != _state100 && _state50 != activeGo)
+            {
+                _state50.SetActive(false);
+            }
+
+            if (_state0 != null && _state0 != _state100 && _state0 != _state50 && _state0 != activeGo)
+            {
+                _state0.SetActive(false);
+            }
+
+            if (_state100 != null && _state100 != activeGo)
+            {
+                _state100.SetActive(false);
+            }
+
+            if (activeGo != null && !activeGo.activeSelf)
+            {
+                activeGo.SetActive(true);
+            }
         }
     }
 }

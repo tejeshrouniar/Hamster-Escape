@@ -4,48 +4,89 @@ using UnityEngine;
 namespace HamsterEscape.GameSystems
 {
     /// <summary>
-    /// Mobile-optimized object pool for vivid crimson blood splat PNG decals,
-    /// blood droplets, fluff puffs, soot, cardboard crumbs, electric sparks, and water drops.
+    /// Zero-leak object pool for crimson blood decals, droplets, cartoon bones &amp; skulls,
+    /// electric sparks, soot, fiery smoke puffs, toxic green puffs, dust puffs, cardboard crumbs,
+    /// and water splashes. Ground-snaps bounces to the actual plinth/floor Y instead of hardcoding!
     /// </summary>
     public sealed class GoreVfxPool : MonoBehaviour
     {
         private struct PooledChunk
         {
             public Transform transform;
+            public Renderer renderer;
             public Vector3 velocity;
+            public Quaternion baseLocalRot;
+            public float groundY;
             public float life;
             public float maxLife;
             public float gravity;
             public bool active;
         }
 
+        [Header("Materials (Shared Assets — Zero Runtime Material Allocation)")]
         [SerializeField] private Material _bloodDecalMat;
         [SerializeField] private Material _bloodChunkMat;
+        [SerializeField] private Material _boneMat;
         [SerializeField] private Material _fluffMat;
         [SerializeField] private Material _sootMat;
         [SerializeField] private Material _crumbMat;
         [SerializeField] private Material _sparkMat;
         [SerializeField] private Material _waterMat;
-        [SerializeField] private int _decalPoolSize = 18;
-        [SerializeField] private int _chunkPoolSize = 96;
+        [SerializeField] private Material _softPuffMat;
+        [SerializeField] private Material _toxicPuffMat;
+        [SerializeField] private Material _fireSmokeMat;
+
+        [Header("Mesh Prefabs & Sizing")]
+        [SerializeField] private GameObject _bonePrefab;
+        [SerializeField] private GameObject _skullPrefab;
+        [SerializeField] private int _decalPoolSize = 20;
+        [SerializeField] private int _chunkPoolSize = 110;
+        [SerializeField] private int _bonePoolSize = 24;
+        [SerializeField] private int _skullPoolSize = 6;
 
         private readonly List<GameObject> _decals = new List<GameObject>();
         private readonly List<PooledChunk> _chunks = new List<PooledChunk>();
+        private readonly List<PooledChunk> _bones = new List<PooledChunk>();
+        private readonly List<PooledChunk> _skulls = new List<PooledChunk>();
+        private MaterialPropertyBlock _mpb;
         private int _decalCursor;
         private int _chunkCursor;
+        private int _boneCursor;
+        private int _skullCursor;
         private bool _initialized;
 
-        public void Configure(
-            Material bloodDecalMat, Material bloodChunkMat, Material fluffMat,
-            Material sootMat, Material crumbMat, Material sparkMat, Material waterMat)
+        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+        private static readonly int ColorId = Shader.PropertyToID("_Color");
+
+        private static readonly Color BloodFallbackCol = new Color(0.88f, 0.03f, 0.06f, 1f);
+        private static readonly Color BoneFallbackCol = new Color(0.96f, 0.93f, 0.86f, 1f);
+        private static readonly Color FluffFallbackCol = new Color(0.95f, 0.84f, 0.65f, 1f);
+        private static readonly Color SootFallbackCol = new Color(0.14f, 0.12f, 0.14f, 1f);
+        private static readonly Color CrumbFallbackCol = new Color(0.78f, 0.57f, 0.32f, 1f);
+        private static readonly Color SparkFallbackCol = new Color(0.55f, 0.95f, 1.0f, 1f);
+        private static readonly Color WaterFallbackCol = new Color(0.32f, 0.72f, 0.88f, 1f);
+        private static readonly Color DustFallbackCol = new Color(0.82f, 0.78f, 0.72f, 0.85f);
+        private static readonly Color ToxicFallbackCol = new Color(0.36f, 0.92f, 0.30f, 0.90f);
+        private static readonly Color FireSmokeFallbackCol = new Color(1.0f, 0.48f, 0.12f, 0.90f);
+
+        public void SetBonePrefab(GameObject bonePrefab)
         {
-            _bloodDecalMat = bloodDecalMat;
-            _bloodChunkMat = bloodChunkMat;
-            _fluffMat = fluffMat;
-            _sootMat = sootMat;
-            _crumbMat = crumbMat;
-            _sparkMat = sparkMat;
-            _waterMat = waterMat;
+            _bonePrefab = bonePrefab;
+        }
+
+        public void SetSkullPrefab(GameObject skullPrefab)
+        {
+            _skullPrefab = skullPrefab;
+        }
+
+        public void SetEffectMaterials(
+            Material softPuffMat, Material toxicPuffMat = null,
+            Material fireSmokeMat = null, Material sparkMat = null)
+        {
+            if (softPuffMat != null) _softPuffMat = softPuffMat;
+            if (toxicPuffMat != null) _toxicPuffMat = toxicPuffMat;
+            if (fireSmokeMat != null) _fireSmokeMat = fireSmokeMat;
+            if (sparkMat != null) _sparkMat = sparkMat;
         }
 
         private void Awake()
@@ -53,47 +94,166 @@ namespace HamsterEscape.GameSystems
             EnsurePools();
         }
 
-        public void SpawnBloodDeathBurst(Vector3 pos, bool includeSoot = false)
+        public void SpawnBloodDeathBurst(Vector3 pos, bool includeSoot = false, float? groundY = null)
         {
             EnsurePools();
-            SpawnBloodDecal(pos);
-            EmitChunks(pos + Vector3.up * 0.28f, 20, _bloodChunkMat, 5.2f, 12f, 0.95f, 0.13f);
-            EmitChunks(pos + Vector3.up * 0.22f, 9, _fluffMat, 3.8f, 9f, 1.0f, 0.15f);
-            if (includeSoot) EmitChunks(pos + Vector3.up * 0.28f, 10, _sootMat, 3.4f, 5f, 0.85f, 0.16f);
+            float gy = ResolveGroundY(pos, groundY);
+            SpawnBloodDecal(pos, Random.Range(1.4f, 2.1f), gy);
+            EmitChunks(pos + Vector3.up * 0.2f, 22, _bloodChunkMat, BloodFallbackCol, 5.2f, 12f, 1.35f, 0.095f, gy);
+            EmitChunks(pos + Vector3.up * 0.2f, 8, _fluffMat, FluffFallbackCol, 3.6f, 9f, 1.2f, 0.08f, gy);
+            if (includeSoot) EmitChunks(pos + Vector3.up * 0.25f, 14, _sootMat, SootFallbackCol, 4.0f, 8f, 1.4f, 0.09f, gy);
         }
 
-        public void SpawnBloodDecal(Vector3 pos)
+        public void SpawnRedSmoothieBurst(Vector3 pos, float? groundY = null)
+        {
+            EnsurePools();
+            float gy = ResolveGroundY(pos, groundY);
+            SpawnBloodDecal(pos, 2.35f, gy);
+            EmitChunks(pos + Vector3.up * 0.25f, 34, _bloodChunkMat, BloodFallbackCol, 6.4f, 12f, 1.55f, 0.11f, gy);
+        }
+
+        public void SpawnBoneAndBloodBurst(Vector3 pos, int boneCount = 10, float? groundY = null)
+        {
+            float gy = ResolveGroundY(pos, groundY);
+            SpawnSkullAndBonesBurst(pos, gy, boneCount, false, true);
+        }
+
+        public void SpawnSkullAndBonesBurst(
+            Vector3 pos, float groundY, int boneCount = 8, bool spawnSkull = true, bool spawnBlood = true)
+        {
+            EnsurePools();
+            if (spawnBlood)
+            {
+                SpawnBloodDecal(pos, 2.25f, groundY);
+                EmitChunks(pos + Vector3.up * 0.25f, 28, _bloodChunkMat, BloodFallbackCol, 6.0f, 12f, 1.5f, 0.105f, groundY);
+            }
+
+            if (_bones.Count > 0)
+            {
+                for (int i = 0; i < boneCount; i++)
+                {
+                    int idx = _boneCursor;
+                    _boneCursor = (_boneCursor + 1) % _bones.Count;
+                    PooledChunk b = _bones[idx];
+                    b.transform.position = pos + Vector3.up * 0.35f + Random.insideUnitSphere * 0.12f;
+                    b.transform.rotation = Random.rotation * b.baseLocalRot;
+                    b.transform.localScale = Vector3.one * Random.Range(0.75f, 1.25f);
+                    Vector3 dir = new Vector3(Random.Range(-1f, 1f), Random.Range(0.65f, 1.5f), Random.Range(-1f, 1f)).normalized;
+                    b.velocity = dir * Random.Range(3.2f, 6.2f);
+                    b.groundY = groundY + 0.06f;
+                    b.life = 2.0f;
+                    b.maxLife = 2.0f;
+                    b.gravity = 12f;
+                    b.active = true;
+                    b.transform.gameObject.SetActive(true);
+                    _bones[idx] = b;
+                }
+            }
+
+            if (spawnSkull && _skulls.Count > 0)
+            {
+                int idx = _skullCursor;
+                _skullCursor = (_skullCursor + 1) % _skulls.Count;
+                PooledChunk sk = _skulls[idx];
+                sk.transform.position = pos + Vector3.up * 0.42f;
+                sk.transform.rotation = Quaternion.Euler(Random.Range(-25f, 25f), Random.Range(0f, 360f), Random.Range(-15f, 15f)) * sk.baseLocalRot;
+                sk.transform.localScale = Vector3.one * 1.15f;
+                sk.velocity = new Vector3(Random.Range(-1.1f, 1.1f), 5.6f, Random.Range(-1.1f, 1.1f));
+                sk.groundY = groundY + 0.12f;
+                sk.life = 2.4f;
+                sk.maxLife = 2.4f;
+                sk.gravity = 11f;
+                sk.active = true;
+                sk.transform.gameObject.SetActive(true);
+                _skulls[idx] = sk;
+            }
+        }
+
+        public void SpawnBloodDecal(Vector3 worldPos, float size, float? groundY = null)
         {
             EnsurePools();
             if (_decals.Count == 0) return;
+            float gy = ResolveGroundY(worldPos, groundY);
             GameObject d = _decals[_decalCursor];
             _decalCursor = (_decalCursor + 1) % _decals.Count;
-            d.transform.position = new Vector3(pos.x, 0.025f, pos.z);
+            d.transform.position = new Vector3(worldPos.x, gy + 0.018f, worldPos.z);
             d.transform.rotation = Quaternion.Euler(90f, Random.Range(0f, 360f), 0f);
-            float s = Random.Range(1.1f, 1.85f);
-            d.transform.localScale = new Vector3(s, s, 1f);
+            d.transform.localScale = new Vector3(size, size, 1f);
+            if (_bloodDecalMat == null && d.TryGetComponent(out Renderer r))
+            {
+                ApplyTint(r, BloodFallbackCol);
+            }
+
             d.SetActive(true);
         }
 
-        public void SpawnCardboardCrumbs(Vector3 pos, int count = 6)
+        public void SpawnCardboardCrumbs(Vector3 pos, int count = 8, float? groundY = null)
         {
             EnsurePools();
-            EmitChunks(pos, count, _crumbMat, 2.8f, 10f, 0.55f, 0.075f);
+            EmitChunks(pos, count, _crumbMat, CrumbFallbackCol, 2.8f, 11f, 0.7f, 0.07f, ResolveGroundY(pos, groundY));
         }
 
-        public void SpawnSparks(Vector3 pos, int count = 8)
+        public void SpawnSparks(Vector3 pos, int count = 8, float? groundY = null)
         {
             EnsurePools();
-            EmitChunks(pos, count, _sparkMat, 4.6f, 7f, 0.35f, 0.065f);
+            EmitChunks(pos, count, _sparkMat, SparkFallbackCol, 4.6f, 7f, 0.38f, 0.065f, ResolveGroundY(pos, groundY));
         }
 
-        public void SpawnWaterSplash(Vector3 pos, int count = 10)
+        public void SpawnWaterSplash(Vector3 pos, int count = 10, float? groundY = null)
         {
             EnsurePools();
-            EmitChunks(pos, count, _waterMat, 3.2f, 11f, 0.65f, 0.085f);
+            EmitChunks(pos, count, _waterMat, WaterFallbackCol, 3.2f, 11f, 0.65f, 0.085f, ResolveGroundY(pos, groundY));
         }
 
-        private void EmitChunks(Vector3 origin, int count, Material mat, float speed, float gravity, float life, float size)
+        public void SpawnCrispySparksAndSoot(Vector3 pos, float? groundY = null)
+        {
+            EnsurePools();
+            float gy = ResolveGroundY(pos, groundY);
+            EmitChunks(pos + Vector3.up * 0.25f, 20, _sparkMat, SparkFallbackCol, 5.2f, 6.5f, 0.45f, 0.07f, gy);
+            EmitChunks(pos + Vector3.up * 0.28f, 16, _sootMat ?? _softPuffMat, SootFallbackCol, 3.0f, 2.8f, 1.2f, 0.14f, gy);
+        }
+
+        public void SpawnPopcornSmokeBurst(Vector3 pos, float? groundY = null)
+        {
+            EnsurePools();
+            float gy = ResolveGroundY(pos, groundY);
+            EmitChunks(pos + Vector3.up * 0.25f, 16, _fireSmokeMat ?? _softPuffMat, FireSmokeFallbackCol, 3.8f, -1.4f, 1.0f, 0.15f, gy);
+            EmitChunks(pos + Vector3.up * 0.22f, 12, _sootMat ?? _softPuffMat, SootFallbackCol, 3.2f, -0.8f, 1.2f, 0.16f, gy);
+        }
+
+        public void SpawnToxicPuffBurst(Vector3 pos, float? groundY = null)
+        {
+            EnsurePools();
+            float gy = ResolveGroundY(pos, groundY);
+            EmitChunks(pos + Vector3.up * 0.22f, 18, _toxicPuffMat ?? _softPuffMat, ToxicFallbackCol, 2.8f, -1.2f, 1.15f, 0.15f, gy);
+        }
+
+        public void SpawnDustPuffBurst(Vector3 pos, int count = 14, float? groundY = null)
+        {
+            EnsurePools();
+            float gy = ResolveGroundY(pos, groundY);
+            EmitChunks(pos + Vector3.up * 0.18f, count, _softPuffMat ?? _fluffMat, DustFallbackCol, 3.2f, 0.8f, 0.9f, 0.14f, gy);
+        }
+
+        private float ResolveGroundY(Vector3 pos, float? explicitGroundY)
+        {
+            if (explicitGroundY.HasValue) return explicitGroundY.Value;
+            Vector3 origin = pos + Vector3.up * 0.55f;
+            if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, 3.2f, ~0, QueryTriggerInteraction.Ignore))
+            {
+                Transform ht = hit.transform;
+                if (ht != null && ht.GetComponentInParent<SqueakPlayer>() == null && ht.GetComponentInParent<DeathAnimationPlayer>() == null)
+                {
+                    return hit.point.y;
+                }
+            }
+
+            return 0.02f;
+        }
+
+        private void EmitChunks(
+            Vector3 origin, int count, Material mat, Color fallbackColor,
+            float speed, float gravity, float life, float size, float groundY)
         {
             if (_chunks.Count == 0) return;
             for (int i = 0; i < count; i++)
@@ -105,47 +265,76 @@ namespace HamsterEscape.GameSystems
                 c.transform.localScale = Vector3.one * Random.Range(size * 0.65f, size * 1.45f);
                 Vector3 dir = new Vector3(Random.Range(-1f, 1f), Random.Range(0.45f, 1.4f), Random.Range(-1f, 1f)).normalized;
                 c.velocity = dir * Random.Range(speed * 0.45f, speed);
+                c.groundY = groundY + 0.03f;
                 c.life = Random.Range(life * 0.65f, life);
                 c.maxLife = c.life;
                 c.gravity = gravity;
                 c.active = true;
-                if (mat != null && c.transform.TryGetComponent(out Renderer r)) r.sharedMaterial = mat;
+                if (c.renderer != null)
+                {
+                    if (mat != null)
+                    {
+                        c.renderer.sharedMaterial = mat;
+                        c.renderer.SetPropertyBlock(null);
+                    }
+                    else
+                    {
+                        ApplyTint(c.renderer, fallbackColor);
+                    }
+                }
+
                 c.transform.gameObject.SetActive(true);
                 _chunks[idx] = c;
             }
+        }
+
+        private void ApplyTint(Renderer r, Color col)
+        {
+            if (_mpb == null) _mpb = new MaterialPropertyBlock();
+            r.GetPropertyBlock(_mpb);
+            _mpb.SetColor(BaseColorId, col);
+            _mpb.SetColor(ColorId, col);
+            r.SetPropertyBlock(_mpb);
         }
 
         private void Update()
         {
             float dt = Time.deltaTime;
             if (dt <= 0f) return;
-            for (int i = 0; i < _chunks.Count; i++)
+            StepList(_chunks, dt, false);
+            StepList(_bones, dt, true);
+            StepList(_skulls, dt, true);
+        }
+
+        private static void StepList(List<PooledChunk> list, float dt, bool keepSize)
+        {
+            for (int i = 0; i < list.Count; i++)
             {
-                PooledChunk c = _chunks[i];
+                PooledChunk c = list[i];
                 if (!c.active) continue;
                 c.life -= dt;
                 if (c.life <= 0f)
                 {
                     c.active = false;
                     c.transform.gameObject.SetActive(false);
-                    _chunks[i] = c;
+                    list[i] = c;
                     continue;
                 }
 
                 c.velocity.y -= c.gravity * dt;
                 Vector3 nextPos = c.transform.position + c.velocity * dt;
-                if (nextPos.y < 0.04f)
+                if (nextPos.y < c.groundY)
                 {
-                    nextPos.y = 0.04f;
-                    c.velocity.x *= 0.45f;
-                    c.velocity.z *= 0.45f;
-                    c.velocity.y = Mathf.Abs(c.velocity.y) * 0.25f;
+                    nextPos.y = c.groundY;
+                    c.velocity.x *= 0.48f;
+                    c.velocity.z *= 0.48f;
+                    c.velocity.y = Mathf.Abs(c.velocity.y) * 0.28f;
                 }
 
                 c.transform.position = nextPos;
                 c.transform.Rotate(240f * dt, 180f * dt, 0f, Space.Self);
-                if (c.life < c.maxLife * 0.35f) c.transform.localScale *= 0.92f;
-                _chunks[i] = c;
+                if (!keepSize && c.life < c.maxLife * 0.35f) c.transform.localScale *= 0.92f;
+                list[i] = c;
             }
         }
 
@@ -153,45 +342,99 @@ namespace HamsterEscape.GameSystems
         {
             if (_initialized) return;
             _initialized = true;
-
-            Shader lit = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
-            if (_bloodDecalMat == null) _bloodDecalMat = MakeMat(lit, new Color(0.76f, 0.03f, 0.06f, 0.96f));
-            if (_bloodChunkMat == null) _bloodChunkMat = MakeMat(lit, new Color(0.84f, 0.04f, 0.07f, 1f));
-            if (_fluffMat == null) _fluffMat = MakeMat(lit, new Color(0.95f, 0.84f, 0.65f, 1f));
-            if (_sootMat == null) _sootMat = MakeMat(lit, new Color(0.10f, 0.09f, 0.10f, 1f));
-            if (_crumbMat == null) _crumbMat = MakeMat(lit, new Color(0.78f, 0.57f, 0.32f, 1f));
-            if (_sparkMat == null) _sparkMat = MakeMat(lit, new Color(0.45f, 0.95f, 1.0f, 1f));
-            if (_waterMat == null) _waterMat = MakeMat(lit, new Color(0.32f, 0.72f, 0.88f, 1f));
+            _mpb = new MaterialPropertyBlock();
 
             for (int i = 0; i < _decalPoolSize; i++)
             {
-                var q = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                GameObject q = GameObject.CreatePrimitive(PrimitiveType.Quad);
                 q.name = $"BloodDecal_{i}";
                 q.transform.SetParent(transform, false);
                 Destroy(q.GetComponent<Collider>());
-                q.GetComponent<Renderer>().sharedMaterial = _bloodDecalMat;
+                Renderer r = q.GetComponent<Renderer>();
+                if (_bloodDecalMat != null) r.sharedMaterial = _bloodDecalMat;
+                else ApplyTint(r, BloodFallbackCol);
                 q.SetActive(false);
                 _decals.Add(q);
             }
 
             for (int i = 0; i < _chunkPoolSize; i++)
             {
-                var ch = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                GameObject ch = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 ch.name = $"GoreChunk_{i}";
                 ch.transform.SetParent(transform, false);
                 Destroy(ch.GetComponent<Collider>());
-                ch.GetComponent<Renderer>().sharedMaterial = _bloodChunkMat;
+                Renderer r = ch.GetComponent<Renderer>();
+                if (_bloodChunkMat != null) r.sharedMaterial = _bloodChunkMat;
                 ch.SetActive(false);
-                _chunks.Add(new PooledChunk { transform = ch.transform, active = false });
+                _chunks.Add(new PooledChunk
+                {
+                    transform = ch.transform,
+                    renderer = r,
+                    baseLocalRot = Quaternion.identity,
+                    groundY = 0.05f,
+                    active = false
+                });
             }
-        }
 
-        private static Material MakeMat(Shader s, Color c)
-        {
-            var m = new Material(s);
-            if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", c);
-            if (m.HasProperty("_Color")) m.SetColor("_Color", c);
-            return m;
+            for (int i = 0; i < _bonePoolSize; i++)
+            {
+                GameObject bn;
+                if (_bonePrefab != null)
+                {
+                    bn = Instantiate(_bonePrefab, transform);
+                }
+                else
+                {
+                    bn = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+                    bn.transform.SetParent(transform, false);
+                    bn.transform.localScale = new Vector3(0.08f, 0.18f, 0.08f);
+                    Renderer r = bn.GetComponent<Renderer>();
+                    if (_boneMat != null) r.sharedMaterial = _boneMat;
+                    else ApplyTint(r, BoneFallbackCol);
+                }
+
+                bn.name = $"BoneChunk_{i}";
+                foreach (Collider c in bn.GetComponentsInChildren<Collider>(true)) Destroy(c);
+                bn.SetActive(false);
+                _bones.Add(new PooledChunk
+                {
+                    transform = bn.transform,
+                    renderer = bn.GetComponentInChildren<Renderer>(true),
+                    baseLocalRot = bn.transform.localRotation,
+                    groundY = 0.06f,
+                    active = false
+                });
+            }
+
+            for (int i = 0; i < _skullPoolSize; i++)
+            {
+                GameObject sk;
+                if (_skullPrefab != null)
+                {
+                    sk = Instantiate(_skullPrefab, transform);
+                }
+                else
+                {
+                    sk = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                    sk.transform.SetParent(transform, false);
+                    sk.transform.localScale = Vector3.one * 0.24f;
+                    Renderer r = sk.GetComponent<Renderer>();
+                    if (_boneMat != null) r.sharedMaterial = _boneMat;
+                    else ApplyTint(r, BoneFallbackCol);
+                }
+
+                sk.name = $"SkullChunk_{i}";
+                foreach (Collider c in sk.GetComponentsInChildren<Collider>(true)) Destroy(c);
+                sk.SetActive(false);
+                _skulls.Add(new PooledChunk
+                {
+                    transform = sk.transform,
+                    renderer = sk.GetComponentInChildren<Renderer>(true),
+                    baseLocalRot = sk.transform.localRotation,
+                    groundY = 0.12f,
+                    active = false
+                });
+            }
         }
     }
 }

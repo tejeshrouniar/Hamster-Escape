@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -42,17 +43,33 @@ namespace HamsterEscape.GameSystems
         private Quaternion _baseVisRot = Quaternion.identity;
         private CardboardChewSystem _hoveredWall;
         private Puzzles.ChewableProp _hoveredProp;
+        private CardboardChewSystem _lastPromptWall;
+        private Puzzles.ChewableProp _lastPromptProp;
+        private bool _lastPromptChewing;
+        private bool _lastPromptTouch;
+        private string _activePrompt = string.Empty;
 
         private Vector2 _touchMove;
         private bool _touchJump;
+        private bool _touchJumpQueued;
         private bool _touchChew;
         private bool _touchSneak;
+        private bool _touchSprint;
+        private bool _touchPromptsActive;
 
         public bool IsLocked => _controlsLocked;
         public bool IsSneaking => _isSneaking;
         public bool IsChewing => _isChewing;
         public bool IsGrounded => _cc != null && _cc.isGrounded;
         public Transform VisualRoot => _visualRoot;
+
+        public Vector2 TouchMove => _touchMove;
+        public bool TouchJumpHeld => _touchJump;
+        public bool TouchChewHeld => _touchChew;
+        public bool TouchSneakHeld => _touchSneak;
+        public bool TouchSprintHeld => _touchSprint;
+        public bool HasChewTarget => _hoveredWall != null || _hoveredProp != null;
+        public string ActivePrompt => _activePrompt;
 
         public void Configure(SqueakCameraRig camRig, Transform visualRoot, GameObject chewUiRoot = null, Image chewFill = null, Text chewPromptText = null)
         {
@@ -70,22 +87,40 @@ namespace HamsterEscape.GameSystems
             if (locked)
             {
                 _isChewing = false;
+                _touchJumpQueued = false;
                 ClearHover();
             }
         }
 
         public void SetCheckpoint(Vector3 worldPos) => _checkpointPos = worldPos;
 
-        public void SetTouchInput(Vector2 move, bool jump, bool chew, bool sneak)
+        public void SetTouchPromptsActive(bool active)
         {
-            _touchMove = move; _touchJump = jump; _touchChew = chew; _touchSneak = sneak;
+            _touchPromptsActive = active;
+        }
+
+        public void SetTouchInput(Vector2 move, bool jump, bool chew, bool sneak, bool sprint = false)
+        {
+            if (jump && !_touchJump)
+            {
+                _touchJumpQueued = true;
+            }
+
+            _touchMove = move;
+            _touchJump = jump;
+            _touchChew = chew;
+            _touchSneak = sneak;
+            _touchSprint = sprint;
         }
 
         public void Respawn()
         {
             if (_cc != null) _cc.enabled = false;
             transform.position = _checkpointPos;
-            _verticalVel = 0f; _controlsLocked = false; _isChewing = false;
+            _verticalVel = 0f;
+            _controlsLocked = false;
+            _isChewing = false;
+            _touchJumpQueued = false;
             ClearHover();
             if (_cc != null) _cc.enabled = true;
             _cameraRig?.SnapBehindTarget();
@@ -110,7 +145,68 @@ namespace HamsterEscape.GameSystems
         {
             if (_hoveredWall != null) { _hoveredWall.SetTargeted(false); _hoveredWall = null; }
             if (_hoveredProp != null) { _hoveredProp.SetTargeted(false); _hoveredProp = null; }
-            if (_chewUiRoot != null) _chewUiRoot.SetActive(false);
+            _lastPromptWall = null;
+            _lastPromptProp = null;
+            _lastPromptChewing = false;
+            _activePrompt = string.Empty;
+            if (_chewPromptText != null && _chewPromptText.text.Length != 0)
+            {
+                _chewPromptText.text = string.Empty;
+            }
+
+            if (_chewUiRoot != null && _chewUiRoot.activeSelf)
+            {
+                _chewUiRoot.SetActive(false);
+            }
+        }
+
+        private void RefreshHoverPrompt(bool chew, bool useTouch)
+        {
+            if (_hoveredWall == _lastPromptWall
+                && _hoveredProp == _lastPromptProp
+                && chew == _lastPromptChewing
+                && useTouch == _lastPromptTouch)
+            {
+                return;
+            }
+
+            _lastPromptWall = _hoveredWall;
+            _lastPromptProp = _hoveredProp;
+            _lastPromptChewing = chew;
+            _lastPromptTouch = useTouch;
+
+            if (_hoveredWall != null)
+            {
+                _activePrompt = chew
+                    ? "CHEWING..."
+                    : (useTouch ? "HOLD CHEW" : "HOLD [J / E] TO CHEW");
+            }
+            else if (_hoveredProp != null)
+            {
+                if (_hoveredProp.IsReinforced)
+                {
+                    _activePrompt = useTouch ? "TOO TOUGH! (REINFORCED)" : "TOO TOUGH! (REINFORCED / TAPED)";
+                }
+                else if (chew)
+                {
+                    _activePrompt = "CHEWING...";
+                }
+                else
+                {
+                    _activePrompt = useTouch
+                        ? $"HOLD CHEW: {_hoveredProp.Label}"
+                        : $"HOLD [J / E]: {_hoveredProp.Label}";
+                }
+            }
+            else
+            {
+                _activePrompt = string.Empty;
+            }
+
+            if (_chewPromptText != null)
+            {
+                _chewPromptText.text = _activePrompt;
+            }
         }
 
         private void OnControllerColliderHit(ControllerColliderHit hit)
@@ -130,13 +226,22 @@ namespace HamsterEscape.GameSystems
         {
             if (Time.timeScale <= 0f || _controlsLocked)
             {
+                _touchJumpQueued = false;
+                _isChewing = false;
                 ClearHover();
                 AnimateVisual(0f, false);
                 return;
             }
 
-            Vector2 move = _touchMove; bool jump = _touchJump; bool chew = _touchChew; bool sneak = _touchSneak; bool sprint = false;
-            var kb = Keyboard.current;
+            bool useTouchPrompts = _touchPromptsActive || Application.isMobilePlatform;
+            Vector2 move = _touchMove;
+            bool jump = _touchJumpQueued;
+            bool chew = _touchChew;
+            bool sneak = _touchSneak;
+            bool sprint = _touchSprint;
+            _touchJumpQueued = false;
+
+            Keyboard kb = Keyboard.current;
             if (kb != null)
             {
                 if (move.sqrMagnitude < 0.01f)
@@ -146,15 +251,24 @@ namespace HamsterEscape.GameSystems
                     if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) move.x += 1f;
                     if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) move.x -= 1f;
                 }
+
                 if (!jump && kb.spaceKey.wasPressedThisFrame) jump = true;
                 if (!chew && (kb.jKey.isPressed || kb.eKey.isPressed)) chew = true;
                 if (!sneak && (kb.cKey.isPressed || kb.leftCtrlKey.isPressed)) sneak = true;
-                sprint = kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed;
+                sprint = _touchSprint || kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed;
             }
-            if (!chew && Mouse.current != null && Mouse.current.leftButton.isPressed) chew = true;
-            _isSneaking = sneak; _touchJump = false;
 
-            // Scan forward for ANY chewable cardboard door OR modular ChewableProp & HIGHLIGHT it accessibly!
+            if (!chew && !useTouchPrompts && Mouse.current != null && Mouse.current.leftButton.isPressed)
+            {
+                if (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject())
+                {
+                    chew = true;
+                }
+            }
+
+            _isSneaking = sneak;
+
+            // Scan forward for ANY chewable cardboard door OR modular ChewableProp & highlight via SetTargeted().
             CardboardChewSystem found = null;
             Puzzles.ChewableProp foundProp = null;
             Vector3 bitePoint = transform.position + transform.forward * 0.6f;
@@ -195,9 +309,9 @@ namespace HamsterEscape.GameSystems
             _isChewing = false;
             if (_hoveredWall != null)
             {
-                if (_chewUiRoot != null) _chewUiRoot.SetActive(true);
+                if (_chewUiRoot != null && !_chewUiRoot.activeSelf) _chewUiRoot.SetActive(true);
                 if (_chewFill != null) _chewFill.fillAmount = _hoveredWall.Progress;
-                if (_chewPromptText != null) _chewPromptText.text = chew ? "CHEWING..." : "HOLD [J / CLICK] TO CHEW";
+                RefreshHoverPrompt(chew, useTouchPrompts);
 
                 if (chew && _cc.isGrounded)
                 {
@@ -215,14 +329,9 @@ namespace HamsterEscape.GameSystems
             }
             else if (_hoveredProp != null)
             {
-                if (_chewUiRoot != null) _chewUiRoot.SetActive(true);
+                if (_chewUiRoot != null && !_chewUiRoot.activeSelf) _chewUiRoot.SetActive(true);
                 if (_chewFill != null) _chewFill.fillAmount = _hoveredProp.Progress;
-                if (_chewPromptText != null)
-                {
-                    _chewPromptText.text = _hoveredProp.IsReinforced
-                        ? "TOO TOUGH! (REINFORCED / TAPED)"
-                        : (chew ? "CHEWING..." : $"HOLD [J / CLICK]: {_hoveredProp.Label}");
-                }
+                RefreshHoverPrompt(chew, useTouchPrompts);
 
                 if (chew && _cc.isGrounded)
                 {
@@ -231,9 +340,9 @@ namespace HamsterEscape.GameSystems
                     if (_hoveredProp.IsChewedOpen) ClearHover();
                 }
             }
-            else if (_chewUiRoot != null && _chewUiRoot.activeSelf)
+            else if (_lastPromptWall != null || _lastPromptProp != null || (_chewUiRoot != null && _chewUiRoot.activeSelf))
             {
-                _chewUiRoot.SetActive(false);
+                ClearHover();
             }
 
             if (move.sqrMagnitude > 1f) move.Normalize();

@@ -4,27 +4,36 @@ using System;
 
 namespace HamsterEscape.GameSystems
 {
-    public enum GameAct
-    {
-        Act1SunnyBoxTown = 0,
-        Act2SoggyCrawlspace = 1,
-        Act3GiantsKitchen = 2,
-        Act4GreatLaunchEnding = 3
-    }
-
     public enum DeathId
     {
-        PancakeProtocol = 0,
-        SoggyCollapse = 1,
-        OrbitalSplat = 2,
-        SplinterChoke = 3,
-        StrawberrySmoothie = 4,
-        IntoTheVoid = 5,
-        CrispyNugget = 6,
-        PopcornMode = 7,
-        ForbiddenSnack = 8,
-        HeartAttack = 9,
-        Bookmark = 10
+        PancakeProtocol = 0,     // #1 Flattened
+        SoggyCollapse = 1,       // #2 Soggy Soup
+        OrbitalSplat = 2,        // #3 Orbital Splat
+        IntoTheVoid = 3,         // #4 Into the Void
+        CrispyNugget = 4,        // #5 Crispy Kittu
+        ForbiddenSnack = 5,      // #6 Forbidden Snack
+        PopcornMode = 6,         // #7 Popcorn Mode
+        StrawberrySmoothie = 7,  // #8 Strawberry Smoothie
+        HeartAttack = 8,         // #9 Heart Attack
+        Bookmark = 9,            // #10 Bookmarked
+        ToxicSpill = 10,         // #11 Toxic Spill
+        WindBlasted = 11         // #12 Wind Blasted
+    }
+
+    public enum DeathVfxKind
+    {
+        DustCrumbs = 0,
+        WaterSplash = 1,
+        BloodSplat = 2,
+        VoidFade = 3,
+        ElectricSparks = 4,
+        CrumbsAndBlush = 5,
+        SteamSoot = 6,
+        BerrySplash = 7,
+        ShockFreeze = 8,
+        PaperCrumbs = 9,
+        ToxicBubbles = 10,
+        WindDust = 11
     }
 
     [Serializable]
@@ -32,45 +41,47 @@ namespace HamsterEscape.GameSystems
     {
         public readonly DeathId Id;
         public readonly int Number;
+        public readonly string ShortName;
         public readonly string StampTitle;
         public readonly string Subtitle;
-        public readonly bool UsePancakeSwap;
-        public readonly bool UseBloodBurst;
-        public readonly bool UseSootBurst;
-        public readonly int ActNumber;
+        public readonly string ShaderName;
+        public readonly DeathVfxKind VfxKind;
+        public readonly float TotalSeconds;
 
         public DeathInfo(
-            DeathId id, int number, string stampTitle, string subtitle,
-            bool usePancakeSwap, bool useBloodBurst, bool useSootBurst, int actNumber)
+            DeathId id, int number, string shortName, string stampTitle,
+            string subtitle, string shaderName, DeathVfxKind vfxKind, float totalSeconds)
         {
             Id = id;
             Number = number;
+            ShortName = shortName;
             StampTitle = stampTitle;
             Subtitle = subtitle;
-            UsePancakeSwap = usePancakeSwap;
-            UseBloodBurst = useBloodBurst;
-            UseSootBurst = useSootBurst;
-            ActNumber = actNumber;
+            ShaderName = shaderName;
+            VfxKind = vfxKind;
+            TotalSeconds = totalSeconds;
         }
     }
 
     public static class DeathCatalog
     {
-        public const int TotalDeaths = 11;
+        public const int TotalDeaths = 12;
 
+        // ShortName values stay stable so MAT_DFX_XX_<ShortName>.mat asset names never break.
         public static readonly DeathInfo[] All = new[]
         {
-            new DeathInfo(DeathId.PancakeProtocol, 1, "DEATH #1: FLATTENED", "Should have stayed under the arch.", true, true, false, 1),
-            new DeathInfo(DeathId.SoggyCollapse, 2, "DEATH #2: SOGGY SOUP", "Divert the bottle next time.", false, false, false, 2),
-            new DeathInfo(DeathId.OrbitalSplat, 3, "DEATH #3: ORBITAL SPLAT", "Aimed for the window. Hit the blades.", true, true, false, 1),
-            new DeathInfo(DeathId.SplinterChoke, 4, "DEATH #4: SPLINTERED", "Too shiny. Teeth glued shut.", true, true, false, 1),
-            new DeathInfo(DeathId.StrawberrySmoothie, 5, "DEATH #8: STRAWBERRY SMOOTHIE", "Now I match the owner's breakfast.", true, true, false, 3),
-            new DeathInfo(DeathId.IntoTheVoid, 6, "DEATH #4: INTO THE VOID", "Hide in the mug.", true, true, true, 2),
-            new DeathInfo(DeathId.CrispyNugget, 7, "DEATH #5: CRISPY KITTU", "Spicy black vine.", true, true, true, 2),
-            new DeathInfo(DeathId.PopcornMode, 8, "DEATH #7: POPCORN MODE", "Cool it to amber first.", true, true, true, 2),
-            new DeathInfo(DeathId.ForbiddenSnack, 9, "DEATH #6: FORBIDDEN SNACK", "Never trust floor chocolate.", true, true, false, 2),
-            new DeathInfo(DeathId.HeartAttack, 10, "DEATH #9: HEART ATTACK", "Too loud. Too spooky.", true, true, false, 3),
-            new DeathInfo(DeathId.Bookmark, 11, "DEATH #10: BOOKMARKED", "Saved your spot on Page 412.", true, true, false, 3)
+            new DeathInfo(DeathId.PancakeProtocol, 1, "Flattened", "DEATH #1: FLATTENED", "Squashed flat by a giant palm splat!", "Kittu/ComicSquashFlat", DeathVfxKind.BloodSplat, 2.3f),
+            new DeathInfo(DeathId.SoggyCollapse, 2, "Soggy Soup", "DEATH #2: SOGGY SOUP", "Soaked soggy in the dripping puddle!", "Kittu/WetFurDarken", DeathVfxKind.WaterSplash, 2.2f),
+            new DeathInfo(DeathId.OrbitalSplat, 3, "Orbital Splat", "DEATH #3: ORBITAL SPLAT", "Launched straight into spinning blades!", "Kittu/SmearStretchTrail", DeathVfxKind.BloodSplat, 2.2f),
+            new DeathInfo(DeathId.IntoTheVoid, 4, "Into the Void", "DEATH #4: VACUUM VOID", "Sucked straight up the vacuum hose!", "Kittu/FadeToDepthFog", DeathVfxKind.VoidFade, 2.1f),
+            new DeathInfo(DeathId.CrispyNugget, 5, "Crispy Kittu", "DEATH #5: CRISPY KITTU", "Zapped crispy by exposed live wires!", "Kittu/XRaySkeletonBlink", DeathVfxKind.ElectricSparks, 2.2f),
+            new DeathInfo(DeathId.ForbiddenSnack, 6, "Forbidden Snack", "DEATH #6: GLUE BOARD", "Stuck solid on sticky amber glue!", "Kittu/CheekPuffThermal", DeathVfxKind.CrumbsAndBlush, 2.3f),
+            new DeathInfo(DeathId.PopcornMode, 7, "Popcorn Mode", "DEATH #7: POPCORN MODE", "Toasted by the red-hot vent updraft!", "Kittu/CaramelToastRamp", DeathVfxKind.SteamSoot, 2.2f),
+            new DeathInfo(DeathId.StrawberrySmoothie, 8, "Smoothie", "DEATH #8: SMOOTHIE", "Blended at max turbo pulse speed!", "Kittu/SwirlSilhouetteMask", DeathVfxKind.BerrySplash, 2.2f),
+            new DeathInfo(DeathId.HeartAttack, 9, "Heart Attack", "DEATH #9: HEART ATTACK", "TV scare -> freeze -> BOOM! Bones!", "Kittu/FreezeOutlineHighContrast", DeathVfxKind.ShockFreeze, 2.4f),
+            new DeathInfo(DeathId.Bookmark, 10, "Bookmarked", "DEATH #10: SNAP TRAPPED", "Snapped flat by the wooden mousetrap!", "Kittu/RibbonBookmarkProp", DeathVfxKind.PaperCrumbs, 2.2f),
+            new DeathInfo(DeathId.ToxicSpill, 11, "Toxic Spill", "DEATH #11: TOXIC SPILL", "Glowed bright green and went limp!", "Kittu/ToxicGreenRim", DeathVfxKind.ToxicBubbles, 2.3f),
+            new DeathInfo(DeathId.WindBlasted, 12, "Wind Blasted", "DEATH #12: WIND BLASTED", "Blown sideways like a dizzy pinwheel!", "Kittu/WindStretchSoot", DeathVfxKind.WindDust, 2.2f)
         };
 
         public static DeathInfo Get(DeathId id)

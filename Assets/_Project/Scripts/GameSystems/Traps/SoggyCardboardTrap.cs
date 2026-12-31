@@ -10,7 +10,7 @@ namespace HamsterEscape.GameSystems
         protected override void Awake()
         {
             base.Awake();
-            _deathId = DeathId.SplinterChoke;
+            _deathId = DeathId.SoggyCollapse;
             _chew = GetComponent<CardboardChewSystem>();
         }
 

@@ -1,95 +1,115 @@
-# agent.md — Working Agreement for Hamster Escape
+# agent.md — Working Agreement for Kittu the Hamster (3D Third-Person Horror)
 
 | Field | Value |
 | --- | --- |
-| Status | Baseline v2.0 — 3D Third-Person Short Horror |
-| Last updated | 2026-12-28 |
+| Status | Active v3.2 — Prefab-First Showcase + Android 60 FPS Overhaul (`Level_Main.unity`, No Story / No Cutscenes) |
+| Last updated | 2026-12-31 |
 | Applies to | Every AI agent and human contributor |
-| Related docs | [prd.md](prd.md) · [design_system.md](design_system.md) · [Architecture.md](Architecture.md) · [tasks.md](tasks.md) |
+| Related docs | [prd.md](prd.md) · [design_system.md](design_system.md) · [Architecture.md](Architecture.md) · [LEVEL_DESIGN.md](LEVEL_DESIGN.md) · [tasks.md](tasks.md) |
 
-> Read this file first. The five constitution files are the project's long-term memory. Code that disagrees with them is a bug in one of the two — fix both in the same change.
-
----
-
-## 1. Read Order and Source of Truth
-
-1. **`agent.md`** (this file) — how to work, guardrails, Definition of Done.
-2. **`prd.md`** — what the game is: 3D third-person short horror scope, mechanics, level beats, acceptance criteria.
-3. **`design_system.md`** — how it looks, sounds, reads and feels; palette, HUD, 3D art/animation/audio rules.
-4. **`Architecture.md`** — how it is built: ADRs (notably ADR-011), folders, assemblies, `HamsterEscape.ThreeD` components, testing.
-5. **`tasks.md`** — the ordered backlog, status, and append-only evidence log.
-
-**Conflict priority:** latest explicit user instruction → `prd.md` → `design_system.md` → `Architecture.md` → `tasks.md` → existing code.
+> **Read this file first.** All work continues exclusively on the existing 3D third-person horror game in **`Assets/_Project/Scenes/Level_Main.unity`**. Do not start a new separate game, create parallel scenes, or re-import rejected packs. **Current phase:** prefab-first mechanics showcase + Android 60 FPS & touch overhaul (story & cutscenes removed until prefabs feel great).
 
 ---
 
-## 2. Non-Negotiable Project Rules
+## 1. Mandatory Single-Game & Single-Scene Directive
 
-1. **Stay focused: 3D third-person short horror.** Tiny Kittu, low over-the-shoulder perspective, dark cardboard fog, roofed hiding tunnels, chewing barriers, energy/snacks, wheel→gate, water bottle→wet wall, giant stalking human hand. No combat, weapons, crafting, multiplayer, or unrelated feature creep.
-2. **Chewing + hiding + scale horror are the core.** Every new mechanic must strengthen tension, hiding, or chewing puzzles.
-3. **Unity project safety.** Live Unity **6000.7.1f1** project. Follow Section 4 strictly.
+1. **ONE game, ONE main scene:** The active and ONLY game is the existing **3D third-person horror version** in **`Assets/_Project/Scenes/Level_Main.unity`** (registered as the sole scene in `ProjectSettings/EditorBuildSettings.asset`, built by `Assets/_Project/Scripts/Editor/ShowcaseGymBuilder.cs`).
+2. **NO new separate games or parallel scenes:** Never create a separate prototype game, alternate world scene (e.g., `Kittu_World_v3.unity`, `Map01..Map12`, or new replacement levels), or parallel player/camera/UI stack.
+3. **Current phase is Prefab-First (NO story/cutscenes yet):** Keep story, dialogue, act music, title cards, credits, and cutscenes **out** until every reusable prefab under `Assets/Prefabs/{Player,Deaths,Hazards,Puzzles,Props,UI}/` is tuned and feels great inside the 4-wing showcase map in `Level_Main.unity`.
+4. **All changes happen inside the main game (`Level_Main.unity`) and its reusable prefabs:**
+   - Camera & player: `SqueakCameraRig`, `SqueakPlayer` (`Assets/Prefabs/Player/PF_Kittu_Player.prefab`)
+   - Deaths & VFX: `DeathManager`, `DeathAnimationPlayer`, `DeathShowcasePad`, `GoreVfxPool`, `DeathRegistry` (`Assets/Prefabs/Deaths/` + `Assets/Shaders/DeathFX/`)
+   - Hazards & traps: `HazardMotionDriver` + `Assets/_Project/Scripts/GameSystems/Traps/` (`Assets/Prefabs/Hazards/`)
+   - Puzzles: `Assets/_Project/Scripts/Puzzles/` (`Assets/Prefabs/Puzzles/`)
+   - Core mobile runtime & UI: `MobilePerformanceBootstrap` (`Assets/_Project/Scripts/Core/`), `SqueakOutAndroidHud` (`Assets/Prefabs/UI/PF_ShowcaseHUD.prefab`), `MeshHighlightFX` (`Assets/_Project/Scripts/GameSystems/`)
+   - Existing kept art & SFX: `Assets/Models/`, `Assets/Prefabs/Props/`, `Assets/_Project/Art/Textures/SqueakOut/`, `Assets/_Project/Art/Materials/{Showcase,Textures,DeathFX}/`, `Assets/_Project/Audio/SqueakOut/` (19 SFX)
+5. **Follow the existing docs and props:** Honor the 3D third-person horror design pillars, feel, controls, and props documented in `prd.md`, `design_system.md`, `Architecture.md`, and `LEVEL_DESIGN.md`.
+6. **Antigravity Pack v3 is REMOVED and banned:** Do not re-add `KittuTheHamster_Antigravity_Pack_v3/`, `Assets/_Kittu/`, `LevelMainV3Enhancer.cs`, or `Assets/UI Toolkit/`. Only its 12 salvaged URP DeathFX shaders (`Assets/Shaders/DeathFX/`) are kept and wired into `Assets/Prefabs/Deaths/`.
+
+---
+
+## 2. Read Order and Source of Truth
+
+1. **`agent.md`** (this file) — single-scene mandate, guardrails, workflow, Definition of Done.
+2. **`LEVEL_DESIGN.md`** — active 4-wing showcase map in `Level_Main.unity` (10 puzzles, 12 DeathFX animations, 7 live hazards, 83 kept prop prefabs, upgraded textures), NO cutscenes yet.
+3. **`prd.md`** — core 3D third-person horror pillars, mechanics, feel, and acceptance criteria.
+4. **`design_system.md`** — palette, lighting, HUD, 3D art/animation/audio rules.
+5. **`Architecture.md`** — Unity setup, shared services, ADRs, testing.
+6. **`tasks.md`** — backlog, status, and append-only evidence log.
+
+**Conflict priority:** latest explicit user instruction → `agent.md` single-scene mandate → `LEVEL_DESIGN.md` / `prd.md` → `design_system.md` → `Architecture.md` → `tasks.md` → existing code.
+
+---
+
+## 3. Non-Negotiable Project Rules
+
+1. **Stay focused: 3D third-person horror (Android-first).** Tiny Kittu, low over-the-shoulder perspective (`SqueakCameraRig`), cardboard tunnels, chewing barriers, cover safety, physical puzzles, stalking giant human hand, **12 stylized DeathFX animations (with selective bones/skull/blast bursts on `#3/#8/#9/#10`), 7 working hazards, 10 playable puzzles, Android-first touch + 60 FPS target, NO story/cutscenes yet!**
+2. **Do not create replacement games, duplicate controllers, or duplicate UI frameworks.** Use the existing UGUI (`SqueakOutAndroidHud` / `Assets/_Project/Scripts/UI/`), Input System, and URP 3D renderer (`Assets/Settings/SqueakOut_Renderer3D.asset`).
+3. **Unity project safety.** Live Unity **6000.7.1f1** project. Follow Section 5 strictly.
 4. **No new packages without explicit user approval.** Leave `Packages/manifest.json` untouched unless approved.
 5. **No secrets, API keys or personal data in the repo.**
-6. **Git LFS required.** `.gitattributes` tracks `*.fbx`, `*.obj`, `*.png`, `*.zip`, audio, etc. Ensure `git-lfs` is installed in the environment before running git operations that invoke clean/smudge filters.
+6. **Git LFS required.** `.gitattributes` tracks `*.fbx`, `*.obj`, `*.png`, `*.zip`, audio, etc. Ensure `git-lfs` is installed before running git operations that invoke clean/smudge filters.
 
 ---
 
-## 3. Standard Workflow
+## 4. Standard Workflow
 
-1. Pick the next ready task from `tasks.md`.
-2. Read the relevant sections of `prd.md`, `design_system.md`, and `Architecture.md`.
-3. Check `git status` — never overwrite or revert unrelated user changes (e.g., `ProjectSettings/`, `Packages/`, `Assets/Settings/`).
-4. Implement the smallest complete slice inside `Assets/_Project/Scripts/ThreeD/` (or shared `Core/`/`UI/`/`Data/`/`Utilities/`).
-5. Test (EditMode/PlayMode or manual Editor play check) and state clearly what was and was not verified.
-6. Update `tasks.md` (status + evidence log) and any affected constitution docs + Change Log rows.
+1. Check `git status` — never overwrite or revert unrelated user changes.
+2. Read the relevant sections of `LEVEL_DESIGN.md`, `prd.md`, `design_system.md`, and `Architecture.md`.
+3. Implement the smallest complete slice directly in **`Level_Main.unity`** (via `ShowcaseGymBuilder.cs` / `AndroidUrpSetup.cs` / `ProjectValidator.cs` when modifying scene structure, prefabs, or Android URP config) and existing scripts under `Assets/_Project/Scripts/GameSystems/`, `Puzzles/`, `Core/`, `UI/`, `Data/`, or `Utilities/`.
+4. Keep `ProjectSettings/EditorBuildSettings.asset` pointing to **`Assets/_Project/Scenes/Level_Main.unity`**.
+5. Test (EditMode/PlayMode or manual Unity Editor play check) and state clearly what was and was not verified.
+6. Update `tasks.md` (status + evidence log) and any affected docs + Change Log rows.
 7. Summarize changes, file paths, verification, and next recommended task.
 
 ---
 
-## 4. Unity Safety Rules
+## 5. Unity Safety Rules
 
-- **Never hand-edit Unity serialized YAML** (`.unity`, `.prefab`, `.asset`, `.mat`, `.meta`, `.inputactions`) unless tiny, deliberate, and reviewed. Prefer Editor scripts under `Assets/_Project/Scripts/Editor/` (e.g. `Horror3DSceneBuilder.cs`).
-- **Plain text/code files are safe to edit directly:** `.md`, `.cs`, `.asmdef`, `.py`, small `.json`.
-- **Never move, rename, or delete assets outside the Unity Editor** (GUIDs break). Never fabricate or hand-edit `.meta` files.
-- **Do not delete template or legacy folders** (`Assets/Scenes/SampleScene.unity`, `Assets/Settings/*`, `Assets/Welcome/*`, legacy `Assets/Scripts/`) without explicit user approval.
-- **3D gameplay convention:** Use 3D physics (`CharacterController`, `BoxCollider`, `SphereCollider`, `Physics.SphereCast`/`Raycast`) inside `Assets/_Project/Scripts/ThreeD/`. Strip auto-imported 3D colliders from visual-only FBX child meshes.
-- **Shader convention:** Use `HamsterEscape/Model2D` (`Assets/Shaders/HamsterModel2D.shader`, `ZWrite On`) for 3D meshes so depth sorting works cleanly.
+- **Never hand-edit Unity serialized YAML** (`.unity`, `.prefab`, `.asset`, `.mat`, `.meta`, `.inputactions`) unless tiny, deliberate, and reviewed. Prefer Editor scripts under `Assets/_Project/Scripts/Editor/` (`ShowcaseGymBuilder.cs`, `AndroidUrpSetup.cs`, `ProjectValidator.cs`).
+- **Plain text/code files are safe to edit directly:** `.md`, `.cs`, `.asmdef`, `.py`, `.shader`, small `.json`.
+- **Never move, rename, or delete assets outside the Unity Editor** without moving their matching `.meta` files (GUIDs break). Never fabricate or hand-edit `.meta` files.
+- **Keep `Assets/Settings/` intact** (`UniversalRP.asset`, `Android_URP.asset`, `SqueakOut_Renderer3D.asset`, `InputSystem_Actions.inputactions` are referenced by GUID).
+- **3D gameplay convention:** Use 3D physics (`CharacterController`, `BoxCollider`, `SphereCollider`, `Physics.SphereCast`/`Raycast`). Strip auto-imported colliders from visual-only FBX child meshes.
+- **Shader convention:** Use URP 3D materials (`Universal Render Pipeline/Lit`), `HamsterEscape/Model2D` where appropriate, `HamsterEscape/BloodDecal2D` for decals, salvaged URP death-FX shaders in `Assets/Shaders/DeathFX/`, and single-pass transparent mobile VFX/highlight shaders in `Assets/Shaders/Effects/` (`Kittu_MeshHighlightURP`, `Kittu_VacuumVortexURP`, `Kittu_AirVentStreamURP`, `Kittu_WaterRippleURP`).
 - **One Unity Editor at a time.** Never write inside `Library/`, `Temp/`, `Logs/`, `obj/`, or `UserSettings/`.
 
 ---
 
-## 5. C# Coding Standards
+## 6. C# Coding Standards
 
-- **Namespaces & folders:** `HamsterEscape.<Area>` matching `Assets/_Project/Scripts/<Area>/` (active gameplay in `HamsterEscape.ThreeD`). One public type per file; file name matches type. C# 9 compatible syntax (no file-scoped namespaces or top-level statements).
+- **Namespaces & folders:** `HamsterEscape.<Area>` matching `Assets/_Project/Scripts/<Area>/` (active gameplay in `HamsterEscape.GameSystems` and `HamsterEscape.Puzzles`). One public type per file; file name matches type. C# 9 compatible syntax.
 - **Formatting:** 4 spaces, Allman braces, `[SerializeField] private _camelCase` fields, get-only public properties, sorted `using` directives.
 - **Unity API:** Cache components in `Awake`, use `TryGetComponent`, avoid `Find*` in hot paths. Subscribe in `OnEnable`, unsubscribe in `OnDisable`.
-- **Input:** Prefer `GameManager.Input` (`InputReader`). Any standalone fallback reads (`Keyboard.current` / `Mouse.current`) stay isolated in `ThreeD/` input entry points.
-- **Time:** Gameplay uses `Time.deltaTime`; UI captions use `Time.unscaledDeltaTime`. Pause sets `Time.timeScale = 0`.
+- **Time:** Gameplay uses `Time.deltaTime`; UI/cutscene skips use `Time.unscaledDeltaTime`. Pause sets `Time.timeScale = 0`.
 - **Numbers:** Prefer serialized `[SerializeField]` tuning fields over buried magic constants.
 
 ---
 
-## 6. Definition of Done (DoD)
+## 7. Definition of Done (DoD)
 
-- [ ] Acceptance criteria in `tasks.md` met and evidenced (or clearly noted if Unity Editor wasn't available).
-- [ ] Follows `Assets/_Project/Scripts/ThreeD/` folder/namespace and C# conventions; no new warnings/errors.
+- [ ] All changes live inside the existing main 3D third-person game (`Assets/_Project/Scenes/Level_Main.unity`) — no separate scenes/games/packs created.
+- [ ] Follows existing PRD/props/design pillars and C# conventions; no new warnings/errors.
 - [ ] No `.meta`/GUID breakage, no unrelated file edits, no temp/debug leftovers.
-- [ ] `tasks.md` and any affected constitution docs updated with Change Log entries.
+- [ ] `EditorBuildSettings.asset` still points to `Assets/_Project/Scenes/Level_Main.unity`.
+- [ ] `tasks.md` and any affected docs updated with Change Log entries.
 - [ ] Concise user-facing summary lists files changed, verification performed, and next steps.
 
 ---
 
-## 7. Git Rules
+## 8. Git Rules
 
 - Do **not** `git commit`, amend, rebase, reset, or push unless explicitly asked.
-- Never revert pre-existing user modifications.
+- Never revert pre-existing user modifications unless explicitly requested.
 - Never commit `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `obj/`, builds, or generated solution files.
 
 ---
 
-## 8. Change Log
+## 9. Change Log
 
 | Date | Version | Change | By |
 | --- | --- | --- | --- |
 | 2026-12-24 | 1.0 | Baseline working agreement created. | Spec-driven bootstrap |
-| 2026-12-28 | 2.0 | Aligned working agreement with 3D Third-Person Short Horror (`HamsterEscape.ThreeD`, 3D physics, `HamsterEscape/Model2D`, Unity `6000.7.1f1`, Git LFS requirement). | Agent |
+| 2026-12-28 | 2.0 | Aligned working agreement with 3D Third-Person Short Horror. | Agent |
+| 2026-12-31 | 3.1 | Pivoted to Prefab-First Showcase Phase (`ShowcaseGymBuilder.cs`, 12 DeathFX prefabs, 7 Hazard prefabs, 10 Puzzle prefabs, Props/Textures museum in `Level_Main.unity`); removed story/cutscene scripts, act music, birthday props, and 315 duplicate materials. | Agent |
+| 2026-12-31 | 3.2 | Visual/alignment overhaul + Android 60 FPS & touch overhaul: fixed stale v2/v3 doc drift (`ShowcaseGymBuilder.cs`, `AndroidUrpSetup.cs`, `ProjectValidator.cs`, `Android_URP.asset`, `Assets/Shaders/Effects/`), transparent mesh-shaped Fresnel highlighting (`MeshHighlightFX`), selective bones/skull/blast bursts on `#3/#8/#9/#10`, 12 DeathFX shader/animation fixes, 83 kept prop prefabs, upgraded textures, Landscape-only multi-touch controls, ASTC overrides, and `MobilePerformanceBootstrap`. | Agent |

@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7950450621413115950}
-  - component: {fileID: 6728328163309413753}
   m_Layer: 0
   m_Name: SM_Rubber_Band_Coil
   m_TagString: Untagged
@@ -33,27 +32,6 @@ Transform:
   - {fileID: 1433414030087445852}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &6728328163309413753
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6310089934162666518}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.64000005, y: 1.0899999, z: 0.12000012}
-  m_Center: {x: 0, y: 0.54499996, z: -0.0000000037252903}
 --- !u!1001 &1472179043436673719
 PrefabInstance:
   m_ObjectHideFlags: 0

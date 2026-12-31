@@ -1,0 +1,2838 @@
+[
+  {
+    "file": "SM_Bath_Sponge_Pad.fbx",
+    "meshes": [
+      {
+        "name": "SM_Bath_Sponge_Pad",
+        "tris": 120,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          2.12,
+          1.52,
+          0.42
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.42
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Blender_Trap.fbx",
+    "meshes": [
+      {
+        "name": "SM_Blender_Trap",
+        "tris": 520,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.271,
+          1.608,
+          1.902
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.9017
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Blood_Splat_Mesh.fbx",
+    "meshes": [
+      {
+        "name": "SM_Blood_Splat_Mesh",
+        "tris": 456,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.723,
+          1.76,
+          0.018
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.018
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Bone_Chunk.fbx",
+    "meshes": [
+      {
+        "name": "SM_Bone_Chunk",
+        "tris": 508,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.504,
+          0.24,
+          0.144
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.144
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Book_Rope_Retainer.fbx",
+    "meshes": [
+      {
+        "name": "State_0",
+        "tris": 692,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.62,
+          1.115,
+          1.12
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          0.0,
+          1.12
+        ]
+      },
+      {
+        "name": "State_100",
+        "tris": 1100,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.62,
+          1.115,
+          1.12
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          0.0,
+          1.12
+        ]
+      },
+      {
+        "name": "State_50",
+        "tris": 772,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.62,
+          1.115,
+          1.12
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          0.0,
+          1.12
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Bottle_Stand.fbx",
+    "meshes": [
+      {
+        "name": "SM_Bottle_Stand",
+        "tris": 904,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          2.16,
+          1.25,
+          2.588
+        ],
+        "center_xy": [
+          0.0,
+          -0.515
+        ],
+        "z_range": [
+          0.0,
+          2.588
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Brittle_Flap_OneBite.fbx",
+    "meshes": [
+      {
+        "name": "State_0",
+        "tris": 12,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.24,
+          0.12,
+          1.8
+        ],
+        "center_xy": [
+          -1.08,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.8
+        ]
+      },
+      {
+        "name": "State_100",
+        "tris": 24,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          2.4,
+          0.15,
+          1.8
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.8
+        ]
+      },
+      {
+        "name": "State_50",
+        "tris": 12,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.1,
+          0.12,
+          1.8
+        ],
+        "center_xy": [
+          -0.65,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.8
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Cardboard_Floor_Dry.fbx",
+    "meshes": [
+      {
+        "name": "SM_Cardboard_Floor_Dry",
+        "tris": 56,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          2.02,
+          2.0,
+          0.17
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.17
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Cardboard_Floor_Wet.fbx",
+    "meshes": [
+      {
+        "name": "SM_Cardboard_Floor_Wet",
+        "tris": 132,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          2.005,
+          2.003,
+          0.278
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          0.0,
+          0.2781
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Cardboard_Ramp_Bridge.fbx",
+    "meshes": [
+      {
+        "name": "SM_Cardboard_Ramp_Bridge",
+        "tris": 80,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          2.04,
+          3.024,
+          1.461
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          0.0,
+          1.4608
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Cardboard_Strut_Small.fbx",
+    "meshes": [
+      {
+        "name": "State_0",
+        "tris": 24,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.48,
+          0.18,
+          1.45
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.45
+        ]
+      },
+      {
+        "name": "State_100",
+        "tris": 60,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.48,
+          0.18,
+          1.45
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.45
+        ]
+      },
+      {
+        "name": "State_50",
+        "tris": 36,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.48,
+          0.18,
+          1.45
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.45
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Cardboard_Switch_Pin.fbx",
+    "meshes": [
+      {
+        "name": "SM_Cardboard_Switch_Pin",
+        "tris": 804,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.99,
+          0.775,
+          1.485
+        ],
+        "center_xy": [
+          -0.065,
+          -0.0575
+        ],
+        "z_range": [
+          -0.0,
+          1.485
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Cardboard_Wall_Dry.fbx",
+    "meshes": [
+      {
+        "name": "SM_Cardboard_Wall_Dry",
+        "tris": 128,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          2.4,
+          0.26,
+          1.825
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.825
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Cardboard_Wall_Dry_50.fbx",
+    "meshes": [
+      {
+        "name": "SM_Cardboard_Wall_Dry_50",
+        "tris": 192,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          2.4,
+          0.24,
+          1.8
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.8
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Cardboard_Wall_Dry_Hole.fbx",
+    "meshes": [
+      {
+        "name": "SM_Cardboard_Wall_Dry_Hole",
+        "tris": 180,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          2.4,
+          0.24,
+          1.8
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.8
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Cardboard_Wall_Reinforced.fbx",
+    "meshes": [
+      {
+        "name": "SM_Cardboard_Wall_Reinforced",
+        "tris": 152,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          2.44,
+          0.44,
+          1.9
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.9
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Carrot_Slice.fbx",
+    "meshes": [
+      {
+        "name": "SM_Carrot_Slice",
+        "tris": 80,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.52,
+          0.52,
+          0.1
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.1
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Ceiling_Fan.fbx",
+    "meshes": [
+      {
+        "name": "SM_Ceiling_Fan",
+        "tris": 516,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          3.19,
+          3.19,
+          1.044
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          0.0,
+          1.044
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Ceramic_Water_Basin.fbx",
+    "meshes": [
+      {
+        "name": "SM_Ceramic_Water_Basin",
+        "tris": 1148,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.5,
+          1.5,
+          0.417
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.4168
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Chocolate_Chunk.fbx",
+    "meshes": [
+      {
+        "name": "SM_Chocolate_Chunk",
+        "tris": 132,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.48,
+          0.42,
+          0.21
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.21
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Dangling_Cotton_String.fbx",
+    "meshes": [
+      {
+        "name": "State_0",
+        "tris": 28,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.1,
+          0.1,
+          0.28
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          1.36,
+          1.64
+        ]
+      },
+      {
+        "name": "State_100",
+        "tris": 36,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.105,
+          0.11,
+          1.65
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.65
+        ]
+      },
+      {
+        "name": "State_50",
+        "tris": 36,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.105,
+          0.11,
+          0.85
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          0.795,
+          1.645
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Exposed_Wire_Spark.fbx",
+    "meshes": [
+      {
+        "name": "SM_Exposed_Wire_Spark",
+        "tris": 232,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.97,
+          0.341,
+          0.206
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.2056
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Fluffy_Pastel_Pillow.fbx",
+    "meshes": [
+      {
+        "name": "SM_Fluffy_Pastel_Pillow",
+        "tris": 1932,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          2.135,
+          1.747,
+          0.532
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.5319
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Foil_Chip_Bag_Strip.fbx",
+    "meshes": [
+      {
+        "name": "SM_Foil_Chip_Bag_Strip",
+        "tris": 72,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          4.925,
+          1.902,
+          0.225
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          0.0,
+          0.2248
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Giant_Book_Prop.fbx",
+    "meshes": [
+      {
+        "name": "SM_Giant_Book_Prop",
+        "tris": 168,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.68,
+          2.26,
+          0.61
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.61
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Giant_Hand_Hero.fbx",
+    "meshes": [
+      {
+        "name": "SM_Giant_Hand_Hero",
+        "tris": 696,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.064,
+          0.92,
+          2.678
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          2.6779
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Glue_Trap_Board.fbx",
+    "meshes": [
+      {
+        "name": "SM_Glue_Trap_Board",
+        "tris": 1240,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          2.14,
+          1.94,
+          0.121
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.1211
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Glue_Trap_Strip.fbx",
+    "meshes": [
+      {
+        "name": "SM_Glue_Trap_Strip",
+        "tris": 48,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.6,
+          1.0,
+          0.053
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.053
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Hair_Dryer_Vent.fbx",
+    "meshes": [
+      {
+        "name": "SM_Hair_Dryer_Vent",
+        "tris": 980,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.902,
+          1.68,
+          0.43
+        ],
+        "center_xy": [
+          0.1108,
+          0.0
+        ],
+        "z_range": [
+          0.0,
+          0.43
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Hamster_Pip_Forward.fbx",
+    "meshes": [
+      {
+        "name": "SM_Hamster_Pip",
+        "tris": 488,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.5,
+          0.92,
+          0.58
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.58
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Heavy_Mug_Cover.fbx",
+    "meshes": [
+      {
+        "name": "SM_Heavy_Mug_Cover",
+        "tris": 552,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.88,
+          1.69,
+          1.136
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          0.0,
+          1.1364
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Hinged_Switch_Flap.fbx",
+    "meshes": [
+      {
+        "name": "SM_Hinged_Switch_Flap",
+        "tris": 60,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.65,
+          0.14,
+          1.35
+        ],
+        "center_xy": [
+          0.0,
+          -0.0
+        ],
+        "z_range": [
+          -1.35,
+          0.0
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Kittu_Splashed.fbx",
+    "meshes": [
+      {
+        "name": "SM_Kittu_Splashed",
+        "tris": 1812,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.141,
+          1.385,
+          0.143
+        ],
+        "center_xy": [
+          0.0,
+          -0.0075
+        ],
+        "z_range": [
+          -0.0,
+          0.143
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Marker_Pen_Ramp.fbx",
+    "meshes": [
+      {
+        "name": "SM_Marker_Pen_Ramp",
+        "tris": 120,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.72,
+          2.425,
+          0.18
+        ],
+        "center_xy": [
+          0.0,
+          1.2125
+        ],
+        "z_range": [
+          -0.0,
+          0.18
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_MouseTrap_Snap.fbx",
+    "meshes": [
+      {
+        "name": "MouseTrap_Base",
+        "tris": 1964,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.66,
+          2.36,
+          0.53
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.5298
+        ]
+      },
+      {
+        "name": "MouseTrap_SnapBar",
+        "tris": 244,
+        "loc": [
+          0.0,
+          0.0,
+          0.31
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.532,
+          1.016,
+          0.112
+        ],
+        "center_xy": [
+          0.0,
+          0.508
+        ],
+        "z_range": [
+          0.254,
+          0.366
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Mouse_Trap_Bar.fbx",
+    "meshes": [
+      {
+        "name": "SM_Mouse_Trap_Bar",
+        "tris": 208,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.95,
+          1.85,
+          0.57
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.57
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Power_Plug.fbx",
+    "meshes": [
+      {
+        "name": "SM_Power_Plug",
+        "tris": 508,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.58,
+          1.04,
+          0.3
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.3
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Pushable_Cork.fbx",
+    "meshes": [
+      {
+        "name": "SM_Pushable_Cork",
+        "tris": 68,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.827,
+          0.84,
+          0.56
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.56
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Pushable_Foam_Sponge.fbx",
+    "meshes": [
+      {
+        "name": "SM_Pushable_Foam_Sponge",
+        "tris": 60,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.1,
+          0.85,
+          0.36
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.36
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Pushable_Glass_Marble.fbx",
+    "meshes": [
+      {
+        "name": "SM_Pushable_Glass_Marble",
+        "tris": 396,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.63,
+          0.64,
+          0.64
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          0.0,
+          0.64
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Pushable_Jam_Jar_Lid.fbx",
+    "meshes": [
+      {
+        "name": "SM_Pushable_Jam_Jar_Lid",
+        "tris": 184,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.92,
+          1.92,
+          0.24
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.24
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Pushable_Rubber_Eraser.fbx",
+    "meshes": [
+      {
+        "name": "SM_Pushable_Rubber_Eraser",
+        "tris": 120,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.88,
+          1.25,
+          0.34
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.34
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Pushable_Soda_Cap.fbx",
+    "meshes": [
+      {
+        "name": "SM_Pushable_Soda_Cap",
+        "tris": 196,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.96,
+          0.932,
+          0.24
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.24
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Pushable_Sugar_Cube.fbx",
+    "meshes": [
+      {
+        "name": "SM_Pushable_Sugar_Cube",
+        "tris": 60,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.58,
+          0.58,
+          0.58
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.58
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Pushable_Sunflower_Seed.fbx",
+    "meshes": [
+      {
+        "name": "SM_Pushable_Sunflower_Seed",
+        "tris": 264,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.564,
+          0.918,
+          0.32
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.32
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Roomba_Bot.fbx",
+    "meshes": [
+      {
+        "name": "SM_Roomba_Bot",
+        "tris": 1172,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.394,
+          1.343,
+          0.401
+        ],
+        "center_xy": [
+          -0.0637,
+          -0.0263
+        ],
+        "z_range": [
+          -0.0,
+          0.4012
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Rubber_Band_Coil.fbx",
+    "meshes": [
+      {
+        "name": "State_0",
+        "tris": 12,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.64,
+          0.1,
+          0.06
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.06
+        ]
+      },
+      {
+        "name": "State_100",
+        "tris": 48,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.64,
+          0.12,
+          1.09
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.09
+        ]
+      },
+      {
+        "name": "State_50",
+        "tris": 24,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.63,
+          0.1,
+          1.045
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.045
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Saucer_Dish.fbx",
+    "meshes": [
+      {
+        "name": "SM_Saucer_Dish",
+        "tris": 168,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          2.455,
+          2.48,
+          0.22
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.22
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Seesaw_Base.fbx",
+    "meshes": [
+      {
+        "name": "SM_Seesaw_Base",
+        "tris": 144,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.2,
+          2.675,
+          0.29
+        ],
+        "center_xy": [
+          0.0,
+          -0.0375
+        ],
+        "z_range": [
+          -0.07,
+          0.22
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Shredded_Bedding.fbx",
+    "meshes": [
+      {
+        "name": "SM_Shredded_Bedding",
+        "tris": 168,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.145,
+          1.268,
+          0.177
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.1771
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Skull_Cartoon.fbx",
+    "meshes": [
+      {
+        "name": "SM_Skull_Cartoon",
+        "tris": 616,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.376,
+          0.353,
+          0.34
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.3401
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Smoothie_Cup.fbx",
+    "meshes": [
+      {
+        "name": "SM_Smoothie_Cup",
+        "tris": 272,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.729,
+          0.74,
+          1.739
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.7393
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Spice_Box_Shield.fbx",
+    "meshes": [
+      {
+        "name": "SM_Spice_Box_Shield",
+        "tris": 72,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.8,
+          0.66,
+          2.5
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          2.5
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Sunlit_Window_Frame.fbx",
+    "meshes": [
+      {
+        "name": "SM_Sunlit_Window_Frame",
+        "tris": 108,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          4.8,
+          0.85,
+          4.52
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          4.52
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_TV_Set_Small.fbx",
+    "meshes": [
+      {
+        "name": "SM_TV_Set_Small",
+        "tris": 212,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.45,
+          1.11,
+          1.944
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.9437
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Tape_Strip.fbx",
+    "meshes": [
+      {
+        "name": "SM_Tape_Strip",
+        "tris": 24,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.404,
+          0.32,
+          0.183
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.1827
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Twine_Tie.fbx",
+    "meshes": [
+      {
+        "name": "State_0",
+        "tris": 56,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.08,
+          0.08,
+          1.1
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.1
+        ]
+      },
+      {
+        "name": "State_100",
+        "tris": 36,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.114,
+          0.12,
+          1.1
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.1
+        ]
+      },
+      {
+        "name": "State_50",
+        "tris": 72,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.095,
+          0.1,
+          1.1
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.1
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Vacuum_Hose.fbx",
+    "meshes": [
+      {
+        "name": "SM_Vacuum_Hose",
+        "tris": 2036,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.465,
+          2.293,
+          1.109
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.1092
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Wall_Outlet_Socket.fbx",
+    "meshes": [
+      {
+        "name": "SM_Wall_Outlet_Socket",
+        "tris": 1296,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.22,
+          0.909,
+          1.453
+        ],
+        "center_xy": [
+          0.0,
+          0.0555
+        ],
+        "z_range": [
+          -0.0,
+          1.4534
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Wooden_Spoon_Bridge.fbx",
+    "meshes": [
+      {
+        "name": "SM_Wooden_Spoon_Bridge",
+        "tris": 348,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          1.36,
+          4.2,
+          0.299
+        ],
+        "center_xy": [
+          0.0,
+          2.1
+        ],
+        "z_range": [
+          -0.0596,
+          0.2396
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_Wooden_Toy_Block.fbx",
+    "meshes": [
+      {
+        "name": "SM_Wooden_Toy_Block",
+        "tris": 96,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          0.91,
+          0.91,
+          0.91
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          0.91
+        ]
+      }
+    ],
+    "issues": []
+  },
+  {
+    "file": "SM_YellowMarked_Bypass.fbx",
+    "meshes": [
+      {
+        "name": "State_0",
+        "tris": 36,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          2.2,
+          0.24,
+          1.8
+        ],
+        "center_xy": [
+          -0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.8
+        ]
+      },
+      {
+        "name": "State_100",
+        "tris": 36,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          2.2,
+          0.28,
+          1.8
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.8
+        ]
+      },
+      {
+        "name": "State_50",
+        "tris": 48,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rot": [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "size_blender": [
+          2.21,
+          0.28,
+          1.8
+        ],
+        "center_xy": [
+          0.0,
+          0.0
+        ],
+        "z_range": [
+          -0.0,
+          1.8
+        ]
+      }
+    ],
+    "issues": []
+  }
+]

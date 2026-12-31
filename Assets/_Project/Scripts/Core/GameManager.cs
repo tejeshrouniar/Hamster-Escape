@@ -167,23 +167,35 @@ namespace HamsterEscape.Core
             if (_state == GameState.Playing)
             {
                 Time.timeScale = 1f;
-                Cursor.visible = false;
-                Cursor.lockState = CursorLockMode.Confined;
+                if (!Application.isMobilePlatform)
+                {
+                    Cursor.visible = false;
+                    Cursor.lockState = CursorLockMode.Confined;
+                }
+
                 _input?.EnableGameplay();
             }
             else if (_state == GameState.Paused)
             {
                 Time.timeScale = 0f;
-                Cursor.visible = true;
-                Cursor.lockState = CursorLockMode.None;
+                if (!Application.isMobilePlatform)
+                {
+                    Cursor.visible = true;
+                    Cursor.lockState = CursorLockMode.None;
+                }
+
                 _input?.DisableGameplay();
                 _promptService?.ClearAll();
             }
             else
             {
                 Time.timeScale = 1f;
-                Cursor.visible = true;
-                Cursor.lockState = CursorLockMode.None;
+                if (!Application.isMobilePlatform)
+                {
+                    Cursor.visible = true;
+                    Cursor.lockState = CursorLockMode.None;
+                }
+
                 _input?.DisableGameplay();
                 if (_state == GameState.MainMenu || _state == GameState.Respawning)
                 {

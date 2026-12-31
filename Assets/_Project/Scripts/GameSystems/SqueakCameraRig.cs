@@ -1,5 +1,9 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.EnhancedTouch;
+using EnhancedTouch = UnityEngine.InputSystem.EnhancedTouch.Touch;
+using InputTouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 namespace HamsterEscape.GameSystems
 {
@@ -19,6 +23,8 @@ namespace HamsterEscape.GameSystems
         [SerializeField] private float _minPitch = -8f;
         [SerializeField] private float _maxPitch = 44f;
         [SerializeField] private float _sensitivity = 0.16f;
+        [SerializeField] private float _touchSensitivityMultiplier = 1f;
+        [SerializeField] private float _touchLookZoneMinX = 0.42f;
         [SerializeField] private float _followSharpness = 18f;
         [SerializeField] private float _collisionRadius = 0.18f;
 
@@ -30,10 +36,20 @@ namespace HamsterEscape.GameSystems
         private float _shakeTime;
         private float _shakePower;
         private bool _cursorLocked;
+        private int _lookFingerId = -1;
+        private Vector2 _lastLookScreenPos;
         private readonly RaycastHit[] _hitBuffer = new RaycastHit[16];
 
         public Transform Target => _target;
         public bool InCutscene => _inCutscene;
+        public bool IsTouchLooking => _lookFingerId != -1;
+        public float Yaw => _yaw;
+        public float Pitch => _pitch;
+        public float Sensitivity
+        {
+            get => _sensitivity;
+            set => SetSensitivity(value);
+        }
 
         public void Configure(Transform target, float initialYaw = 0f, float distance = 2.65f)
         {
@@ -46,6 +62,7 @@ namespace HamsterEscape.GameSystems
         public void SetCutsceneShot(Vector3 worldPos, Vector3 lookAtWorld, float blend = 0.25f, bool preventWallClip = true)
         {
             _inCutscene = true;
+            _lookFingerId = -1;
             _cutscenePos = worldPos;
             _cutsceneLookAt = lookAtWorld;
             _cutsceneBlend = Mathf.Clamp01(blend);
@@ -69,6 +86,11 @@ namespace HamsterEscape.GameSystems
             _sensitivity = Mathf.Clamp(sens, 0.05f, 0.6f);
         }
 
+        public void SetCursorLocked(bool locked)
+        {
+            LockCursor(locked);
+        }
+
         public void SnapBehindTarget()
         {
             if (_target == null) return;
@@ -77,6 +99,11 @@ namespace HamsterEscape.GameSystems
             Vector3 desired = pivot + rot * new Vector3(0f, 0f, -_distance);
             transform.position = ClampAgainstWalls(pivot, desired, 0.72f);
             transform.LookAt(pivot);
+        }
+
+        private void OnEnable()
+        {
+            Core.MobilePerformanceBootstrap.EnsureEnhancedTouchEnabled();
         }
 
         private void Start()
@@ -88,14 +115,96 @@ namespace HamsterEscape.GameSystems
 
         private void OnDisable()
         {
+            _lookFingerId = -1;
             LockCursor(false);
         }
 
         private void LockCursor(bool locked)
         {
+            if (Application.isMobilePlatform)
+            {
+                _cursorLocked = false;
+                return;
+            }
+
             _cursorLocked = locked;
             Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
             Cursor.visible = !locked;
+        }
+
+        private void ProcessTouchLook()
+        {
+            if (!EnhancedTouchSupport.enabled)
+            {
+                if (Application.isMobilePlatform || Touchscreen.current != null)
+                {
+                    EnhancedTouchSupport.Enable();
+                }
+
+                return;
+            }
+
+            var touches = EnhancedTouch.activeTouches;
+            int count = touches.Count;
+            if (count == 0)
+            {
+                _lookFingerId = -1;
+                return;
+            }
+
+            float minLookX = Screen.width * _touchLookZoneMinX;
+            bool trackedStillActive = false;
+
+            for (int i = 0; i < count; i++)
+            {
+                EnhancedTouch touch = touches[i];
+                int touchId = touch.touchId;
+                InputTouchPhase phase = touch.phase;
+
+                if (_lookFingerId == -1)
+                {
+                    if (phase == InputTouchPhase.Began && touch.screenPosition.x >= minLookX)
+                    {
+                        bool overUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(touchId);
+                        if (!overUi)
+                        {
+                            _lookFingerId = touchId;
+                            _lastLookScreenPos = touch.screenPosition;
+                            trackedStillActive = true;
+                        }
+                    }
+
+                    continue;
+                }
+
+                if (touchId != _lookFingerId)
+                {
+                    continue;
+                }
+
+                trackedStillActive = true;
+                if (phase == InputTouchPhase.Ended || phase == InputTouchPhase.Canceled)
+                {
+                    _lookFingerId = -1;
+                    break;
+                }
+
+                Vector2 pos = touch.screenPosition;
+                Vector2 delta = pos - _lastLookScreenPos;
+                _lastLookScreenPos = pos;
+
+                float dx = Mathf.Clamp(delta.x, -250f, 250f);
+                float dy = Mathf.Clamp(delta.y, -250f, 250f);
+                float scale = _sensitivity * _touchSensitivityMultiplier * (1920f / Mathf.Max(320f, Screen.width));
+                _yaw += dx * scale;
+                _pitch = Mathf.Clamp(_pitch - dy * scale, _minPitch, _maxPitch);
+                break;
+            }
+
+            if (!trackedStillActive)
+            {
+                _lookFingerId = -1;
+            }
         }
 
         private Vector3 ClampAgainstWalls(Vector3 origin, Vector3 desired, float minDist)
@@ -121,7 +230,11 @@ namespace HamsterEscape.GameSystems
 
         private void LateUpdate()
         {
-            if (Time.timeScale <= 0f) return;
+            if (Time.timeScale <= 0f)
+            {
+                _lookFingerId = -1;
+                return;
+            }
 
             Vector3 shake = Vector3.zero;
             if (_shakeTime > 0f)
@@ -133,6 +246,7 @@ namespace HamsterEscape.GameSystems
 
             if (_inCutscene)
             {
+                _lookFingerId = -1;
                 Vector3 goalPos = _cutsceneAntiClip
                     ? ClampAgainstWalls(_cutsceneLookAt, _cutscenePos, 0.55f)
                     : _cutscenePos;
@@ -147,7 +261,13 @@ namespace HamsterEscape.GameSystems
                 return;
             }
 
-            if (_target == null) return;
+            if (_target == null)
+            {
+                _lookFingerId = -1;
+                return;
+            }
+
+            ProcessTouchLook();
 
             if (!Application.isMobilePlatform)
             {
@@ -155,12 +275,12 @@ namespace HamsterEscape.GameSystems
                 {
                     LockCursor(false);
                 }
-                else if (!_cursorLocked && Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
+                else if (!_cursorLocked && _lookFingerId == -1 && Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
                 {
                     LockCursor(true);
                 }
 
-                if (_cursorLocked && Mouse.current != null)
+                if (_cursorLocked && _lookFingerId == -1 && Mouse.current != null)
                 {
                     Vector2 delta = Mouse.current.delta.ReadValue();
                     _yaw += delta.x * _sensitivity;

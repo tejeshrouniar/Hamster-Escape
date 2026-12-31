@@ -5,12 +5,14 @@ namespace HamsterEscape.Puzzles
 {
     /// <summary>
     /// Drives Scene 3B (Silent TV Shelf) stealth scare loop:
-    /// CRT TV static flash checks horizontal line-of-sight blocked by Spice_Box_Shield;
+    /// CRT TV static flash checks horizontal XZ line-of-sight blocked by Spice_Box_Shield
+    /// (immune to PP_VintageTV.fbx unbaked -90 deg X import rotation!);
     /// StealthNoiseZone spikes fear when running on foil bags; 100% triggers Death #9 (Heart Attack)!
     /// </summary>
     public sealed class FearMeter : MonoBehaviour
     {
         [SerializeField] private Transform _tvTransform;
+        [SerializeField] private Vector3 _tvForwardLocal = Vector3.zero;
         [SerializeField] private GameObject _staticScreen;
         [SerializeField] private Light _tvGlow;
         [SerializeField] private Light _redLed;
@@ -29,17 +31,20 @@ namespace HamsterEscape.Puzzles
         private float _fear;
         private float _noiseBuffer;
         private bool _disabled;
+        private bool _isPlayerInDanger;
 
         public bool IsDisabled => _disabled;
         public float NormalizedFear => _fear;
-        public bool IsFlashing => !_disabled && (Time.time % _flashInterval) < _flashDuration;
+        public bool IsFlashing => !_disabled && (Time.time % Mathf.Max(0.5f, _flashInterval)) < _flashDuration;
+        public bool IsPlayerInDanger => _isPlayerInDanger;
 
         public void Configure(
             Transform tvTransform, GameObject staticScreen, Light tvGlow, Light redLed,
             AudioSource staticAudio, AudioClip staticClip, Text warningText,
-            GameObject fearBarRoot, Image fearBarFill)
+            GameObject fearBarRoot, Image fearBarFill, Vector3? tvForwardLocal = null)
         {
             _tvTransform = tvTransform;
+            if (tvForwardLocal.HasValue) _tvForwardLocal = tvForwardLocal.Value;
             _staticScreen = staticScreen;
             _tvGlow = tvGlow;
             _redLed = redLed;
@@ -67,6 +72,7 @@ namespace HamsterEscape.Puzzles
             _disabled = true;
             _fear = 0f;
             _noiseBuffer = 0f;
+            _isPlayerInDanger = false;
             if (_staticScreen != null) _staticScreen.SetActive(false);
             if (_tvGlow != null) _tvGlow.enabled = false;
             if (_redLed != null) _redLed.color = new Color(0.24f, 0.92f, 0.42f);
@@ -84,21 +90,47 @@ namespace HamsterEscape.Puzzles
         private bool HasLos()
         {
             if (_tvTransform == null || _player == null) return false;
-            Vector3 from = _tvTransform.position + (_tvTransform.forward * -0.65f) + Vector3.up * 0.7f;
-            Vector3 to = _player.transform.position + Vector3.up * 0.35f;
-            if (Physics.Linecast(from, to, out RaycastHit hit, ~0, QueryTriggerInteraction.Ignore))
+
+            Vector3 tvCenter = _tvTransform.position + Vector3.up * 0.7f;
+            Vector3 playerChest = _player.transform.position + Vector3.up * 0.35f;
+            Vector3 flatToPlayer = playerChest - tvCenter;
+            flatToPlayer.y = 0f;
+
+            float horizDist = flatToPlayer.magnitude;
+            if (horizDist <= 0.72f) return true;
+            Vector3 flatDir = flatToPlayer / horizDist;
+
+            // Optional facing-cone guard if explicitly configured in Inspector / Wave 3.
+            if (_tvForwardLocal.sqrMagnitude > 0.01f)
+            {
+                Vector3 tvFwd = _tvTransform.TransformDirection(_tvForwardLocal);
+                tvFwd.y = 0f;
+                if (tvFwd.sqrMagnitude > 0.001f && Vector3.Dot(tvFwd.normalized, flatDir) < 0.05f)
+                {
+                    return false;
+                }
+            }
+
+            // Step outward horizontally along XZ toward the player so the ray never dives into the floor.
+            Vector3 from = tvCenter + flatDir * 0.65f;
+            if (Physics.Linecast(from, playerChest, out RaycastHit hit, ~0, QueryTriggerInteraction.Ignore))
             {
                 Transform ht = hit.transform;
                 if (ht == _player.transform || ht.IsChildOf(_player.transform)) return true;
                 if (ht == _tvTransform || ht.IsChildOf(_tvTransform)) return true;
                 return false;
             }
+
             return true;
         }
 
         private void Update()
         {
-            if (_disabled || _player == null || Time.timeScale <= 0f) return;
+            if (_disabled || _player == null || Time.timeScale <= 0f)
+            {
+                _isPlayerInDanger = false;
+                return;
+            }
 
             bool flashing = IsFlashing;
             if (_staticScreen != null && _staticScreen.activeSelf != flashing) _staticScreen.SetActive(flashing);
@@ -108,6 +140,7 @@ namespace HamsterEscape.Puzzles
             float dist = _tvTransform != null ? Vector3.Distance(_player.transform.position, _tvTransform.position) : 999f;
             bool inZone = dist <= _scareRadius;
             bool flashHit = inZone && flashing && HasLos() && !_player.IsSneaking && !SafeCoverZone.IsPlayerSheltered(_player);
+            _isPlayerInDanger = flashHit;
 
             if (flashHit || _noiseBuffer > 0.001f)
             {
@@ -128,14 +161,28 @@ namespace HamsterEscape.Puzzles
 
             if (_warningText != null && inZone)
             {
-                if (flashHit) _warningText.text = "TV FLASH! HOLD [C] TO SNEAK!";
-                else if (_fear > 0.25f && !_player.IsSneaking) _warningText.text = "LOUD FOIL! HOLD [C] TO SNEAK!";
-                else if (_warningText.text.Contains("SNEAK")) _warningText.text = string.Empty;
+                if (flashHit)
+                {
+                    _warningText.text = Application.isMobilePlatform
+                        ? "TV FLASH! HOLD DUCK TO SNEAK!"
+                        : "TV FLASH! HOLD [C] TO SNEAK!";
+                }
+                else if (_fear > 0.25f && !_player.IsSneaking)
+                {
+                    _warningText.text = Application.isMobilePlatform
+                        ? "LOUD FOIL! HOLD DUCK TO SNEAK!"
+                        : "LOUD FOIL! HOLD [C] TO SNEAK!";
+                }
+                else if (_warningText.text.Contains("SNEAK"))
+                {
+                    _warningText.text = string.Empty;
+                }
             }
 
             if (_fear >= 1f)
             {
                 _fear = 0f;
+                _isPlayerInDanger = false;
                 if (_deaths == null) _deaths = FindAnyObjectByType<DeathRegistry>();
                 _deaths?.TriggerUniqueDeath(DeathRegistry.StoryDeathId.HeartAttack, _player.transform.position);
             }

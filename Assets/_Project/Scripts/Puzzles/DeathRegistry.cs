@@ -4,37 +4,38 @@ using UnityEngine;
 namespace HamsterEscape.Puzzles
 {
     /// <summary>
-    /// Wraps our EXISTING DeathManager (preserving Death #1 Punched &amp; Death #2 Drowned untouched!)
-    /// and exposes the exact 10 unique story deaths tracked persistently as X/10 in PlayerPrefs!
+    /// Thin puzzle-side bridge forwarding unique death triggers to DeathManager (12 shader-backed deaths).
     /// </summary>
     public sealed class DeathRegistry : MonoBehaviour
     {
         public enum StoryDeathId
         {
-            Punched = 1,            // Existing Hand flatten
-            Drowned = 2,            // Existing DrownRoutine()
-            OrbitalSplat = 3,       // Ceiling blades / wheel mis-aim
-            IntoTheVoid = 4,        // Vacuum hose suction
-            CrispyNugget = 5,       // Exposed black wire chew
-            ForbiddenSnack = 6,     // Glue card / chocolate bait
-            PopcornMode = 7,        // Red-coil hair dryer blast
-            StrawberrySmoothie = 8, // Uncapped blender / ON button
-            HeartAttack = 9,        // Fear meter 100%
-            Bookmarked = 10         // Mouse trap / unbraced dictionary
+            Punched = 1,
+            Drowned = 2,
+            OrbitalSplat = 3,
+            IntoTheVoid = 4,
+            CrispyNugget = 5,
+            ForbiddenSnack = 6,
+            PopcornMode = 7,
+            StrawberrySmoothie = 8,
+            HeartAttack = 9,
+            Bookmarked = 10,
+            ToxicSpill = 11,
+            WindBlasted = 12
         }
 
-        private const string PrefPrefix = "Kittu_StoryDeath_";
+        private const string PrefPrefix = "Kittu_Death_Reg_";
 
         [SerializeField] private GameSystems.DeathManager _existingDeathManager;
-        [SerializeField] private AudioClip[] _deathClips = new AudioClip[11];
+        [SerializeField] private AudioClip[] _deathClips = new AudioClip[13];
 
         public int DiscoveredCount { get; private set; }
         public event Action<StoryDeathId, int> OnStoryDeathRecorded;
 
-        public void Configure(GameSystems.DeathManager existingDeathManager, AudioClip[] clipsById1To10 = null)
+        public void Configure(GameSystems.DeathManager existingDeathManager, AudioClip[] clipsById1To12 = null)
         {
             _existingDeathManager = existingDeathManager;
-            if (clipsById1To10 != null && clipsById1To10.Length == 11) _deathClips = clipsById1To10;
+            if (clipsById1To12 != null && clipsById1To12.Length >= 11) _deathClips = clipsById1To12;
             CountSaved();
         }
 
@@ -67,7 +68,7 @@ namespace HamsterEscape.Puzzles
         private void CountSaved()
         {
             DiscoveredCount = 0;
-            for (int i = 1; i <= 10; i++)
+            for (int i = 1; i <= 12; i++)
             {
                 if (PlayerPrefs.GetInt(PrefPrefix + i, 0) == 1) DiscoveredCount++;
             }
@@ -85,6 +86,8 @@ namespace HamsterEscape.Puzzles
             StoryDeathId.StrawberrySmoothie => GameSystems.DeathId.StrawberrySmoothie,
             StoryDeathId.HeartAttack => GameSystems.DeathId.HeartAttack,
             StoryDeathId.Bookmarked => GameSystems.DeathId.Bookmark,
+            StoryDeathId.ToxicSpill => GameSystems.DeathId.ToxicSpill,
+            StoryDeathId.WindBlasted => GameSystems.DeathId.WindBlasted,
             _ => GameSystems.DeathId.PancakeProtocol
         };
     }

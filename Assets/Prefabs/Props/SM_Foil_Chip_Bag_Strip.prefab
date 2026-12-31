@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2550287918656940867}
-  - component: {fileID: 5504104512912766403}
   m_Layer: 0
   m_Name: SM_Foil_Chip_Bag_Strip
   m_TagString: Untagged
@@ -33,27 +32,6 @@ Transform:
   - {fileID: 8222997733103737481}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &5504104512912766403
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2303935623456777096}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 4.9252977, y: 0.22475395, z: 1.9024789}
-  m_Center: {x: -2.0518875, y: 0.00000000372529, z: -4.440892e-16}
 --- !u!1001 &8473326588690234722
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -64,11 +42,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 2ebf1fa60bbb7cb099852b8af58127df, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 2.05
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2ebf1fa60bbb7cb099852b8af58127df, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.03
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2ebf1fa60bbb7cb099852b8af58127df, type: 3}
       propertyPath: m_LocalPosition.z

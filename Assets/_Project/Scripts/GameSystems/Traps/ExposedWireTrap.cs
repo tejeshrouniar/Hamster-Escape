@@ -17,6 +17,7 @@ namespace HamsterEscape.GameSystems
 
         private void Update()
         {
+            if (Time.timeScale <= 0f) return;
             _sparkTimer -= Time.deltaTime;
             if (_sparkTimer <= 0f)
             {
@@ -25,9 +26,13 @@ namespace HamsterEscape.GameSystems
             }
         }
 
-        private void OnTriggerEnter(Collider other)
+        private void OnTriggerEnter(Collider other) => TryZap(other);
+        private void OnTriggerStay(Collider other) => TryZap(other);
+
+        private void TryZap(Collider other)
         {
-            if (other.TryGetComponent(out SqueakPlayer player))
+            if (Time.timeScale <= 0f) return;
+            if (other.TryGetComponent(out SqueakPlayer player) && !player.IsLocked)
             {
                 _vfxPool?.SpawnSparks(player.transform.position + Vector3.up * 0.25f, 16);
                 KillPlayer(player, player.transform.position);

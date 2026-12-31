@@ -27,7 +27,7 @@ namespace HamsterEscape.Editor
 
             var levels = new List<LevelDefinition>
             {
-                GetOrCreateLevel("Level_3D_Horror_Box", "level_3d_horror_box", "Level_3D_Horror_Box", "The Dark Box", "Hide from the giant hand and chew your way out", 3, MusicId.Level01Box, true)
+                GetOrCreateLevel("Level_Main", "level_main", "Level_Main", "Showcase & Mechanics Map", "Test animations, deaths, puzzles, props, and textures", 0, MusicId.Level01Box, true)
             };
 
             gameConfig.SetLevels(levels);

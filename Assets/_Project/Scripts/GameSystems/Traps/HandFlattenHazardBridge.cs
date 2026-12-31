@@ -4,7 +4,7 @@ namespace HamsterEscape.GameSystems
 {
     /// <summary>
     /// Giant stalking human hand (Death #1: Pancake Protocol) built cleanly for SqueakPlayer + SqueakCameraRig.
-    /// Patrols overhead, telegraphs with shadow &amp; shake, slams down, respects reinforced overhead cover!
+    /// Patrols overhead, telegraphs with shadow &amp; shake, slams down, re-checks SafeCoverZone at impact!
     /// </summary>
     public sealed class HandFlattenHazardBridge : HazardBase
     {
@@ -35,6 +35,11 @@ namespace HamsterEscape.GameSystems
             _warningShadow = warningShadow;
             _deathSfx = slamClip;
             _detectRadius = detectRadius;
+            if (_warningShadow != null)
+            {
+                _shadowScale = _warningShadow.localScale;
+                _warningShadow.localScale = Vector3.zero;
+            }
         }
 
         protected override void Awake()
@@ -56,7 +61,7 @@ namespace HamsterEscape.GameSystems
         {
             if (_player == null || Time.timeScale <= 0f) return;
 
-            // Keep retracting cleanly even while player is locked (dead) so the Hand never blocks the Death Camera!
+            // Keep retracting cleanly even while player is locked (dead) so the Hand never blocks the Death Camera.
             if (_player.IsLocked && _state != State.Retract)
             {
                 if (_warningShadow != null) _warningShadow.localScale = Vector3.zero;
@@ -74,12 +79,16 @@ namespace HamsterEscape.GameSystems
             switch (_state)
             {
                 case State.Patrol:
-                    float px = _center.x + Mathf.Sin(Time.time * 0.6f) * 3.0f;
-                    float pz = _center.z + Mathf.Cos(Time.time * 0.4f) * 2.5f;
-                    transform.position = Vector3.Lerp(transform.position, new Vector3(px, _hoverHeight, pz), Time.deltaTime * 1.4f);
+                    bool inZone = Vector2.Distance(
+                        new Vector2(_player.transform.position.x, _player.transform.position.z),
+                        new Vector2(_center.x, _center.z)) <= _detectRadius;
+                    bool sheltered = Puzzles.SafeCoverZone.IsPlayerSheltered(_player) || IsPlayerUnderCover(_player.transform);
+                    Vector3 patrolTarget = inZone && !sheltered
+                        ? new Vector3(_player.transform.position.x, _hoverHeight, _player.transform.position.z)
+                        : new Vector3(_center.x + Mathf.Sin(Time.time * 0.6f) * 3.0f, _hoverHeight, _center.z + Mathf.Cos(Time.time * 0.4f) * 2.5f);
+                    transform.position = Vector3.Lerp(transform.position, patrolTarget, Time.deltaTime * (inZone ? 2.6f : 1.4f));
                     if (_warningShadow != null) _warningShadow.localScale = Vector3.zero;
-                    if (!IsPlayerUnderCover(_player.transform) &&
-                        Vector2.Distance(new Vector2(_player.transform.position.x, _player.transform.position.z), new Vector2(_center.x, _center.z)) <= _detectRadius)
+                    if (!sheltered && inZone)
                     {
                         _state = State.Telegraph;
                         _timer = 0f;
@@ -90,12 +99,15 @@ namespace HamsterEscape.GameSystems
                 case State.Telegraph:
                     _timer += Time.deltaTime;
                     float t = Mathf.Clamp01(_timer / _telegraphSeconds);
-                    if (t < 0.65f && !IsPlayerUnderCover(_player.transform))
+                    if (t < 0.65f && !Puzzles.SafeCoverZone.IsPlayerSheltered(_player) && !IsPlayerUnderCover(_player.transform))
                     {
                         _targetXZ = Vector3.Lerp(_targetXZ, new Vector3(_player.transform.position.x, 0f, _player.transform.position.z), Time.deltaTime * 2.8f);
                     }
 
-                    transform.position = Vector3.Lerp(transform.position, new Vector3(_targetXZ.x + Mathf.Sin(Time.time * 40f) * 0.08f * t, _hoverHeight + 0.4f * t, _targetXZ.z), Time.deltaTime * 6f);
+                    transform.position = Vector3.Lerp(
+                        transform.position,
+                        new Vector3(_targetXZ.x + Mathf.Sin(Time.time * 40f) * 0.08f * t, _hoverHeight + 0.4f * t, _targetXZ.z),
+                        Time.deltaTime * 6f);
                     if (_warningShadow != null)
                     {
                         _warningShadow.position = new Vector3(_targetXZ.x, 0.03f, _targetXZ.z);
@@ -117,8 +129,15 @@ namespace HamsterEscape.GameSystems
                     if (_timer >= _slamSeconds)
                     {
                         _camera?.AddShake(0.3f, 0.35f);
-                        float d = Vector2.Distance(new Vector2(_player.transform.position.x, _player.transform.position.z), new Vector2(_targetXZ.x, _targetXZ.z));
-                        if (d <= _grabRadius) KillPlayer(_player, _targetXZ);
+                        float d = Vector2.Distance(
+                            new Vector2(_player.transform.position.x, _player.transform.position.z),
+                            new Vector2(_targetXZ.x, _targetXZ.z));
+                        // Re-check shelter right at impact so ducking under cover late saves Kittu!
+                        if (d <= _grabRadius && !Puzzles.SafeCoverZone.IsPlayerSheltered(_player) && !IsPlayerUnderCover(_player.transform))
+                        {
+                            KillPlayer(_player, _targetXZ);
+                        }
+
                         _state = State.Hold;
                         _timer = 0f;
                     }
@@ -126,7 +145,11 @@ namespace HamsterEscape.GameSystems
 
                 case State.Hold:
                     _timer += Time.deltaTime;
-                    if (_timer >= _holdSeconds) { _state = State.Retract; _timer = 0f; }
+                    if (_timer >= _holdSeconds)
+                    {
+                        _state = State.Retract;
+                        _timer = 0f;
+                    }
                     break;
 
                 case State.Retract:
@@ -134,7 +157,11 @@ namespace HamsterEscape.GameSystems
                     float r = Mathf.Clamp01(_timer / _retractSeconds);
                     transform.position = Vector3.Lerp(new Vector3(_targetXZ.x, 0.15f, _targetXZ.z), new Vector3(_targetXZ.x, _hoverHeight, _targetXZ.z), r);
                     if (_warningShadow != null) _warningShadow.localScale = _shadowScale * (1f - r);
-                    if (_timer >= _retractSeconds) { _state = State.Patrol; _timer = 0f; }
+                    if (_timer >= _retractSeconds)
+                    {
+                        _state = State.Patrol;
+                        _timer = 0f;
+                    }
                     break;
             }
         }

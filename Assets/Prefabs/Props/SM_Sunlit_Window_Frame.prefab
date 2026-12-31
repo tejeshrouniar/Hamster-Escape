@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2263705764482348536}
-  - component: {fileID: 4976994363905441873}
   m_Layer: 0
   m_Name: SM_Sunlit_Window_Frame
   m_TagString: Untagged
@@ -33,27 +32,6 @@ Transform:
   - {fileID: 6487696848027978786}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &4976994363905441873
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6316215613019280361}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 4.8, y: 4.5199995, z: 0.8500005}
-  m_Center: {x: 0, y: 2.1399999, z: -0.0000002551079}
 --- !u!1001 &6738040993768827849
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -64,11 +42,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: ae5e4a23daca9d6c0a7705768e397909, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ae5e4a23daca9d6c0a7705768e397909, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.12
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ae5e4a23daca9d6c0a7705768e397909, type: 3}
       propertyPath: m_LocalPosition.z

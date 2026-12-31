@@ -4,22 +4,29 @@ using UnityEngine;
 
 namespace HamsterEscape.GameSystems
 {
+    /// <summary>
+    /// Plays the exact matching PF_Death_XX prefab (URP DeathFX shader + 4-phase animation),
+    /// selective VFX burst (bones+skull on #3/#8/#9/#10, non-blood puffs/sparks on #2/#4/#5/#6/#7/#11/#12),
+    /// comedic occlusion-safe death camera framing, and zero-reload checkpoint respawn.
+    /// </summary>
     public sealed class DeathManager : MonoBehaviour
     {
-        private const string PrefPrefix = "SqueakOut_Death_";
+        private const string PrefPrefix = "Kittu_Death_";
 
         [SerializeField] private SqueakPlayer _player;
         [SerializeField] private SqueakCameraRig _camera;
-        [SerializeField] private GameObject _pancakeVisualPrefab;
+        [SerializeField] private GameObject[] _deathPrefabs = new GameObject[DeathCatalog.TotalDeaths];
+        [SerializeField] private GameObject _fallbackSplashedPrefab;
         [SerializeField] private GoreVfxPool _vfxPool;
         [SerializeField] private AudioSource _sfxSource;
         [SerializeField] private AudioClip _deathSplatClip;
         [SerializeField] private AudioClip _scaredSqueakClip;
-        [SerializeField] private float _deathCameraSeconds = 1.65f;
+        [SerializeField] private AudioClip[] _perDeathSfx = new AudioClip[DeathCatalog.TotalDeaths];
 
         private readonly bool[] _discovered = new bool[DeathCatalog.TotalDeaths];
-        private GameObject _activePancake;
+        private GameObject _activeDeathInstance;
         private bool _isDead;
+        private int _deathToken;
         private DeathInfo _lastDeath;
 
         public bool IsDead => _isDead;
@@ -32,16 +39,23 @@ namespace HamsterEscape.GameSystems
 
         public void Configure(
             SqueakPlayer player, SqueakCameraRig cam, GoreVfxPool vfxPool,
-            GameObject pancakeVisualPrefab = null, AudioSource sfxSource = null,
-            AudioClip deathSplatClip = null, AudioClip scaredSqueakClip = null)
+            GameObject[] deathPrefabs, GameObject fallbackSplashedPrefab = null,
+            AudioSource sfxSource = null, AudioClip deathSplatClip = null,
+            AudioClip scaredSqueakClip = null, AudioClip[] perDeathSfx = null)
         {
             _player = player;
             _camera = cam;
             _vfxPool = vfxPool;
-            _pancakeVisualPrefab = pancakeVisualPrefab;
+            _deathPrefabs = deathPrefabs ?? new GameObject[DeathCatalog.TotalDeaths];
+            _fallbackSplashedPrefab = fallbackSplashedPrefab;
             _sfxSource = sfxSource;
             _deathSplatClip = deathSplatClip;
             _scaredSqueakClip = scaredSqueakClip;
+            if (perDeathSfx != null && perDeathSfx.Length == DeathCatalog.TotalDeaths)
+            {
+                _perDeathSfx = perDeathSfx;
+            }
+
             LoadDiscovered();
         }
 
@@ -63,6 +77,8 @@ namespace HamsterEscape.GameSystems
         {
             if (_isDead) return;
             _isDead = true;
+            _deathToken++;
+            int myToken = _deathToken;
             _lastDeath = DeathCatalog.Get(id);
 
             int idx = (int)id;
@@ -76,124 +92,180 @@ namespace HamsterEscape.GameSystems
 
             if (_player != null) _player.SetLocked(true);
 
-            if (_deathIdIsDrown(id))
+            float groundY = ResolveSurfaceY(_player != null ? _player.transform.position : impactPoint);
+            EmitVfx(_lastDeath.Id, impactPoint, groundY, myToken);
+
+            GameObject prefabToSpawn = (idx >= 0 && _deathPrefabs != null && idx < _deathPrefabs.Length && _deathPrefabs[idx] != null)
+                ? _deathPrefabs[idx]
+                : _fallbackSplashedPrefab;
+
+            float waitSeconds = _lastDeath.TotalSeconds;
+            if (_player != null && _player.VisualRoot != null) _player.VisualRoot.gameObject.SetActive(false);
+
+            if (_activeDeathInstance != null)
             {
-                // REAL DROWNING SEQUENCE: big water splash + rising bubbles + Kittu sinks & disappears under the water!
-                _vfxPool?.SpawnWaterSplash(impactPoint + Vector3.up * 0.15f, 26);
-                if (_sfxSource != null && customSfx != null) _sfxSource.PlayOneShot(customSfx);
-                if (_sfxSource != null && _scaredSqueakClip != null) _sfxSource.PlayOneShot(_scaredSqueakClip, 0.75f);
-                if (_camera != null && _player != null)
+                Destroy(_activeDeathInstance);
+                _activeDeathInstance = null;
+            }
+
+            if (_player != null && prefabToSpawn != null)
+            {
+                Vector3 spawnPos = new Vector3(_player.transform.position.x, groundY + 0.005f, _player.transform.position.z);
+                _activeDeathInstance = Instantiate(prefabToSpawn, spawnPos, Quaternion.Euler(0f, _player.transform.eulerAngles.y, 0f));
+                _activeDeathInstance.SetActive(true);
+                if (_activeDeathInstance.TryGetComponent(out DeathAnimationPlayer animPlayer))
                 {
-                    _camera.AddShake(0.18f, 0.35f);
-                    Vector3 zoomFrom = _player.transform.position + new Vector3(1.4f, 1.55f, -2.0f);
-                    _camera.SetCutsceneShot(zoomFrom, _player.transform.position + Vector3.up * 0.15f, 0.30f, true);
+                    waitSeconds = animPlayer.TotalDuration;
+                    animPlayer.PlayOnce();
                 }
-
-                DeathTriggered?.Invoke(_lastDeath, DiscoveredCount, DeathCatalog.TotalDeaths);
-                StartCoroutine(DrownRoutine());
-                return;
-            }
-
-            if (_vfxPool != null && _lastDeath.UseBloodBurst)
-            {
-                _vfxPool.SpawnBloodDeathBurst(impactPoint, _lastDeath.UseSootBurst);
-            }
-
-            // Hide normal Kittu & swap to the splashed hamster model in a crimson blood pool!
-            if (_player != null && _pancakeVisualPrefab != null)
-            {
-                if (_player.VisualRoot != null) _player.VisualRoot.gameObject.SetActive(false);
-                if (_activePancake != null) Destroy(_activePancake);
-                _activePancake = Instantiate(
-                    _pancakeVisualPrefab,
-                    new Vector3(_player.transform.position.x, 0.065f, _player.transform.position.z),
-                    Quaternion.Euler(0f, _player.transform.eulerAngles.y, 0f));
-                _activePancake.SetActive(true);
-            }
-            else if (_player != null && _player.VisualRoot != null)
-            {
-                _player.VisualRoot.gameObject.SetActive(false);
             }
 
             if (_sfxSource != null)
             {
-                AudioClip main = customSfx != null ? customSfx : _deathSplatClip;
+                AudioClip slotClip = (idx >= 0 && _perDeathSfx != null && idx < _perDeathSfx.Length) ? _perDeathSfx[idx] : null;
+                AudioClip main = customSfx != null ? customSfx : (slotClip != null ? slotClip : _deathSplatClip);
                 if (main != null) _sfxSource.PlayOneShot(main);
                 if (_scaredSqueakClip != null) _sfxSource.PlayOneShot(_scaredSqueakClip, 0.7f);
             }
 
             if (_camera != null && _player != null)
             {
-                _camera.AddShake(0.42f, 0.5f);
-                Vector3 zoomFrom = _player.transform.position + new Vector3(1.1f, 1.35f, -1.65f);
-                _camera.SetCutsceneShot(zoomFrom, _player.transform.position + Vector3.up * 0.25f, 0.35f, true);
+                float shake = (_lastDeath.VfxKind == DeathVfxKind.WaterSplash || _lastDeath.VfxKind == DeathVfxKind.VoidFade) ? 0.18f : 0.36f;
+                _camera.AddShake(shake, 0.4f);
+
+                Vector3 focus = new Vector3(_player.transform.position.x, groundY + 0.28f, _player.transform.position.z);
+                Vector3 desiredCam = focus + GetDeathCamOffset(_lastDeath.Id);
+                if (Physics.Linecast(focus, desiredCam, out RaycastHit hit, ~0, QueryTriggerInteraction.Ignore))
+                {
+                    Transform ht = hit.transform;
+                    bool ignore = (_player != null && (ht == _player.transform || ht.IsChildOf(_player.transform)))
+                        || (_activeDeathInstance != null && (ht == _activeDeathInstance.transform || ht.IsChildOf(_activeDeathInstance.transform)));
+                    if (!ignore)
+                    {
+                        float safeDist = Mathf.Max(0.75f, hit.distance - 0.22f);
+                        desiredCam = focus + (desiredCam - focus).normalized * safeDist;
+                    }
+                }
+
+                _camera.SetCutsceneShot(desiredCam, focus, 0.32f, true);
             }
 
             DeathTriggered?.Invoke(_lastDeath, DiscoveredCount, DeathCatalog.TotalDeaths);
-            StartCoroutine(DeathVignetteRoutine());
+            StartCoroutine(ShowOverlayAfter(waitSeconds, myToken));
         }
 
-        private static bool _deathIdIsDrown(DeathId id) => id == DeathId.SoggyCollapse;
-
-        private IEnumerator DrownRoutine()
+        private float ResolveSurfaceY(Vector3 pos)
         {
-            Transform vis = _player != null ? _player.VisualRoot : null;
-            Vector3 startLocalPos = vis != null ? vis.localPosition : Vector3.zero;
-            Quaternion startLocalRot = vis != null ? vis.localRotation : Quaternion.identity;
-            Vector3 startScale = vis != null ? vis.localScale : Vector3.one;
-
-            float t = 0f;
-            float nextBubble = 0.08f;
-            const float dur = 1.45f;
-            while (t < dur)
+            Vector3 origin = pos + Vector3.up * 0.55f;
+            if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, 3.0f, ~0, QueryTriggerInteraction.Ignore))
             {
-                t += Time.unscaledDeltaTime;
-                float u = Mathf.Clamp01(t / dur);
-                if (vis != null)
+                Transform ht = hit.transform;
+                if (ht != null && ht.GetComponentInParent<SqueakPlayer>() == null && ht.GetComponentInParent<DeathAnimationPlayer>() == null)
                 {
-                    // Panicked wiggle/flail while sinking straight under the water surface and shrinking out of sight!
-                    float wobble = Mathf.Sin(t * 24f) * 20f * (1f - u * 0.5f);
-                    vis.localPosition = startLocalPos + new Vector3(0f, -0.62f * (u * u), 0f);
-                    vis.localRotation = startLocalRot * Quaternion.Euler(u * 28f, t * 210f, wobble);
-                    vis.localScale = startScale * Mathf.Lerp(1f, 0.05f, u * u);
+                    return hit.point.y;
                 }
-
-                if (_player != null && t >= nextBubble)
-                {
-                    nextBubble = t + 0.16f;
-                    _vfxPool?.SpawnWaterSplash(_player.transform.position + Vector3.up * 0.08f, 6);
-                }
-
-                yield return null;
             }
 
-            if (vis != null)
-            {
-                vis.gameObject.SetActive(false);
-                vis.localPosition = startLocalPos;
-                vis.localRotation = startLocalRot;
-                vis.localScale = startScale;
-            }
-
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-            DeathOverlayReady?.Invoke(_lastDeath);
+            return pos.y;
         }
 
-        private IEnumerator DeathVignetteRoutine()
+        private static Vector3 GetDeathCamOffset(DeathId id)
         {
-            yield return new WaitForSecondsRealtime(_deathCameraSeconds);
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+            switch (id)
+            {
+                case DeathId.IntoTheVoid:
+                    return new Vector3(1.1f, 1.55f, -1.85f);
+                case DeathId.CrispyNugget:
+                    return new Vector3(0.95f, 0.88f, -1.55f);
+                case DeathId.ForbiddenSnack:
+                    return new Vector3(0.72f, 0.72f, -1.35f);
+                case DeathId.StrawberrySmoothie:
+                    return new Vector3(1.25f, 1.15f, -1.75f);
+                case DeathId.HeartAttack:
+                    return new Vector3(0.92f, 0.84f, -1.62f);
+                case DeathId.Bookmark:
+                    return new Vector3(1.05f, 1.48f, -1.52f);
+                default:
+                    return new Vector3(1.15f, 1.25f, -1.65f);
+            }
+        }
+
+        private void EmitVfx(DeathId id, Vector3 pos, float groundY, int token)
+        {
+            if (_vfxPool == null) return;
+            switch (id)
+            {
+                case DeathId.PancakeProtocol:
+                    _vfxPool.SpawnBloodDeathBurst(pos, false, groundY);
+                    break;
+                case DeathId.SoggyCollapse:
+                    _vfxPool.SpawnWaterSplash(pos + Vector3.up * 0.14f, 22, groundY);
+                    break;
+                case DeathId.OrbitalSplat:
+                    _vfxPool.SpawnSkullAndBonesBurst(pos, groundY, 6, true, true);
+                    break;
+                case DeathId.IntoTheVoid:
+                    _vfxPool.SpawnDustPuffBurst(pos, 16, groundY);
+                    break;
+                case DeathId.CrispyNugget:
+                    _vfxPool.SpawnCrispySparksAndSoot(pos, groundY);
+                    break;
+                case DeathId.ForbiddenSnack:
+                    _vfxPool.SpawnDustPuffBurst(pos, 12, groundY);
+                    _vfxPool.SpawnCardboardCrumbs(pos + Vector3.up * 0.14f, 10, groundY);
+                    break;
+                case DeathId.PopcornMode:
+                    _vfxPool.SpawnPopcornSmokeBurst(pos, groundY);
+                    break;
+                case DeathId.StrawberrySmoothie:
+                    _vfxPool.SpawnRedSmoothieBurst(pos, groundY);
+                    _vfxPool.SpawnSkullAndBonesBurst(pos, groundY, 8, true, false);
+                    break;
+                case DeathId.HeartAttack:
+                    // #9 Heart Attack: shock freeze + red pulse -> BOOM blood, bones & skull!
+                    StartCoroutine(DelayedBoneBoom(pos, groundY, 0.96f, token));
+                    break;
+                case DeathId.Bookmark:
+                    _vfxPool.SpawnSkullAndBonesBurst(pos, groundY, 6, true, true);
+                    break;
+                case DeathId.ToxicSpill:
+                    _vfxPool.SpawnToxicPuffBurst(pos, groundY);
+                    break;
+                case DeathId.WindBlasted:
+                    _vfxPool.SpawnDustPuffBurst(pos, 18, groundY);
+                    break;
+            }
+        }
+
+        private IEnumerator DelayedBoneBoom(Vector3 pos, float groundY, float delay, int token)
+        {
+            yield return new WaitForSecondsRealtime(delay);
+            if (!_isDead || _deathToken != token) yield break;
+            _camera?.AddShake(0.55f, 0.45f);
+            _vfxPool?.SpawnSkullAndBonesBurst(pos, groundY, 12, true, true);
+            if (_sfxSource != null && _deathSplatClip != null) _sfxSource.PlayOneShot(_deathSplatClip, 1.0f);
+        }
+
+        private IEnumerator ShowOverlayAfter(float seconds, int token)
+        {
+            yield return new WaitForSecondsRealtime(Mathf.Clamp(seconds, 1.0f, 3.2f));
+            if (!_isDead || _deathToken != token) yield break;
+            if (!Application.isMobilePlatform)
+            {
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+            }
+
             DeathOverlayReady?.Invoke(_lastDeath);
         }
 
         public void RetryCheckpoint()
         {
-            if (_activePancake != null)
+            _deathToken++;
+            if (_activeDeathInstance != null)
             {
-                Destroy(_activePancake);
-                _activePancake = null;
+                Destroy(_activeDeathInstance);
+                _activeDeathInstance = null;
             }
 
             if (_player != null)

@@ -4,7 +4,7 @@ namespace HamsterEscape.GameSystems
 {
     /// <summary>
     /// 3-stage destructible cardboard door (100% -> 50% -> passable hole) with accessible
-    /// pulsing amber HIGHLIGHT outline when targeted by Kittu's chew ray!
+    /// transparent mesh-shaped highlight (MeshHighlightFX) when targeted by Kittu's chew ray.
     /// </summary>
     public sealed class CardboardChewSystem : MonoBehaviour
     {
@@ -23,6 +23,7 @@ namespace HamsterEscape.GameSystems
         [SerializeField] private GameObject _stageHole;
         [SerializeField] private Collider _blockingCollider;
         [SerializeField] private GameObject _highlightFrame;
+        [SerializeField] private MeshHighlightFX _highlightFx;
         [SerializeField] private GoreVfxPool _vfxPool;
         [SerializeField] private AudioSource _audioSource;
         [SerializeField] private AudioClip _chewClip;
@@ -43,7 +44,8 @@ namespace HamsterEscape.GameSystems
             WallKind kind, GameObject stageFull, GameObject stageHalf, GameObject stageHole,
             Collider blockingCollider, GameObject highlightFrame = null,
             AudioSource audioSource = null, AudioClip chewClip = null,
-            AudioClip breakClip = null, AudioClip blockedClip = null)
+            AudioClip breakClip = null, AudioClip blockedClip = null,
+            MeshHighlightFX highlightFx = null)
         {
             _wallKind = kind;
             _stageFull = stageFull;
@@ -51,18 +53,54 @@ namespace HamsterEscape.GameSystems
             _stageHole = stageHole;
             _blockingCollider = blockingCollider;
             _highlightFrame = highlightFrame;
+            _highlightFx = highlightFx;
+            if (_highlightFx == null && _highlightFrame != null)
+            {
+                _highlightFrame.TryGetComponent(out _highlightFx);
+            }
+
+            if (_highlightFx == null)
+            {
+                TryGetComponent(out _highlightFx);
+            }
+
             _audioSource = audioSource;
             _chewClip = chewClip;
             _breakClip = breakClip;
             _blockedClip = blockedClip;
+            _progress = 0f;
+            _stage = 0;
             ApplyStageVisual(0);
+            SetTargeted(false);
+        }
+
+        public void SetHighlightFX(MeshHighlightFX fx)
+        {
+            _highlightFx = fx;
+            if (_highlightFx != null)
+            {
+                _highlightFx.SetHighlighted(_isTargeted);
+            }
+        }
+
+        public void ResetWall()
+        {
+            _progress = 0f;
+            _stage = 0;
+            _crumbTimer = 0f;
+            ApplyStageVisual(0);
+            if (_blockingCollider != null) _blockingCollider.enabled = true;
             SetTargeted(false);
         }
 
         public void SetTargeted(bool targeted)
         {
             _isTargeted = targeted && !IsChewedOpen && IsChewable;
-            if (_highlightFrame != null && _highlightFrame.activeSelf != _isTargeted)
+            if (_highlightFx != null)
+            {
+                _highlightFx.SetHighlighted(_isTargeted);
+            }
+            else if (_highlightFrame != null && _highlightFrame.activeSelf != _isTargeted)
             {
                 _highlightFrame.SetActive(_isTargeted);
             }
@@ -72,22 +110,23 @@ namespace HamsterEscape.GameSystems
         {
             if (_vfxPool == null) _vfxPool = FindAnyObjectByType<GoreVfxPool>();
             if (_blockingCollider == null) TryGetComponent(out _blockingCollider);
+            if (_highlightFx == null && _highlightFrame != null)
+            {
+                _highlightFrame.TryGetComponent(out _highlightFx);
+            }
+
+            if (_highlightFx == null)
+            {
+                TryGetComponent(out _highlightFx);
+            }
+
             ApplyStageVisual(0);
             SetTargeted(false);
         }
 
-        private void Update()
-        {
-            if (_isTargeted && _highlightFrame != null)
-            {
-                float s = 1f + Mathf.Sin(Time.time * 9f) * 0.03f;
-                _highlightFrame.transform.localScale = new Vector3(s, s, 1f);
-            }
-        }
-
         public bool ApplyChew(float deltaTime, Vector3 bitePoint)
         {
-            if (IsChewedOpen) return false;
+            if (IsChewedOpen || deltaTime <= 0f) return false;
 
             if (_wallKind == WallKind.ReinforcedCover)
             {
@@ -131,9 +170,26 @@ namespace HamsterEscape.GameSystems
 
         private void ApplyStageVisual(int stage)
         {
-            if (_stageFull != null) _stageFull.SetActive(stage == 0);
-            if (_stageHalf != null) _stageHalf.SetActive(stage == 1);
-            if (_stageHole != null) _stageHole.SetActive(stage == 2);
+            GameObject activeGo = stage == 0 ? _stageFull : (stage == 1 ? _stageHalf : _stageHole);
+            if (_stageHalf != null && _stageHalf != _stageFull && _stageHalf != activeGo)
+            {
+                _stageHalf.SetActive(false);
+            }
+
+            if (_stageHole != null && _stageHole != _stageFull && _stageHole != _stageHalf && _stageHole != activeGo)
+            {
+                _stageHole.SetActive(false);
+            }
+
+            if (_stageFull != null && _stageFull != activeGo)
+            {
+                _stageFull.SetActive(false);
+            }
+
+            if (activeGo != null && !activeGo.activeSelf)
+            {
+                activeGo.SetActive(true);
+            }
         }
     }
 }

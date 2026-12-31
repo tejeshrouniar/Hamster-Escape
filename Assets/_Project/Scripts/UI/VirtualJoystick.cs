@@ -23,6 +23,7 @@ namespace HamsterEscape.UI
         private InputReader _input;
 
         public Vector2 Value { get; private set; }
+        public bool IsActive => _hasPointer;
 
         public void Configure(RectTransform handle, float maxRadius = 86f, float deadzone = 0.12f)
         {
@@ -39,6 +40,14 @@ namespace HamsterEscape.UI
         private void OnDisable()
         {
             ResetStick();
+        }
+
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus)
+            {
+                ResetStick();
+            }
         }
 
         public void OnPointerDown(PointerEventData eventData)
@@ -97,7 +106,7 @@ namespace HamsterEscape.UI
 
         private void UpdateStick(PointerEventData eventData)
         {
-            if (_baseRect == null)
+            if (_baseRect == null && !TryGetComponent(out _baseRect))
             {
                 return;
             }

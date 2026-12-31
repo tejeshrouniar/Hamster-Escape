@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9113267950318036092}
-  - component: {fileID: 3740930926008205345}
   m_Layer: 0
   m_Name: SM_MouseTrap_Snap
   m_TagString: Untagged
@@ -33,27 +32,6 @@ Transform:
   - {fileID: 8920013654945610210}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &3740930926008205345
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4176074421984718991}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.75, y: 1.1200511, z: 2.4999998}
-  m_Center: {x: 0, y: -0.16002542, z: 0}
 --- !u!1001 &8953429106659679753
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -76,11 +54,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0559601eb9b8692999527dcf0f05c715, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071067
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0559601eb9b8692999527dcf0f05c715, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.7071068
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0559601eb9b8692999527dcf0f05c715, type: 3}
       propertyPath: m_LocalRotation.y
@@ -88,7 +66,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0559601eb9b8692999527dcf0f05c715, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0559601eb9b8692999527dcf0f05c715, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8969531792627139028}
-  - component: {fileID: 1302160091141547454}
   m_Layer: 0
   m_Name: SM_Marker_Pen_Ramp
   m_TagString: Untagged
@@ -33,27 +32,6 @@ Transform:
   - {fileID: 8759630357988747503}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1302160091141547454
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5047184367577287643}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.72, y: 0.18000028, z: 2.425}
-  m_Center: {x: 0, y: 0.089999855, z: -1.2125}
 --- !u!1001 &9086799614863527684
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -64,7 +42,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 142fc7faa01bb6e238b8372ffd490a9a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 142fc7faa01bb6e238b8372ffd490a9a, type: 3}
       propertyPath: m_LocalPosition.y

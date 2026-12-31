@@ -1,128 +1,121 @@
-# Hamster Escape — Design System
+# Kittu the Hamster — Design System
 
 | Field | Value |
 | --- | --- |
-| Status | Baseline v2.0 — Cozy-Creepy 3D Third-Person Horror |
-| Last updated | 2026-12-28 |
-| Scope | Visual identity, atmosphere, lighting/fog, UI tokens, 3D art pipeline, animation and audio direction |
-| Related docs | [prd.md](prd.md) · [Architecture.md](Architecture.md) · [agent.md](agent.md) · [tasks.md](tasks.md) |
+| Status | Active v3.1 — Prefab-First Showcase + Android 60 FPS Visual & Feel System |
+| Last updated | 2026-12-31 |
+| Engine / Pipeline | Unity 6000.7.1f1, URP 3D (`Assets/Settings/SqueakOut_Renderer3D.asset` + `Assets/Settings/Android_URP.asset`) |
+| Related docs | [agent.md](agent.md) · [prd.md](prd.md) · [LEVEL_DESIGN.md](LEVEL_DESIGN.md) · [Architecture.md](Architecture.md) |
 
-> This file is the single source of truth for how **Hamster Escape** looks, sounds, and feels. When a visual or UX decision changes, update this file in the same change set.
-
----
-
-## 1. Design Principles
-
-1. **Cozy-creepy cardboard diorama.** Warm kraft cardboard and golden hamster tones contrasted against deep plum-charcoal fog, rusted cage bars, and looming shadows.
-2. **Scale creates dread.** Kittu is tiny (`~0.5 m`), the cardboard corridors tower overhead, and the human hand is monstrously large (`2.8×` scale).
-3. **Readable in the dark.** Chewable cardboard (`#C28C4C`), sealed grey walls (`#858C94`), wet soaked walls (`#476B7A`), golden seeds (`#F6C445`), and warm checkpoints (`#FFD766`) stand out unmistakably against dark structural walls (`#3D2B1F`).
-4. **Quiet, diegetic UI.** Minimal HUD during play — seeds, energy bar, contextual chew/wheel bars, and crisp bracketed captions.
-5. **Accessible horror.** Never rely on color alone: shape, motion, floor shadows, camera shake, and captions telegraph every threat and interaction.
+> **No story/cutscene UI yet.** In the current prefab-first phase, visuals prioritize **readability, silhouette, animation clarity, and tactile material feedback** inside `Level_Main.unity`. Moodier horror lighting passes can be layered on once all prefabs feel great and the new story is ready.
 
 ---
 
-## 2. Color System
+## 1. Visual Language & Lighting
 
-### 2.1 Atmosphere & World Palette (3D Horror)
+### 1.1 Showcase Lighting (Current Active Map)
+- **Sun:** Soft directional light (`#FFF7EB`, intensity `1.25`, `Soft` shadows `0.60`).
+- **Ambient:** Flat neutral daylight (`#8C8A85`) so dark sides of models, textures, and normal maps remain clearly inspectable.
+- **Fog:** Subtle exponential-squared distance fog (`#C2BFBA`, density `0.0045`) for clean depth separation without obscuring distant showcase wings.
+- **Post-FX:** `Assets/_Project/Settings/Kittu/PostFX_LevelMain.asset` — ACES tonemapping, subtle Bloom (`threshold 1.1, intensity 0.16`), light Vignette (`0.14`), gentle ColorAdjustments (`postExposure 0.05, contrast 8`).
 
-| Role | Color / Hex | Notes |
+### 1.2 Wing Color Coding (`Assets/_Project/Art/Materials/Showcase/`)
+| Wing / Role | Material | Hex-ish Intent |
 | --- | --- | --- |
-| Fog / Sky / Backdrop | `#0F0D12` (`0.06, 0.05, 0.07`) | Exponential-squared fog, density `0.055`. No pure black (`#000000`). |
-| Solid Cardboard Walls | `#3D2B1F` (`0.24, 0.17, 0.12`) | Enclosing walls and dark tunnel interiors. |
-| Floor | `#523D2E` (`0.32, 0.24, 0.18`) | Slightly lighter than walls for silhouette contrast. |
-| Tunnel Roof | `#4D3829` (`0.30, 0.22, 0.16`) | Distinct overhead cover plane. |
-| Chewable Cardboard | `#C28C4C` (`0.76, 0.55, 0.30`) | Bright warm kraft so chew targets read immediately in fog. |
-| Sealed / Unchewable Wall | `#858C94` (`0.52, 0.55, 0.58`) | Cool metallic-grey barrier indicating "can't chew yet". |
-| Wet Soaked Wall | `#476B7A` (`0.28, 0.42, 0.48`) | Damp teal-blue after water bottle tips; fast to chew. |
-| Power Gate | `#616B75` (`0.38, 0.42, 0.46`) | Heavy metal-grey roll-up gate. |
-| Cage Bars | `#473833` (`0.28, 0.22, 0.20`) | Dark rusted perimeter framing. |
-| Kittu (Hero) | `#E8893A` (`0.91, 0.54, 0.23`) | Warm carrot-orange fur + cream belly (`TEX_Hamster_Pip.png`). |
-| Giant Human Hand | `#E8B892` | Warm skin tone contrasting sharply against dark fog. |
-| Hand Warning Shadow | `#0D0A0D` (`0.05, 0.04, 0.05`) | Expanding circle on floor telegraphing the slam zone. |
-| Sunflower Seed | `#F6C445` | Primary reward accent. |
-| Checkpoint Lantern | `#FFD766` | Warm safety beacon inside cover. |
-| Snacks (Carrot / Cucumber / Grapes) | `#E8893A` / `#7DB25E` / `#9A4EB2` | Distinct food silhouettes, rotating gently. |
-| Exit Doorway | `#73E680` (`0.45, 0.92, 0.50`) | Bright escape glow. |
+| Main floor | `MAT_Floor_Main` | Neutral slate-charcoal |
+| Hub / Bay inset | `MAT_Floor_Alt` | Darker matte slate |
+| Wing 2 (Puzzles) | `MAT_Floor_Puzzle` | Cool muted teal |
+| Wing 3 (Deaths) | `MAT_Floor_Death` | Deep muted crimson |
+| Wing 3 (Hazards) | `MAT_Floor_Hazard` | Warm muted amber |
+| Wing 4 (Props & Textures) | `MAT_Floor_Props` | Warm taupe-brown |
+| Plinths | `MAT_Plinth` | Crisp light stone |
+| Interactable highlight | `Kittu_MeshHighlightURP` (`MeshHighlightFX`) | Transparent single-pass Fresnel pulse (amber/cyan/red by target state — replaces opaque cubes) |
+| Socket idle / solved | `MAT_Socket_Idle` / `MAT_Socket_Solved` | Glowing orange → bright green |
+| Heat danger / safe | `MAT_Heat_Red` / `MAT_Heat_Amber` | Hot emissive red → warm amber (`AirVentStreamURP` louver airflow) |
+| Glue sticky / bridged | `TEX_Glue_Amber` + `MAT_Glue_Bridged` | High-smoothness glossy amber glue board → matte sage foam bridge |
+| Vacuum vortex / water ripples | `Kittu_VacuumVortexURP` / `Kittu_WaterRippleURP` | Single-pass transparent cone + dust ribbons / animated concentric pool rings |
 
-### 2.2 UI Semantic Palette
+---
 
-| Token | Hex | Usage |
+### 1.3 Single-Pass Transparent Mobile VFX & Highlight Shaders (`Assets/Shaders/Effects/`)
+Designed for zero overdraw blowup on Android GPUs (single transparent pass, `ZWrite Off`, `MaterialPropertyBlock`-friendly):
+
+| Shader File | Purpose | Palette / Visual Cue |
 | --- | --- | --- |
-| `ui.ink` | `#2E2118` | Text outlines, shadows, borders. |
-| `ui.cream` | `#FFF6E5` | Captions, labels, primary light text on dark. |
-| `ui.sunflower` | `#F6C445` | Seed counter, chew bar fill, escape headline. |
-| `ui.boost` | `#FFD766` | Energy bar fill during fast-chew boost. |
-| `ui.energy` | `#7DB25E` | Normal energy bar fill. |
-| `ui.danger` | `#C9473F` | Low energy bar fill (`< 25%`). |
-| `ui.wheel` | `#E8893A` | Wheel charge bar fill. |
-| `ui.banner.bg` | `#141217` (94% alpha) | Escape banner backdrop. |
-| `ui.bar.bg` | `#1F1714` (88% alpha) | Progress bar track. |
+| `Kittu_MeshHighlightURP.shader` | Interactable mesh outline/glow (`MeshHighlightFX`) | Transparent Fresnel rim hugging real mesh silhouette (never opaque proxy cubes) |
+| `Kittu_VacuumVortexURP.shader` | `#5 PF_Puzzle_VacuumAndCover` & `#4 Into the Void` | Translucent scrolling cyan-white suction cone & swirling surface ring |
+| `Kittu_AirVentStreamURP.shader` | `#7 PF_Puzzle_HeatVentUpdraft` louver airflow | Scrolling danger red → safe cool amber heat-stream ribbons |
+| `Kittu_WaterRippleURP.shader` | `#2 PF_Puzzle_BottleDiversion` basin & `#2 Soggy Soup` | Concentric animated cool-blue ripples over `TEX_Water_Ripple` |
 
 ---
 
-## 3. Typography & HUD
+## 2. Kept & Upgraded Texture Library (`Assets/_Project/Art/Textures/SqueakOut/` + Pip)
 
-- **Reference resolution:** `1920×1080` landscape, Canvas Scaler (`Scale With Screen Size`, match `0.5`, `dynamicPixelsPerUnit = 2f`).
-- **Crisp formatting:** `CrispTextFactory.ApplyCrispFormatting` applies supersampled outlines for readability over dark foggy 3D scenes.
-- **Font:** Currently built-in `LegacyRuntime.ttf` in `Horror3DSceneBuilder`; target fonts **Fredoka** (headings/display) and **Nunito** (body/labels, SIL OFL) remain planned for polish.
-- **HUD Layout (`Horror3DHud`):**
-  - Top-left: `ENERGY` label + horizontal fill bar (`220×20 px`). Shifts green → yellow (boost) → red (low `< 25%`).
-  - Top-right: `Seeds: X / 3` (`32 px`, `#F6C445`).
-  - Top-center: Transient caption / objective text (`28 px`, `#FFF6E5`, holds `2.4 s`).
-  - Bottom-center: Contextual `ChewBar` (`280×22 px`, hidden when not chewing) and `WheelChargeBar` (`320×24 px`, hidden when idle/complete).
-  - Bottom-edge: Compact controls strip (`20 px`, `#F2E6D6` at 78% alpha).
-  - Center (on exit): `EscapeBanner` (`680×170 px`, `"YOU ESCAPED THE BOX!"`).
+ASTC mobile compression policy: **`ASTC_6x6`** for albedo & VFX sprites; **`ASTC_4x4`** for normal maps and crisp Pip markings.
 
----
+| Texture | Material / Consumer | Notes |
+| --- | --- | --- |
+| `TEX_Cardboard_Dry.png` + `_Normal.png` | `MAT_TEX_Cardboard_Dry` | Matte dry corrugated cardboard (`smoothness 0.14`) |
+| `TEX_Cardboard_Wet.png` + `_Normal.png` | `MAT_TEX_Cardboard_Wet` | Glossy soggy cardboard (`smoothness 0.68`) |
+| `TEX_Cardboard_Reinforced.png` | `MAT_TEX_Cardboard_Reinforced` | Taped unchewable cover wall (`smoothness 0.25`) |
+| `TEX_Kitchen_Tile.png` | `MAT_TEX_Kitchen_Tile` | Semi-gloss tile (`smoothness 0.55`) |
+| `TEX_TV_Static.png` | `MAT_TEX_TV_Static` | Emissive CRT static (`1.8×` glow) |
+| `TEX_Blood_Splat.png` | `MAT_TEX_Blood_Splat` & `MAT_Blood_Decal` | Organic puddle + droplets, alpha-clipped `HamsterEscape/BloodDecal2D` (`_Cutoff 0.30`) |
+| `TEX_Glue_Amber.png` + `_Normal.png` | `SM_Glue_Trap_Board` / `#6 GlueBridge` | High-smoothness glossy amber sticky glue surface with meniscus normal ripples |
+| `TEX_Water_Ripple.png` + `_Normal.png` | `WaterRippleURP` / `#2 BottleDiversion` | Concentric basin water base + ripple normal detail |
+| `TEX_VFX_SoftPuff.png` | Dust, steam, smoke, updraft particles | Soft radial alpha sprite (`ASTC_6x6`) |
+| `TEX_VFX_WindRibbon.png` | Vacuum suction & fan/dryer wind trails | Directional tapered streak sprite (`ASTC_6x6`) |
+| `TEX_VFX_Droplet.png` | Water splash, drip, berry/blood droplets | Crisp teardrop alpha sprite (`ASTC_6x6`) |
+| `TEX_VFX_Spark.png` | `#5 Crispy Kittu` & exposed wire arcs | Hot star-streak electric spark sprite (`ASTC_6x6`) |
+| `TEX_XRay_Ribs.png` | `#5 Crispy Kittu` (`Kittu_XRaySkeletonBlink`) | Stylized ribcage overlay texture for cyan electrocution blink |
+| `TEX_Hamster_Pip.png` | `MAT_Pip_Hamster` + all 12 `MAT_DFX_*` | Upgraded **`256×256` `FilterMode.Point`** (`ASTC_4x4`) for crisp stylized Pip markings |
 
-## 4. Camera & Framing
-
-- **Perspective:** Low over-the-shoulder 3D camera (`FOV 62°`, `nearClipPlane 0.08`).
-- **Framing:** Keeps tiny Kittu in the lower-center third while showing towering tunnel ceilings, fog depth, and the looming hand above.
-- **Anti-clip:** Sphere-cast prevents wall clipping inside narrow tunnels.
-- **Impact shake:** Short, punchy camera shake on hand slam (`0.28`, `0.35 s`) and subtle vibration while spinning the wheel (`0.015`, `0.08 s`).
-
----
-
-## 5. 3D Art Pipeline & Assets
-
-- **Pipeline:** Blender **5.3.1** headless scripts in `Tools/ModelPipeline/`:
-  - `convert_models.py` — converts raw deliveries from `Assets/ThirdParty/Incoming/HamsterModels/` into `Assets/_Project/Art/`.
-  - `generate_missing_models.py` — procedurally builds 9 low-poly flat-shaded FBX assets (`SM_HumanHand`, `SM_ExerciseWheel`, `SM_WaterBottle`, `SM_PuzzleGate`, `SM_PushableCrate`, `SM_SunflowerSeed`, `SM_CheckpointLantern`, `SM_ExitDoorway`, `SM_TapeWedge`).
-  - `generate_horror_props.py` — procedurally builds `SM_CardboardTunnel` and `SM_HorrorCageBar`.
-- **Shader:** `HamsterEscape/Model2D` (`Assets/Shaders/HamsterModel2D.shader`) — `ZWrite On`, `ZTest LEqual`, baked directional facet shading with cool shadow tint (`_ShadeColor`, `_ShadeContrast`).
-- **Orientation:** Binary FBX, `-Z` forward / `+Y` up in Blender, applied transforms, flat-shaded low-poly facets, no embedded 3D colliders kept in scenes.
-- **No rigs/clips:** All delivered models are static meshes animated procedurally in code.
+> Removed: `TEX_Birthday_Sign.png`, `TEX_BirthdayCake.png`, and 315 duplicate hex-named materials previously under `Assets/_Project/Art/Materials/Kittu/`.
 
 ---
 
-## 6. Animation & Motion Language
+## 3. Animation Feel System
 
-| Subject | Motion (procedural in code) |
-| --- | --- |
-| Kittu idle | Soft vertical breathing bob. |
-| Kittu walk / sprint | Rapid hop bob + side-to-side waddle roll (`±6°` walk, `±9°` sprint). |
-| Kittu chewing | Rooted in place, fast forward nibble lunge + head pitch (`24 rad/s`). |
-| Chewable wall | Rapid high-frequency horizontal shake + slight shrink (`1.0 → 0.84`) until break. |
-| Giant human hand | Smooth patrol drift → rising shake telegraph (`1.05 s`) → cubic ease-in slam (`0.16 s`) → hold → retract. |
-| Warning shadow | Scales `0.3× → 1.15×` during telegraph, shrinks to `0` on retract. |
-| Exercise wheel | Drum spins continuously around local Z (`-340°/s`) while running. |
-| Roll-up gate | Smoothstep vertical slide (`+2.2 m` over `1.1 s`). |
-| Water bottle | Quadratic tip (`68°`) when cradle breaks. |
-| Pickups (seeds/snacks) | Continuous Y-axis rotation (`65°/s`). |
+### 3.1 Player Procedural Motion (`SqueakPlayer`)
+- **Idle:** gentle vertical breathing scale (`±2.5%`).
+- **Walk / Sprint:** bouncy hop + Z-axis waddle roll (`15–21 rad/s`).
+- **Sneak (`Ctrl/C`):** crouched squash (`scaleY 0.72×`, `scaleXZ 1.14×`) + slow creeping tilt.
+- **Chew (`J/E/Click` / Touch `Chew`):** rapid forward nibble oscillation (`26 rad/s`) + transparent mesh-shaped Fresnel highlight (`MeshHighlightFX`) + crumb bursts.
 
----
+### 3.2 4-Phase Stylized DeathFX (`DeathAnimationPlayer` + `Assets/Shaders/DeathFX/`)
+Every death prefab plays **Anticipation (`0–18%`) → Impact (`18–32%`) → Hero Gag (`32–80%`) → Settle (`80–100%`)**, driving shader parameters via `MaterialPropertyBlock` (zero material cloning). See [Assets/Shaders/DeathFX/README.md](Assets/Shaders/DeathFX/README.md).
 
-## 7. Audio & Caption Direction (Planned)
-
-- **SFX targets:** `sfx_chew_normal`, `sfx_chew_crunch`, `sfx_taped_locked`, `sfx_hand_telegraph`, `sfx_hand_slam`, `sfx_wheel_spin`, `sfx_gate_grind`, `sfx_bottle_tip`, `sfx_water_splash`, `sfx_snack_eat`, `sfx_seed_pickup`, `sfx_checkpoint`, `sfx_exit_escape`.
-- **Captions:** Bracketed cues for critical audio/hazard moments (`[the giant hand hears you...]`, `[SLAM!]`, `[crunch!]`, `[the heavy gate grinds open!]`, `[water splashes onto the sealed wall!]`).
+### 3.3 Deterministic Hazard Motion (`HazardMotionDriver`)
+No NavMesh/AI runtime — pure `Time.time` motion for Blender pulse spin (`t ∈ [0.55, 0.88]`), continuous Ceiling Fan spin, Roomba X patrol, Spark Wire flicker, Mouse Trap snap cycle, and Hair Dryer hover bob.
 
 ---
 
-## 8. Change Log
+## 4. Minimal Showcase HUD & Android Touch Ergonomics (`Assets/Prefabs/UI/PF_ShowcaseHUD.prefab`)
+
+- **No story text, no title card, no letterbox bars, no ending credits.**
+- **Safe-Area Layout (`SafeAreaFitter`):** Landscape-only UI padded clear of notches, punch-holes, and gesture navigation bars.
+- **Left Thumb Zone:** Virtual joystick (`VirtualJoystick`) for camera-relative movement & pushing.
+- **Right Look Zone:** Open screen area feeds `EnhancedTouch` multi-touch right-side camera drag look without stealing joystick or button presses.
+- **Right Action Cluster (`TouchActionButton`):** High-contrast, generously spaced **`Sneak`**, **`Sprint`**, **`Chew`**, **`Jump`**, and contextual **`Launch`** buttons sized for thumb reach and rapid alternating input.
+- Top-left: compact Showcase mode tag + controls cheat sheet (hidden/simplified on touch).
+- Top-right: Fear Heart pulse icon, **DEATHS (12)** log button, **PAUSE** button.
+- Bottom-center: contextual **Chew Bar** & **Wheel Charge Gauge** (shown only when interacting).
+- Bottom-anchored **Death Overlay**: compact so the animated death prefab stays 100% visible center-screen, with `RETRY` button & `X / 12` count.
+- **Death Log Modal:** `3×4` grid covering all 12 DeathFX prefabs.
+- **World-Space Signage:** **Dark-backed readable world-space sign cards** (`TextMesh` over dark matte card backing + `ShowcaseBillboard` with distance culling), replacing washed-out raw white `TextMesh` so every puzzle's **Goal + How to Solve**, death shader name, hazard motion label, and prop name stays crisp against bright showroom lighting.
+
+---
+
+## 5. Audio Baseline (`Assets/_Project/Audio/SqueakOut/`)
+- Kept **19 crisp SFX WAVs** (chew crunch, cardboard rip, reinforced thud, hand slam, water drip, wheel spin, vacuum roar, electric zap, glue squelch, hair dryer pop, blender whir, TV scare, book slam, roomba bonk, blood splat, squeaks, thunder, sad kazoo).
+- Removed **4 story act music loops** (`mus_act1_sunny`, `mus_act2_lullaby`, `mus_act3_kitchen`, `mus_act4_choir`). New music will be scored for the new story later.
+
+---
+
+## 6. Change Log
 
 | Date | Version | Change | By |
 | --- | --- | --- | --- |
-| 2026-12-24 | 1.0–1.1 | Baseline cozy 2.5D kraft diorama design system. | Spec-driven bootstrap |
-| 2026-12-28 | 2.0 | Updated design system for 3D Third-Person Short Horror: dark foggy palette, `Horror3DHud` tokens, perspective framing, `HamsterEscape/Model2D` shader, 3D model pipeline (incl. `SM_CardboardTunnel`, `SM_HorrorCageBar`), procedural motion table, and horror audio/caption cues. | Agent |
+| 2026-12-24–28 | 1.0–2.0 | Earlier 2.5D and dark-box design specs. | Agent |
+| 2026-12-31 | 3.0 | Updated to Prefab-First Showcase visual system: clean showroom lighting, wing color coding, 9 kept textures, 12 DeathFX shaders, minimal 12-slot HUD, 19 kept SFX, and zero story UI. | Agent |
+| 2026-12-31 | 3.1 | Added 4 single-pass mobile VFX/highlight shaders (`Assets/Shaders/Effects/`), glossy `TEX_Glue_Amber` + `_Normal`, `TEX_Water_Ripple` + `_Normal`, soft VFX sprites (`SoftPuff`, `WindRibbon`, `Droplet`, `Spark`), `TEX_XRay_Ribs`, upgraded `256×256` Point-filtered `TEX_Hamster_Pip.png`, dark-backed world-space sign cards, ASTC texture standards, and Android Landscape safe-area touch HUD ergonomics. | Agent |

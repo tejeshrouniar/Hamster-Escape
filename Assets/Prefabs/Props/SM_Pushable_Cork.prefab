@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8587221581026251460}
   - component: {fileID: 7355279023398755210}
+  - component: {fileID: 6207181826011112650}
   m_Layer: 0
   m_Name: SM_Pushable_Cork
   m_TagString: Untagged
@@ -40,7 +41,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5469827214981729281}
-  m_Material: {fileID: 13400000, guid: f996cf010ba6c9753a9c23952e798a7e, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -52,8 +53,24 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.75, y: 0.45, z: 0.75}
-  m_Center: {x: 0, y: 0.225, z: 0}
+  m_Size: {x: 0.82723844, y: 0.56000006, z: 0.84}
+  m_Center: {x: 0, y: 0.28, z: 0}
+--- !u!114 &6207181826011112650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5469827214981729281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81c1cef3dcf8a5aa7928feb15e0ad5c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HamsterEscape.Project.Runtime::HamsterEscape.Puzzles.PushableProp
+  _propTag: Cork
+  _pushSpeed: 2.65
+  _lockWhenSocketed: 1
+  _glowIndicator: {fileID: 0}
 --- !u!1001 &6600806465894409546
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -64,11 +81,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: a93e50482da69e2abba6557e17d5d145, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a93e50482da69e2abba6557e17d5d145, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.28
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a93e50482da69e2abba6557e17d5d145, type: 3}
       propertyPath: m_LocalPosition.z

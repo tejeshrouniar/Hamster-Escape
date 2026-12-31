@@ -137,7 +137,7 @@ def join_into(name, parts):
     bpy.ops.object.join()
     obj = bpy.context.active_object
     obj.name = name
-    bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     return obj
 
 

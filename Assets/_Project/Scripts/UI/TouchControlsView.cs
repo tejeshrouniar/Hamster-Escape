@@ -1,12 +1,14 @@
 using HamsterEscape.Core;
 using HamsterEscape.Data;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace HamsterEscape.UI
 {
     /// <summary>
     /// Controls visibility of the Android/iOS landscape touch controls overlay.
-    /// Shows on mobile platforms or when ActiveDevice == Touch during Playing state.
+    /// Shows on mobile platforms, touch-capable devices, when ActiveDevice == Touch,
+    /// or when ForceShowInEditor preview is enabled during Playing state.
     /// Automatically hides and releases all held inputs during pause, menus, or completion.
     /// </summary>
     public sealed class TouchControlsView : MonoBehaviour
@@ -17,6 +19,20 @@ namespace HamsterEscape.UI
         [SerializeField] private bool _alwaysShowInEditorForPreview;
 
         private GameManager _gameManager;
+
+        public bool ForceShowInEditor
+        {
+            get => _alwaysShowInEditorForPreview;
+            set => SetForceShowTouch(value);
+        }
+
+        public bool IsVisible => _controlsGroup != null && _controlsGroup.activeSelf;
+
+        public void SetForceShowTouch(bool forceShow)
+        {
+            _alwaysShowInEditorForPreview = forceShow;
+            RefreshVisibility();
+        }
 
         public void Configure(GameObject controlsGroup, VirtualJoystick joystick, TouchActionButton[] buttons)
         {
@@ -90,6 +106,7 @@ namespace HamsterEscape.UI
 
             bool isPlaying = _gameManager == null || _gameManager.State == GameState.Playing;
             bool isTouchPlatform = Application.isMobilePlatform ||
+                                   Touchscreen.current != null ||
                                    (_gameManager != null && _gameManager.Input != null && _gameManager.Input.ActiveDevice == InputDeviceKind.Touch) ||
                                    _alwaysShowInEditorForPreview;
 

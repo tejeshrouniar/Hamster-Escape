@@ -4,7 +4,8 @@ using UnityEngine;
 namespace HamsterEscape.UI
 {
     /// <summary>
-    /// Applies Screen.safeArea to a RectTransform on start and whenever resolution/orientation changes.
+    /// Applies Screen.safeArea to a RectTransform on start, enable, and whenever resolution,
+    /// cutout safe area, or Landscape Left/Right orientation changes.
     /// </summary>
     [RequireComponent(typeof(RectTransform))]
     public sealed class SafeAreaFitter : MonoBehaviour
@@ -13,6 +14,7 @@ namespace HamsterEscape.UI
         private Rect _lastSafeArea;
         private int _lastWidth;
         private int _lastHeight;
+        private ScreenOrientation _lastOrientation;
 
         private void Awake()
         {
@@ -20,9 +22,17 @@ namespace HamsterEscape.UI
             Apply();
         }
 
+        private void OnEnable()
+        {
+            Apply();
+        }
+
         private void Update()
         {
-            if (Screen.width != _lastWidth || Screen.height != _lastHeight || Screen.safeArea != _lastSafeArea)
+            if (Screen.width != _lastWidth
+                || Screen.height != _lastHeight
+                || Screen.safeArea != _lastSafeArea
+                || Screen.orientation != _lastOrientation)
             {
                 Apply();
             }
@@ -33,6 +43,7 @@ namespace HamsterEscape.UI
             _lastWidth = Screen.width;
             _lastHeight = Screen.height;
             _lastSafeArea = Screen.safeArea;
+            _lastOrientation = Screen.orientation;
 
             if (_rectTransform == null)
             {

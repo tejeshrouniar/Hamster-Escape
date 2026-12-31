@@ -2,6 +2,10 @@ using UnityEngine;
 
 namespace HamsterEscape.GameSystems
 {
+    /// <summary>
+    /// Cycling hot hair-dryer vent trap (Death #7 Popcorn Mode).
+    /// Modulates particle emission/speed/size and AirVentStreamURP shader alpha instead of scaling Y!
+    /// </summary>
     [RequireComponent(typeof(Collider))]
     public sealed class HairDryerVentTrap : HazardBase
     {
@@ -12,7 +16,16 @@ namespace HamsterEscape.GameSystems
         [SerializeField] private GameObject _heatBlastVisual;
         [SerializeField] private AudioSource _windSource;
 
-        public bool IsBlowingHot => ((Time.time + _phaseOffset) % _cycleDuration) < _hotWindow;
+        private ParticleSystem[] _heatParticles;
+        private Renderer[] _streamRenderers;
+        private MaterialPropertyBlock _mpb;
+        private float _baseStreamAlpha = 0.48f;
+        private float _baseScrollSpeed = 2.6f;
+
+        private static readonly int AlphaId = Shader.PropertyToID("_Alpha");
+        private static readonly int ScrollSpeedId = Shader.PropertyToID("_ScrollSpeed");
+
+        public bool IsBlowingHot => ((Time.time + _phaseOffset) % Mathf.Max(0.5f, _cycleDuration)) < _hotWindow;
 
         public void ConfigureVisual(Light heatLight, GameObject heatBlastVisual, AudioSource windSource, AudioClip clip, float phaseOffset = 0f)
         {
@@ -21,6 +34,8 @@ namespace HamsterEscape.GameSystems
             _windSource = windSource;
             _deathSfx = clip;
             _phaseOffset = phaseOffset;
+            CacheBlastVisuals();
+
             if (_windSource != null && clip != null)
             {
                 _windSource.clip = clip;
@@ -35,33 +50,96 @@ namespace HamsterEscape.GameSystems
             base.Awake();
             _deathId = DeathId.PopcornMode;
             GetComponent<Collider>().isTrigger = true;
+            CacheBlastVisuals();
+        }
+
+        private void CacheBlastVisuals()
+        {
+            _heatParticles = null;
+            _streamRenderers = null;
+            if (_heatBlastVisual == null) return;
+
+            _heatParticles = _heatBlastVisual.GetComponentsInChildren<ParticleSystem>(true);
+            _streamRenderers = _heatBlastVisual.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < _streamRenderers.Length; i++)
+            {
+                Renderer r = _streamRenderers[i];
+                if (r == null || r is ParticleSystemRenderer || r.sharedMaterial == null) continue;
+                if (r.sharedMaterial.HasProperty(AlphaId))
+                {
+                    _baseStreamAlpha = r.sharedMaterial.GetFloat(AlphaId);
+                }
+
+                if (r.sharedMaterial.HasProperty(ScrollSpeedId))
+                {
+                    _baseScrollSpeed = r.sharedMaterial.GetFloat(ScrollSpeedId);
+                }
+
+                break;
+            }
+
+            if (_mpb == null) _mpb = new MaterialPropertyBlock();
         }
 
         private void Update()
         {
+            if (Time.timeScale <= 0f) return;
             bool hot = IsBlowingHot;
             if (_heatLight != null) _heatLight.enabled = hot;
+
             if (_heatBlastVisual != null)
             {
-                _heatBlastVisual.SetActive(hot);
+                if (_heatBlastVisual.activeSelf != hot) _heatBlastVisual.SetActive(hot);
                 if (hot)
                 {
-                    Vector3 s = _heatBlastVisual.transform.localScale;
                     float pulse = 0.85f + Mathf.Sin(Time.time * 24f) * 0.15f;
-                    _heatBlastVisual.transform.localScale = new Vector3(s.x, pulse * 0.72f, s.z);
+
+                    if (_heatParticles != null)
+                    {
+                        for (int i = 0; i < _heatParticles.Length; i++)
+                        {
+                            ParticleSystem ps = _heatParticles[i];
+                            if (ps == null) continue;
+                            ParticleSystem.MainModule main = ps.main;
+                            main.startSpeed = 3.2f * pulse;
+                            ParticleSystem.EmissionModule em = ps.emission;
+                            em.rateOverTime = 24f * pulse;
+                        }
+                    }
+
+                    if (_streamRenderers != null && _mpb != null)
+                    {
+                        for (int i = 0; i < _streamRenderers.Length; i++)
+                        {
+                            Renderer r = _streamRenderers[i];
+                            if (r == null || r is ParticleSystemRenderer || r.sharedMaterial == null) continue;
+                            r.GetPropertyBlock(_mpb);
+                            if (r.sharedMaterial.HasProperty(AlphaId))
+                            {
+                                _mpb.SetFloat(AlphaId, _baseStreamAlpha * pulse);
+                            }
+
+                            if (r.sharedMaterial.HasProperty(ScrollSpeedId))
+                            {
+                                _mpb.SetFloat(ScrollSpeedId, _baseScrollSpeed * (0.9f + pulse * 0.25f));
+                            }
+
+                            r.SetPropertyBlock(_mpb);
+                        }
+                    }
                 }
             }
 
             if (_windSource != null)
             {
-                _windSource.volume = Mathf.MoveTowards(_windSource.volume, hot && Time.timeScale > 0f ? 0.30f : 0f, Time.deltaTime * 2.5f);
+                _windSource.volume = Mathf.MoveTowards(_windSource.volume, hot ? 0.30f : 0f, Time.deltaTime * 2.5f);
             }
         }
 
         private void OnTriggerStay(Collider other)
         {
-            if (!IsBlowingHot) return;
-            if (other.TryGetComponent(out SqueakPlayer player))
+            if (!IsBlowingHot || Time.timeScale <= 0f) return;
+            if (other.TryGetComponent(out SqueakPlayer player) && !player.IsLocked)
             {
                 KillPlayer(player, player.transform.position + Vector3.up * 0.25f);
             }

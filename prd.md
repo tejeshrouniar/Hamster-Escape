@@ -1,242 +1,124 @@
-# Hamster Escape — Product Requirements Document (PRD)
+# Kittu the Hamster — Product Requirements Document (PRD)
 
 | Field | Value |
 | --- | --- |
-| Status | Baseline v2.0 — 3D Third-Person Short Horror (active vertical slice) |
-| Last updated | 2026-12-28 |
-| Game | Hamster Escape |
-| Engine | Unity 6000.7.1f1, Universal Render Pipeline, C# |
-| Related docs | [design_system.md](design_system.md) · [Architecture.md](Architecture.md) · [agent.md](agent.md) · [tasks.md](tasks.md) |
+| Status | Active v3.1 — Prefab-First Showcase + Android 60 FPS Overhaul (No Story / No Cutscenes Yet) |
+| Last updated | 2026-12-31 |
+| Game | Kittu the Hamster (3D Third-Person Horror, Android-First) |
+| Engine | Unity 6000.7.1f1, Universal Render Pipeline (3D), C# |
+| Main Scene | `Assets/_Project/Scenes/Level_Main.unity` |
+| Related docs | [agent.md](agent.md) · [LEVEL_DESIGN.md](LEVEL_DESIGN.md) · [design_system.md](design_system.md) · [Architecture.md](Architecture.md) · [tasks.md](tasks.md) |
 
-> This PRD is the product source of truth. Any material change to scope, mechanics, levels or acceptance criteria must be reflected here in the same change set.
+> **Current Phase Mandate:** Story, dialogue, act music, and cutscenes have been intentionally **removed**. Right now we build and polish **reusable prefabs** (player, 12 shader-backed death animations, 7 animated hazards, 10 playable puzzles, 83 kept prop prefabs, upgraded PBR/VFX textures, and Android-first minimal HUD) and validate how the game *feels* at **60 FPS** inside the single showcase map **`Assets/_Project/Scenes/Level_Main.unity`**. A new, better story and cutscenes will be written *only after* the core mechanics, animations, puzzles, and props feel great.
 
 ---
 
 ## 1. High Concept
 
-**Hamster Escape** is a short, atmospheric **3D third-person horror escape game** about a tiny hamster trying to survive inside a dark, towering pet-shop cardboard box. From a low over-the-shoulder perspective, Kittu sprints through shadowed corridors, ducks under roofed cardboard tunnels to hide, scavenges snacks for energy, chews through cardboard barriers, solves physical wheel-and-water puzzles, and evades a giant stalking human hand.
-
-- **Genre:** 3D third-person short horror / puzzle-stealth escape.
-- **Playtime:** Vertical slice first (`Level_3D_Horror_Box`, ~3–5 minutes); full game target 15–20 minutes across compact interconnected box/shop areas.
-- **Tone:** Cozy-creepy, claustrophobic, tense but fair, almost wordless. Low frustration with fast lantern-checkpoint respawns and zero combat.
-- **Platform:** Windows x64 PC primary; Android and iOS (landscape only) remain planned targets via safe-area UGUI and Input System touch controls.
-- **One-sentence pitch:** *Hide in the cardboard dark, chew your way through the box, and escape the giant hand before it grabs you.*
+**Kittu the Hamster** is a **3D third-person horror / puzzle-stealth escape game** about a tiny hamster navigating towering household hazards from a low over-the-shoulder perspective (`SqueakCameraRig`). Core pillars remain:
+- **Scale horror:** tiny Kittu vs. towering cardboard walls, household traps, and a stalking giant human hand.
+- **Chewing + hiding + pushing:** every puzzle reinforces tactile interaction with 3-stage destructible cardboard, cover zones, pushable props, timing cycles, and environmental hazards.
+- **Stylized dark-comedy deaths:** 12 distinct death types powered by dedicated URP DeathFX shaders (`Assets/Shaders/DeathFX/`), selective bone/skull/blast bursts (`#3/#8/#9/#10`), and 4-phase procedural animations (`Anticipation → Impact → Hero Gag → Settle`), with instant zero-reload checkpoint respawns.
+- **Readable Android-first clarity:** transparent mesh-shaped Fresnel highlighting (`Kittu_MeshHighlightURP` / `MeshHighlightFX`, no opaque cubes), dark-backed world-space sign cards, glossy amber/water/vent shader cues, and Landscape-only 60 FPS mobile touch controls.
 
 ---
 
-## 2. Goals and Non-Goals
+## 2. Current Phase Goals & Non-Goals
 
-### 2.1 Goals
+### 2.1 Active Goals (Prefab-First Phase)
+1. One clean, self-contained **prefab library** under `Assets/Prefabs/`:
+   - `Player/PF_Kittu_Player.prefab`
+   - `Deaths/PF_Death_01_Flattened.prefab` .. `PF_Death_12_WindBlasted.prefab` (12 death animation prefabs)
+   - `Hazards/PF_Hazard_*.prefab` (7 live animated hazard prefabs)
+   - `Puzzles/PF_Puzzle_*.prefab` (10 playable, self-contained puzzle prefabs)
+   - `Props/SM_*.prefab` / `PP_*.prefab` (83 kept 3D model prefabs)
+   - `UI/PF_ShowcaseHUD.prefab` (minimal Android-first HUD — zero story/title/credits/letterbox)
+2. One clean **4-wing Showcase Map** in **`Assets/_Project/Scenes/Level_Main.unity`** demonstrating every player animation, every puzzle (with dark-backed Goal + "How to Solve" signage and transparent mesh-shaped Fresnel highlighting), all 12 death animations (live looping previews + interactive trigger pads), all 7 animated hazards, all kept textures/normal maps/VFX swatches, and all 83 kept prop prefabs.
+3. **Android-first performance & input:** Landscape-only orientation, 60 FPS target (`MobilePerformanceBootstrap`), dedicated mobile URP asset (`Assets/Settings/Android_URP.asset`), ASTC texture compression overrides (`ASTC_6x6` albedo/VFX, `ASTC_4x4` normal maps & Pip), safe-area HUD, and multi-touch controls.
+4. Clean asset hygiene: zero story/cutscene scripts, zero dead legacy trap scripts, zero act music loops, zero duplicate hex-named materials, zero rejected Antigravity Pack v3 files.
 
-1. Deliver palpable **scale horror** — tiny Kittu viewed from a low 3D over-the-shoulder camera surrounded by towering cardboard walls, cage bars, dense fog, and an enormous stalking human hand.
-2. Make **hiding under roofed tunnels**, **chewing barriers**, and **managing sprint/chew energy** work together in one cohesive loop.
-3. Combine tactile environmental puzzles (**exercise wheel → roll-up gate**, **chew cradle → tip water bottle → soften sealed wall**) inside the 3D space.
-4. Keep the game small, readable and testable with fast checkpoint respawns and no unfair instant-kills.
-5. Maintain clean modular scripts under `Assets/_Project/Scripts/ThreeD/` driven by one-click Editor scene generation (`Horror3DSceneBuilder`).
-
-### 2.2 Non-Goals (explicitly out of MVP scope)
-
-- Combat, weapons, health bars, boss fights, damage numbers, or gore.
-- Complex enemy pathfinding AI (the hand stalks/patrols overhead and checks vertical roof cover).
-- Dialogue trees, voice acting, crafting, upgrade trees, shops, or currencies.
-- Procedural generation, level editor, multiplayer, online services, leaderboards, or cloud saves.
-- Extra third-party Unity packages beyond what is already in `Packages/manifest.json` without explicit user approval.
-
----
-
-## 3. Target Audience
-
-- **Primary:** Casual horror and indie puzzle-escape players who enjoy short, memorable scale-horror experiences (e.g., *Little Nightmares*-inspired tension in a warm/creepy toy-box setting, without gore or extreme difficulty).
-- **Session length:** 5–20 minutes in one sitting.
-- **Accessibility baseline:** Clear telegraphing (shadow + trembling + captions) before every hand slam, generous safe hiding zones, lantern checkpoints, captions toggle, screen-shake toggle, volume sliders, safe-area-aware UI.
+### 2.2 Explicit Non-Goals Right Now
+- Story beats, cutscenes, intro title cards, ending reveals, birthday twist assets, or dialogue subtitles (removed until the new story phase).
+- New separate game scenes, alternate prototypes, or external replacement packs.
+- Combat, weapons, crafting, multiplayer, or extra Unity packages.
 
 ---
 
-## 4. Story, Setting and Characters
+## 3. Core Gameplay Controls & Android Requirements
 
-### 4.1 Story (wordless, told through staging and captions)
-
-Kittu is the last hamster left in a closed pet shop at night. The cardboard box sits in near-darkness beneath towering rusted cage bars and towering box stacks. Somewhere above, a giant human hand periodically searches the open floor. Kittu must sneak between roofed cardboard shelters, chew through weak panels, scavenge fallen snacks to keep up energy, power open a heavy gate via an exercise wheel, soak a sealed barrier with a hanging water bottle, and reach the lit exit doorway.
-
-### 4.2 Characters
-
-| Character | Role | Description |
-| --- | --- | --- |
-| **Kittu** | Player | Tiny golden-orange hamster (`SM_Hamster_Pip.fbx`), upright third-person silhouette facing away from the camera, procedural waddle/sprint/nibble animation. |
-| **Giant Human Hand** | Stalker hazard | Enormous low-poly human hand (`SM_HumanHand.fbx`) hovering above open clearings. Detects Kittu only when exposed (no roof overhead), telegraphs with a growing warning shadow and shaking fingers, slams down, holds, and retracts. |
-
-### 4.3 Setting
-
-A dark, foggy pet-shop cardboard enclosure (`Level_3D_Horror_Box.unity`) built at 1 Unity unit = 1 meter:
-- **Starting Tunnel:** Safe roofed cardboard corridor with a chewable exit wall.
-- **Open Danger Clearing:** Foggy arena stalked by the giant hand, bordered by towering cage bars (`SM_HorrorCageBar`), stacked boxes (`SM_CardboardBox_Stack_A/B`), hay sheaves, and a central arched hiding tunnel (`SM_CardboardTunnel`).
-- **Wheel & Gate Wing:** Working ribbed exercise wheel (`SM_ExerciseWheel` + `_Stand`) wired to a heavy roll-up gate (`SM_PuzzleGate` / `Gate3D`).
-- **Water Bottle & Sealed Wall:** Hanging bottle (`SM_WaterBottle`) held by a chewable cradle; chewing it tips the bottle and soaks the sealed wall so Kittu can chew straight through.
-- **Exit:** Glowing exit doorway (`SM_ExitDoorway`) at the far end of the corridor.
-
----
-
-## 5. Design Pillars
-
-1. **Tiny vs. Towering.** Low camera, thick exponential fog, giant cage bars, and a looming hand create immediate dread from scale alone.
-2. **Cover is safety.** If a roof sits directly above Kittu, the hand cannot see or grab them. Stepping into the open always carries tension.
-3. **Chew is still the core verb.** Every major progression beat involves chewing through a barrier, cradle, or softened wall.
-4. **Risk-reward energy.** Sprinting and chewing drain energy; eating fallen snacks (sunflower seeds, carrots, cucumber, grapes) refills energy and grants a temporary fast-chew boost.
-5. **Fair horror.** Telegraphed slams (`1.05 s` telegraph, locks position at 65% so players can dodge), clear floor shadow, camera shake, and instant respawn at lantern checkpoints.
-
----
-
-## 6. Core Gameplay
-
-### 6.1 Core Loop
-
-```text
-Hide under tunnel → Peek at giant hand → Sprint to next cover / snack / puzzle
-  → Chew barrier / spin wheel / tip water bottle → Unlock path → Reach lantern checkpoint
-  → Collect optional seeds → Reach exit doorway
-```
-
-### 6.2 Player Controls
-
-| Action | Keyboard / Mouse | Gamepad | Notes |
+| Action | Keyboard / Mouse | Android Touch (Landscape-Only) | Notes |
 | --- | --- | --- | --- |
-| Move | W / A / S / D or Arrow keys | Left stick | Camera-relative on the X/Z plane. |
-| Look / Orbit | Mouse | Right stick (planned) | Locked cursor while playing; `Esc` unlocks cursor. |
-| Sprint | Left / Right Shift (hold) | — (planned) | Drains energy; blocked when energy ≤ 8. |
-| Jump | Space | South / A | Also exits the exercise wheel. |
-| Chew (hold) | J or Left Mouse Button | West / X | Forward sphere-cast (`0.85 m` reach). Roots Kittu while biting. |
-| Interact | E | North / Y | Enter / exit the exercise wheel. |
-| Unlock Cursor / Pause | Esc | Start | `Hamster3DCamera` releases cursor lock; Pause menu integration planned. |
+| Move | `W / A / S / D` or Arrow keys | Left Virtual Joystick | Camera-relative on X/Z (`SqueakPlayer`). |
+| Orbit Camera | Mouse | Multi-touch right-side drag look | `EnhancedTouch` independent finger IDs; `SqueakCameraRig` anti-clip sphere-cast; `Esc` toggles pause/cursor lock. |
+| Sprint | `Shift` (hold) | `Sprint` button (hold) | Faster waddle/hop animation. |
+| Sneak | `Ctrl` or `C` (hold) | `Sneak` button (hold/toggle) | Crouch-squash visual; quiet over noisy foil strips. |
+| Jump | `Space` | `Jump` button | Climb jump steps and small obstacles. |
+| Chew / Interact | `J`, `E`, or Left Mouse Button (hold) | `Chew` button (hold) | Forward sphere-cast targeting `CardboardChewSystem` or `ChewableProp` with transparent mesh-shaped Fresnel highlight. |
+| Launch / Release | `Space` / `E` / click release | `Launch` button (contextual) | Wheel launcher release timing on `#3 PF_Puzzle_WheelLauncher`. |
+| Push | Walk into pushable prop | Left Virtual Joystick into prop | Drives `PushableProp` (for sockets) and `SqueakPushable` (for glue bridges). |
 
-Input architecture notes:
-- `Hamster3DController` and `Hamster3DChewer` read from `GameManager.Input` (`InputReader`) with a direct `Keyboard.current` / `Mouse.current` fallback so the scene is playable standalone in Editor Play Mode.
-- On-screen touch controls (`Assets/_Project/Scripts/UI/TouchControlsView.cs`) exist for future mobile parity and need wiring into `Hamster3DController` during the mobile pass.
-
-### 6.3 Player Movement and Feel (`Hamster3DController`)
-
-- **Physics:** Unity 3D `CharacterController` (`height = 0.48`, `radius = 0.22`, `center = (0, 0.24, 0)`, `stepOffset = 0.22`).
-- **Walk speed:** `2.8 m/s`. **Sprint speed:** `4.4 m/s`.
-- **Turn speed:** `12` (slerp toward camera-relative move direction).
-- **Jump height:** `1.05 m`, gravity `18 m/s²`.
-- **Procedural animation:** Idle gentle bob, walk/sprint hop + side waddle tilt, forward nibble bob while rooted/chewing.
-
-### 6.4 Camera (`Hamster3DCamera`)
-
-- **Perspective:** Low over-the-shoulder 3D perspective camera (`FOV 62°`, `nearClipPlane 0.08`).
-- **Orbit & Follow:** Distance `2.65 m`, height offset `0.72 m`, look-at height `0.28 m`, pitch clamped `[-18°, 42°]`, smooth follow `14`.
-- **Anti-clip:** Sphere-cast (`radius 0.14`) pulls camera forward when near cardboard walls.
-- **Impact shake:** `AddShake(intensity, duration)` triggered by hand slams (`0.28, 0.35 s`) and subtle wheel spin rumble.
-
-### 6.5 Chewing System (`Hamster3DChewer` + `CardboardWall3D`)
-
-- Forward `Physics.SphereCast` (`radius 0.28`, `reach 0.85`) detects a `CardboardWall3D` in front of Kittu.
-- Holding Chew while grounded roots Kittu and advances progress (`Time.deltaTime * chewSpeedMultiplier / chewDuration`).
-- Releasing Chew decays progress (`2.5/s`).
-- Visual feedback: wall shakes (`sin` jitter) and shrinks slightly down to `0.84×` before disappearing when broken.
-- **Normal wall:** `0.75 s` chew duration (`ChewWall_1`).
-- **Bottle cradle:** `0.55 s` chew duration; breaking it tips the hanging bottle.
-- **Sealed / unchewable wall:** Cannot be chewed (`"Too tough to chew..."` caption) until soaked by `WaterBottle3D`, which converts it to chewable (`0.28 s`) with wet material.
-
-### 6.6 Energy & Snacks (`HamsterNeeds3D`)
-
-| Parameter | Value |
-| --- | --- |
-| Max energy | `100` |
-| Passive drain | `0.6 / s` |
-| Sprint drain | `9.0 / s` (sprint disabled at `≤ 8`) |
-| Chew drain | `6.0 / s` |
-| Chew speed multiplier | `1.75×` when boosted, `0.55×` when energy `< 15`, else `1.0×` |
-
-| Collectible (`HorrorObjective3D`) | Effect |
-| --- | --- |
-| **Sunflower Seed** (`Kind.Seed`, 3 per level) | `+1` seed counter, `+25` energy, `3.0 s` fast-chew boost |
-| **Snacks** (`Kind.Snack` — Carrot, Cucumber, Grapes) | `+42` energy (default), `5.0 s` fast-chew boost |
-| **Lantern Checkpoint** (`Kind.Checkpoint`) | Updates respawn position (`"Safe lantern reached."`) |
-| **Exit Doorway** (`Kind.Exit`) | Displays `"YOU ESCAPED THE BOX!"` banner |
-
-### 6.7 Puzzles and Hazard
-
-- **Giant Human Hand (`HorrorHandStalker3D`):**
-  - States: `Patrol` → `Telegraph` → `Slam` → `Hold` → `Retract`.
-  - Exposure check: vertical raycast upward (`2.2 m`) from Kittu (`+0.35 m`). **Any collider overhead hides Kittu safely.**
-  - Detect radius: `6.5 m` from patrol center (XZ plane).
-  - Telegraph: `1.05 s` (tracks player during first 65%, then locks XZ position so player can dodge; growing floor shadow + shaking hand + caption `"[the giant hand hears you...]"`).
-  - Slam: `0.16 s` cubic ease-in drop to `y = 0.95`; camera shake; grab radius `1.15 m` (respawns Kittu at last checkpoint if caught).
-  - Hold: `0.65 s`; Retract: `1.1 s`.
-- **Exercise Wheel & Gate (`Wheel3D` + `Gate3D`):**
-  - Press `E` within `1.65 m` to mount inside the open ribbed drum; hold `W`/`A`/`D` (or arrows) to spin.
-  - Reaching `100%` charge (`3.2 s` of running) permanently opens `Gate3D` (`+2.2 m` upward over `1.1 s`) and dismounts Kittu.
-  - Letting go slowly decays charge (`0.12 / s`). Press `E` or `Space` to exit early.
-- **Hanging Water Bottle (`WaterBottle3D`):**
-  - Chewing `BottleCradle_ChewMe` triggers the bottle to tip (`68°`), splashing the sealed wall and turning it into a fast-chew wet barrier (`0.28 s`).
+### 3.1 Android-First Requirements
+- **Orientation & Frame Rate:** Landscape-only (`ProjectSettings.asset`); locked **60 FPS** target via `MobilePerformanceBootstrap`.
+- **Multi-Touch Ergonomics:** Independent left joystick + right-side drag look (`EnhancedTouch`) + right-cluster `Sneak`, `Sprint`, `Chew`, `Jump`, and contextual `Launch` buttons, all anchored inside device cutouts via `SafeAreaFitter`.
+- **Rendering & Memory Budget:** Dedicated mobile URP asset (`Assets/Settings/Android_URP.asset` assigned to `Android` Quality level `2`), single-pass transparent VFX/highlight shaders (`Assets/Shaders/Effects/`), and ASTC texture compression (`ASTC_6x6` albedo/VFX, `ASTC_4x4` normal maps & Pip).
 
 ---
 
-## 7. Current Level (`Level_3D_Horror_Box.unity`)
+## 4. Active Content Catalog
 
-Built via **Hamster Escape → Build 3D Horror Prototype (Third-Person)** (`Horror3DSceneBuilder.cs`).
+### 4.1 10 Playable Puzzle Prefabs (`Assets/Prefabs/Puzzles/`)
+1. `PF_Puzzle_ChewWall` — 3-stage chewable cardboard (`100% → 50% → Hole`) with transparent mesh-shaped highlight.
+2. `PF_Puzzle_BottleDiversion` — real `SM_Bottle_Stand`, `1.50m` porcelain basin with `WaterRippleURP`, visible twine to chew / yellow bypass, no ghost wall.
+3. `PF_Puzzle_WheelLauncher` — spin wheel, release (`Launch`) in green gauge zone; grounded forward arc dots and target pad.
+4. `PF_Puzzle_PlugInCord` — grab chunky 2-prong plug in mouth (`E / J / Chew`), drag live sagging cord to front-faceplate wall outlet (rotated `180° Y`) to open gate.
+5. `PF_Puzzle_VacuumAndCover` — timed vacuum suction cycle with transparent `VacuumVortexURP` cone + dust ribbons + safe ceramic mug cover.
+6. `PF_Puzzle_GlueBridge` — push foam sponge over high-smoothness glossy amber glue board (`SM_Glue_Trap_Board` + `TEX_Glue_Amber`) to neutralize & cross safely.
+7. `PF_Puzzle_HeatVentUpdraft` — chew aligned switch pin/cable to cool red louver vent coil to amber, ride `AirVentStreamURP` updraft stream.
+8. `PF_Puzzle_StealthFoilTV` — sneak over centered noisy foil strip; hide behind un-sunk spice box from TV static flashes with accurate horizontal LOS.
+9. `PF_Puzzle_BookBridge` — chew `SM_Book_Rope_Retainer` bracing `PP_Book` to hinge heavy book down into a bridge.
+10. `PF_Puzzle_SafeHideArch` — overhead `SafeCoverZone` arch shielding from hand/vacuum.
 
-- Corridor bounds: `14 m` wide (`x = -7..7`), `28 m` long (`z = -3..25`).
-- Atmosphere: exponential-squared fog (`#0F0D12`, density `0.055`), soft global light (`intensity 0.72`).
-- Beats:
-  1. Wake inside the safe roofed starting tunnel (`Checkpoint_Start`, `Seed_1`).
-  2. Chew through `ChewWall_1` to enter the open clearing stalked by `GiantHorrorHand`.
-  3. Duck under the arched hiding tunnel (`Checkpoint_Hide`) while dodging hand slams; grab `Snack_Carrot`, `Snack_Cucumber`, `Snack_Grapes`, `Seed_2`, `Seed_3`.
-  4. Mount `WorkingWheel3D`, spin to 100% to lift `PowerGate`.
-  5. Chew `BottleCradle_ChewMe` to tip `WaterBottle3D` onto `SealedWetWall`, then chew through the soaked wall.
-  6. Enter `ExitDoorway` at `z = 22.0`.
+### 4.2 12 Death Animation Prefabs (`Assets/Prefabs/Deaths/`)
+Aligned to showcase hazards with selective bone/skull/blast bursts on **`#3/#8/#9/#10`**:
+1. `#1 Flattened` (`Kittu/ComicSquashFlat`) — flat splat pancake + crimson splash
+2. `#2 Soggy Soup` (`Kittu/WetFurDarken`) — water pool + surface ripple rings
+3. `#3 Orbital Splat` (`Kittu/SmearStretchTrail`) — launch spin → flat splat + **bones/skull/blast burst**
+4. `#4 Into the Void` (`Kittu/FadeToDepthFog`) — Vacuum/Void suction swirl + surface ring fade
+5. `#5 Crispy Kittu` (`Kittu/XRaySkeletonBlink`) — electric jitter + cyan `TEX_XRay_Ribs` blink + sparks
+6. `#6 Forbidden Snack` (`Kittu/CheekPuffThermal`) — Sticky Glue Board trapped puff/thermal flop
+7. `#7 Popcorn Mode` (`Kittu/CaramelToastRamp`) — triple popcorn hops + caramel toast + soot
+8. `#8 Smoothie` (`Kittu/SwirlSilhouetteMask`) — blender crimson vortex + **bones/skull/blast burst**
+9. `#9 Heart Attack` (`Kittu/FreezeOutlineHighContrast`) — startled freeze shock → **BOOM blood & bones/skull burst**
+10. `#10 Bookmarked` (`Kittu/RibbonBookmarkProp`) — Snap Mouse Trap / flat snap + **bones/skull/blast burst**
+11. `#11 Toxic Spill` (`Kittu/ToxicGreenRim`) — green pulsing rim + dizzy sway + faint
+12. `#12 Wind Blasted` (`Kittu/WindStretchSoot`) — wind gust blowback + pinwheel tumble + ear flap
 
-Future expansion levels (Stockroom, Cleaning Corner, Shop Front → Garden) will be scoped after the `Level_3D_Horror_Box` vertical slice is playtested and audio/VFX/lighting are polished.
-
----
-
-## 8. Audio and Narrative
-
-- **Mood:** Tense, minimal ambient pet-shop darkscape with sharp tactile foley (chewing crunch, tiny paws, wheel squeak, water splash, heavy gate grind, giant hand swoosh/slam).
-- **Captions:** Driven by `GameManager.NotifyCaption(text)` and displayed by `Horror3DHud` (`"[the giant hand hears you...]"`, `"[SLAM!]"`, `"[crunch!]"`, `"[the heavy gate grinds open!]"`, `"[water splashes onto the sealed wall!]"`).
-- **Voice:** None (wordless hamster squeaks/foley when audio clips are added).
-
----
-
-## 9. Technical Constraints
-
-- Unity **6000.7.1f1** with URP, Input System, UGUI/TextMeshPro, Unity Test Framework.
-- **No additional packages** without explicit user approval.
-- Gameplay uses **3D physics** (`CharacterController`, `BoxCollider`, `SphereCollider`, `Physics.SphereCast`/`Raycast`) inside `Assets/_Project/Scripts/ThreeD/`.
-- Rendering uses `HamsterEscape/Model2D` (`ZWrite On`, baked moody facet shading) for 3D meshes and URP `Light2D` global lighting (3D lighting/shadow pass can be evaluated if desired, see ADR-011).
-- All 3D models are static low-poly FBXs produced by the Blender 5.3.1 pipeline in `Tools/ModelPipeline/`; procedural motion animates Kittu and props.
-- Git LFS is required (`.gitattributes` tracks `*.fbx`, `*.obj`, `*.png`, `*.zip`, audio, etc.).
+### 4.3 7 Animated Hazard Prefabs (`Assets/Prefabs/Hazards/`)
+`PF_Hazard_GiantHand`, `PF_Hazard_Blender`, `PF_Hazard_CeilingFan`, `PF_Hazard_RoombaBot`, `PF_Hazard_SparkWire`, `PF_Hazard_MouseTrap`, `PF_Hazard_HairDryerVent`.
 
 ---
 
-## 10. Success Criteria (Vertical Slice)
-
-1. `Level_3D_Horror_Box.unity` builds cleanly from `Horror3DSceneBuilder` with zero compile errors and zero runtime exceptions.
-2. Kittu moves smoothly with camera-relative WASD, sprint, jump, and anti-clip mouse orbit camera.
-3. Standing under a roofed tunnel prevents the giant hand from detecting/slamming Kittu; standing in the open triggers telegraph → slam → shake → respawn if caught.
-4. Chewable walls shake, shrink, and open cleanly; sealed wall blocks chewing until soaked by `WaterBottle3D`.
-5. `Wheel3D` mounts/dismounts cleanly and opens `Gate3D` at 100% charge.
-6. Energy drains on sprint/chew, refills with snacks/seeds, and HUD reflects seeds, energy, chew progress, wheel charge, captions, and escape banner.
-7. All five constitution docs match the actual 3D third-person horror implementation.
-
----
-
-## 11. Post-MVP Ideas
-
-- Additional 3D horror chapters (Stockroom Shelves, Cleaning Corner, Shop Front → Garden ending).
-- Diegetic audio: spatialized hand slam rumble, crunch foley, wheel squeak, low ambient pet-shop hum.
-- Full Pause / Settings / Main Menu loop integrated into `Level_3D_Horror_Box`.
-- Mobile landscape touch controls wired directly to `Hamster3DController` / `Hamster3DChewer`.
-- Real-time 3D shadow/flashlight lighting pass (if URP 3D renderer migration is approved).
+## 5. Success Criteria (Prefab-First Showcase + Android 60 FPS)
+1. Unity compiles with **0 errors** after running **`Hamster Escape → Build All Prefabs & Showcase Map (Level_Main)`** (and `AndroidUrpSetup` applies `Assets/Settings/Android_URP.asset` to Android Quality level `2`).
+2. All 4 wings in `Level_Main.unity` are cleanly lit, walkable, labeled with **dark-backed readable world sign cards**, and free of story/cutscene locks.
+3. Every puzzle prefab (`#1..#10`) solves cleanly as indicated on its bay's **"HOW TO SOLVE"** board, using transparent mesh-shaped Fresnel highlighting (no opaque cubes) and aligned retainers/outlets/vortex/ripples/airflow.
+4. All 12 death animation prefabs loop live on pedestals and play full-size with shader/VFX/SFX (selective bones/skull/blast bursts on `#3/#8/#9/#10`) + instant `RETRY` when stepping on their trigger pads.
+5. All 7 hazard prefabs animate continuously without AI/NavMesh dependencies.
+6. All kept textures, normal maps, VFX sprites, and 83 kept prop prefabs display cleanly in Wing 4.
+7. *(Pending live device verification)* Android build locks Landscape-only, maintains **60 FPS** target, respects safe areas, and supports simultaneous left joystick + right-side drag look + `Sneak`/`Sprint`/`Chew`/`Jump`/`Launch` touch actions.
 
 ---
 
-## 12. Change Log
+## 6. Next Phase (Deferred Until User Approves)
+- Write the **new story & cutscenes** on top of these verified prefabs inside `Level_Main.unity`.
+- Tune lighting/horror mood pass once mechanics & prefabs feel great.
+
+---
+
+## 7. Change Log
 
 | Date | Version | Change | By |
 | --- | --- | --- | --- |
-| 2026-12-24 | 1.0 | Baseline PRD created (2.5D side-view puzzle-platformer). | Spec-driven bootstrap |
-| 2026-12-24 | 1.1 | Recorded user decisions Q1–Q7. | Docs update pass |
-| 2026-12-25 | 1.2 | Replaced shop cat paw hazard with grabbing human hands. | Agent |
-| 2026-12-25 | 2.0 | Major pivot approved: 3D Third-Person Short Horror (`Assets/_Project/Scripts/ThreeD/`, `Level_3D_Horror_Box.unity`). | Agent |
-| 2026-12-28 | 2.1 | Rewrote full PRD body to match the 3D third-person horror codebase (`Hamster3D*`, `HorrorHandStalker3D`, `HamsterNeeds3D`, `Wheel3D`, `Gate3D`, `WaterBottle3D`, Unity `6000.7.1f1`). | Agent |
+| 2026-12-24–28 | 1.0–2.1 | Earlier 2.5D and `Level_3D_Horror_Box` PRDs. | Agent |
+| 2026-12-31 | 3.0 | Pivoted to Prefab-First Showcase Phase in `Level_Main.unity`: removed story/cutscenes/act music/ending props; documented 10 puzzle prefabs, 12 DeathFX animation prefabs, 7 animated hazards, kept props/textures, and minimal HUD. | Agent |
+| 2026-12-31 | 3.1 | Aligned 12 DeathFX hazard cards (`#4` Vacuum/Void, `#6` Sticky Glue Board, `#9` Heart Attack shock→BOOM blood & bones, `#10` Snap Mouse Trap, selective bones/skull/blasts on `#3/#8/#9/#10`), transparent mesh-shaped Fresnel highlighting, upgraded `#2/#3/#4/#5/#6/#7/#8/#9` puzzles, dark-backed world signs, 83 kept prop prefabs, and Android-first requirements (Landscape-only, 60 FPS, multi-touch right-side look, `Sneak`/`Sprint`/`Chew`/`Jump`/`Launch`, safe area, ASTC, `Android_URP.asset`). | Agent |
